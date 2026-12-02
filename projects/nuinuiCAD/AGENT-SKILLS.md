@@ -2,13 +2,15 @@
 
 Generic Coding Agent skill discovery and selection use the agent's native harness with the current task contract and repository instructions. This document does not prescribe implementation skills. Read it for the repository-owned Manual E2E skill boundary or the project-specific work-packet authority overlay. Shared ChatGPT procedures are routed by [`../../shared/AGENT-SKILLS.md`](../../shared/AGENT-SKILLS.md).
 
-## nuinuiCAD Luna MCP-backed Manual E2E
+## Inactive historical procedure: nuinuiCAD Luna MCP-backed Manual E2E
+
+> **Inactive / historical only.** Current Manual E2E is Human-only under [`MANUAL-E2E.md`](./MANUAL-E2E.md). Predeclaring `Executor: Luna` does not authorize execution. Any reconsideration must follow the existing [reactivation gate](./LUNA-E2E-PLAYBOOK.md#reactivation-gate); this document does not duplicate that gate.
 
 `nuinuicad-luna-mcp-e2e`
 
 repository-owned skill: `sayosomi/nuinuiCAD/.agents/skills/nuinuicad-luna-mcp-e2e/SKILL.md`
 
-predeclaredされた`Executor: Luna`のObjective Manual E2E unitを、manifest-declared Human-test laneのisolated VS Code production host上で実行するためのskill。
+以前は、predeclaredされた`Executor: Luna`のObjective Manual E2E unitを、manifest-declared Human-test laneのisolated VS Code production host上で実行するためのskillとして扱われた。現在の実行手順ではない。
 
 実行モデル:
 
@@ -30,9 +32,11 @@ Human = transport or Human-judgment executor when required
 
 LunaへManual E2E operator roleの中でimplementation fix、root-cause redesign、test-plan redesign、missing oracleの発明、Human judgmentをさせない。
 
-## Manual E2E selection
+## Inactive historical Manual E2E selection
 
-`Executor: Luna`のVS Code Manual E2E:
+This selection record is not a current loading or execution route. Current Manual E2E remains Human-only, and a predeclared `Executor: Luna` does not authorize execution. See the existing [reactivation gate](./LUNA-E2E-PLAYBOOK.md#reactivation-gate); this document does not duplicate it.
+
+Historically, the former `Executor: Luna` VS Code Manual E2E used:
 
 - `nuinuicad-luna-mcp-e2e`
 - `MANUAL-E2E.md`

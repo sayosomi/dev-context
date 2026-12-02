@@ -63,16 +63,16 @@ rules.
 | Native implementation start, recovery, checkout/branch/occupancy | [CHECKOUTS.md](./CHECKOUTS.md), [EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md), [CHAT-IMPLEMENTATION.md](./CHAT-IMPLEMENTATION.md) |
 | Implementation-agent selection, blocking fix, autonomous conformance opt-in, direct execution | [CODING-AGENT.md](./CODING-AGENT.md); [shared coding workflow](../../shared/CODING-AGENT-WORKFLOW.md), [prompt style](../../shared/AGENT-PROMPT-STYLE.md) and [prompt preflight](../../shared/AGENT-PROMPT-PREFLIGHT.md) when constructing an agent prompt |
 | Generic Coding Agent skill discovery | Use the agent's native harness with the current task contract and repository instructions; this project router does not prescribe implementation skills. |
-| ChatGPT-owned procedures | [Shared Agent Skills](../../shared/AGENT-SKILLS.md) only when generating a work packet, performing a blocking review, or preparing Human terminal instructions; use the project-specific packet overlay in [nuinuiCAD Agent Procedures](./AGENT-SKILLS.md) only when applicable |
+| ChatGPT-owned procedures | [Shared Agent Skills](../../shared/AGENT-SKILLS.md) only when generating a work packet, performing a blocking review, or preparing Human terminal instructions; use the project-specific [work-packet overlay](./AGENT-SKILLS.md#work-packet-overlay) only when applicable |
 | Slicing, Base/integration checkpoints, sequential PR, scope expansion | [IMPLEMENTATION-SLICING.md](./IMPLEMENTATION-SLICING.md) |
 | GitHub PR linking, independent review, CI, merge and auto-merge | [ISSUES.md](./ISSUES.md#pr-relationship-and-merge-policy) |
 | D2-C read-only evaluator audit | [ASTRA-AUDIT.md](./ASTRA-AUDIT.md), [CHECKOUTS.md](./CHECKOUTS.md), [ISSUES.md](./ISSUES.md) |
-| Human Manual E2E | [MANUAL-E2E.md](./MANUAL-E2E.md), [CHECKOUTS.md](./CHECKOUTS.md), [LOCAL-TOOLS.md](./LOCAL-TOOLS.md), [ISSUES.md](./ISSUES.md); for VS Code host, [VS-CODE-E2E.md](./VS-CODE-E2E.md). The repository-owned Luna MCP E2E skill in [nuinuiCAD Agent Procedures](./AGENT-SKILLS.md) applies only to its predeclared `Executor: Luna` Objective units. Load [VS-CODE-E2E-LOCALE.md](./VS-CODE-E2E-LOCALE.md) only for locale-specific verification |
+| Human Manual E2E | [MANUAL-E2E.md](./MANUAL-E2E.md), [CHECKOUTS.md](./CHECKOUTS.md), [LOCAL-TOOLS.md](./LOCAL-TOOLS.md), [ISSUES.md](./ISSUES.md); for VS Code host, [VS-CODE-E2E.md](./VS-CODE-E2E.md). Load [VS-CODE-E2E-LOCALE.md](./VS-CODE-E2E-LOCALE.md) only for locale-specific verification |
 | Local helpers, context sync, command/result recovery | [LOCAL-TOOLS.md](./LOCAL-TOOLS.md); [CHECKOUTS.md](./CHECKOUTS.md) for Human exact-fix or legacy release/ownership |
 | Existing legacy ownership or transition question | [CHECKOUTS.md](./CHECKOUTS.md), [EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md) and [LOCAL-TOOLS.md](./LOCAL-TOOLS.md); an unresolved owner remains blocked |
 | CI incident / lane-based reproduction | [CI-INCIDENTS.md](./CI-INCIDENTS.md) only with a strong CI-incident signal |
 | User-facing command addition/change | [COMMAND-CONTRACTS.md](./COMMAND-CONTRACTS.md) |
-| Inactive contingency or archived workflow | [CODEX-ONLY-INTERIM.md](./CODEX-ONLY-INTERIM.md) only if Human considers reactivation; [LUNA-E2E-PLAYBOOK.md](./LUNA-E2E-PLAYBOOK.md) only for explicit Human reactivation |
+| Inactive contingency or archived workflow | [CODEX-ONLY-INTERIM.md](./CODEX-ONLY-INTERIM.md) only if Human considers reactivation; [LUNA-E2E-PLAYBOOK.md](./LUNA-E2E-PLAYBOOK.md) only for explicit Human reactivation. The [historical Luna E2E skill procedure](./AGENT-SKILLS.md#inactive-historical-procedure-nuinuicad-luna-mcp-backed-manual-e2e) is available only through that existing reactivation route |
 
 Shared [Agent Prompt Style](../../shared/AGENT-PROMPT-STYLE.md) controls prompt formatting;
 [shared Coding Agent Workflow](../../shared/CODING-AGENT-WORKFLOW.md) controls prompt completeness. For
