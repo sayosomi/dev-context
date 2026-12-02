@@ -8,7 +8,7 @@ Coordinatorはimplementation / Human Manual E2E checkoutを占有せず、Task a
 
 ## Work selection
 
-- Current GitHub Issues、bodyのscope / acceptance、material comments、dependencies、latest product repository / specから候補と優先順位を決める。過去chat、古いsummary、Linear Ready Queueだけで選定しない。
+- Current GitHub Issues、bodyのscope / acceptance、material comments、dependencies、latest product repository / specから候補と優先順位を決める。過去chatや古いsummaryだけで選定しない。
 - Issueのreadiness / blocker、project運用rule、必要なIssue Authoring / Implementation / Human E2Eへのrole routingを扱う。[ISSUES.md](./ISSUES.md)がWork contract / readinessをownerする。
 - `contract:blocked`は解除条件にmaterialな変化がなければ通常候補として繰り返し提示しない。依存Issueのclose、prerequisite成立、materialな外部capability変更が確認できたらfreshに再評価する。Humanの明示的な再確認依頼にも対応する。時間経過や候補不足だけではblock解除としない。
 
@@ -22,17 +22,15 @@ Coordinatorは最新のGitHub Issue / contract / dependenciesとremote authority
 
 ### Compatible pre-existing SAY only
 
-実際に以前からadmitされた未完了SAY generationだけを、その元のIssue identity、claim、physical ownership、checkpoint、minimum applicable Linear lifecycleとともに継続する。新しいGitHub-native IssueへSAY / Linear statusを割り当てず、既存ownerを黙って移動、解放、nativeへ変換しない。
+実際に以前からadmitされた未完了SAY generationは、元のGitHub Issue identity、claim、physical ownership、checkpointが一致する場合だけ継続する。既存ownerを黙って移動、解放、nativeへ変換しない。
 
-Legacy owner / checkpointとphysical executionのIssue identityに不一致、`RELEASE-PENDING`、または不明な状態がある場合、当該実行の新しいstart / continuationを`BLOCKED / UNKNOWN`として停止し、既存のownerで照合・回復する。[CHECKOUTS.md](./CHECKOUTS.md)、[EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md)、[LINEAR-ISSUES.md](./LINEAR-ISSUES.md)の互換経路だけを使う。
-
-旧multi-lane interference / parallel schedulingの詳細は[変更前のhistorical Coordinator](https://github.com/sayosomi/dev-context/blob/42183f525a7cd082b6ea1560ff8f3e393383a5a3/projects/nuinuiCAD/CHAT-COORDINATOR.md)にのみ残す。これは履歴参照であり、新たなparallel Task admissionの権限ではない。
+Legacy owner / checkpointとphysical executionのIssue identityに不一致、`RELEASE-PENDING`、または不明な状態がある場合、当該実行の新しいstart / continuationを`BLOCKED / UNKNOWN`として停止する。[CHECKOUTS.md](./CHECKOUTS.md)と[EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md)のlocal safety boundaryに従い、current GitHub Issue commentsとrepository stateからownershipを一意に証明できない場合は回復しない。
 
 ### D2-C audit and occupancy exclusion
 
 Implementation、別のevaluator audit、checkout transitionへroutingする前に、current Research/Improvement GitHub Issuesとmaterial commentsにあるaudit start / stop / independent final checkout proofを確認し、checkout ownerによるphysical occupancy proofと整合させる。未対応のaudit start、final proof不足、競合するactive / ambiguous implementation・Human E2E・legacy ownership、checkout authority不明は新規または競合する実行routingをblockする。D2-C audit開始には全unfinished implementationの終了も必要である。
 
-既存SAY auditのreservation / minimum Linear checkpointはそのlegacy ownerに従う。Issue commentsはatomic lockではなく、記録の欠落やlegacy `FREE` preflightだけでidleを証明しない。正確な排他、admission、stop、recoveryは[CHECKOUTS.md](./CHECKOUTS.md)、[EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md)、[ISSUES.md](./ISSUES.md)に委譲する。Coordinatorによる別のcheckout inventoryや追加gateは設けない。
+既存SAY auditのreservationとphysical ownerはlocal safety boundaryに従う。Issue commentsはatomic lockではなく、記録の欠落やlegacy `FREE` preflightだけでidleを証明しない。正確な排他、admission、stop、recoveryは[CHECKOUTS.md](./CHECKOUTS.md)、[EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md)、[ISSUES.md](./ISSUES.md)に委譲する。Coordinatorによる別のcheckout inventoryや追加gateは設けない。
 
 ## Role routing and handoff
 
@@ -45,6 +43,6 @@ Humanへroutingを提案する場合、current stateに合うroleと、対象Iss
 
 ## Loading and maintenance
 
-Coordinatorとして状態確認、Work選択、role routing、handoffを行うときは[CHAT-WORKFLOW.md](./CHAT-WORKFLOW.md)と本書を読み、必要なcurrent Issues / repository / checkout-owner evidenceを[README.md](./README.md)のloading ruleに従って確認する。Linear参照は既存SAY互換checkpointだけに限定する。
+Coordinatorとして状態確認、Work選択、role routing、handoffを行うときは[CHAT-WORKFLOW.md](./CHAT-WORKFLOW.md)と本書を読み、必要なcurrent Issues / repository / checkout-owner evidenceを[README.md](./README.md)のloading ruleに従って確認する。
 
 本書はCoordinator固有のselection / routing behaviorだけをownerする。Issue lifecycle、implementation execution、checkout、audit、Manual E2Eの手順を複製しない。

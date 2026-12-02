@@ -58,7 +58,7 @@ Human = transport or Human-judgment executor when required
 - declared checkout / lane: [`CHECKOUTS.md`](./CHECKOUTS.md) + [`../../shared/DECLARED-LANE-EXECUTION.md`](../../shared/DECLARED-LANE-EXECUTION.md)
 - isolated VS Code host: [`VS-CODE-E2E.md`](./VS-CODE-E2E.md)
 - Luna prompt / tested-state / evidence / retry: [`LUNA-E2E-PLAYBOOK.md`](./LUNA-E2E-PLAYBOOK.md)
-- current fixture / oracle: current Linear Issue Manual E2E plan
+- current fixture / oracle: current GitHub Issue Manual E2E plan
 
 LunaへManual E2E operator roleの中でimplementation fix、root-cause redesign、test-plan redesign、missing oracleの発明、Human judgmentをさせない。
 
@@ -114,8 +114,8 @@ skill selectionは[`LANES.conf`](./LANES.conf)に宣言された`role=implementa
 - active interim routingは [`CODEX-ONLY-INTERIM.md`](./CODEX-ONLY-INTERIM.md) がActiveな場合に読み、現在のruleを記録する。
 - recipient / executorごとのroutingは [`CHAT-COORDINATOR.md`](./CHAT-COORDINATOR.md)、[`CHAT-WORKFLOW.md`](./CHAT-WORKFLOW.md)、[`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md)、[`MANUAL-E2E.md`](./MANUAL-E2E.md)、[`LOCAL-TOOLS.md`](./LOCAL-TOOLS.md) のうちrelevantなownerを読む。
 - `nuinui` local-state evidenceとManual E2Eのcurrent oracleは、shared packet contractに必要な場合だけproject ownerからfreshに取得する。
-- nuinuiCAD固有のLinear、declared-lane、checkpoint、Manual E2E、recipient / executor terminologyをshared skillへ戻さない。
+- nuinuiCAD固有のdeclared-lane、checkpoint、Manual E2E、recipient / executor terminologyをshared skillへ戻さない。
 
 このoverlayはshared skillのfreshness、unknown preservation、no-guessing、no-write、stop-condition semanticsを弱めない。policy本文をpacketへ複製せず、競合・stale evidence・不明ownerは推測で埋めず停止する。
 
-すべてのskillはparent task、repository `AGENTS.md`、current GitHub Issue contract、declared-lane policyを上書きしない。Linear checkpointはcompatible pre-existing SAY tasksに限る。
+すべてのskillはparent task、repository `AGENTS.md`、current GitHub Issue contract、declared-lane policyを上書きしない。

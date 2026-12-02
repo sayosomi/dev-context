@@ -4,8 +4,8 @@
 
 This document owns nuinuiCAD implementation Coding Agent selection, its project role boundary and tier-specific causal repair authority, the two direct-execution exceptions, and the autonomous-conformance Issue opt-in. Detailed checkout, handoff, slicing, integration and E2E mechanics remain with their existing owners.
 
-- **Native GitHub D1:** consume the single Human `nuinui-checkout-check` PASS and perform only the prescribed mutation-boundary recheck; use the activated Git-only checkout/startup route in [`CHECKOUTS.md`](./CHECKOUTS.md) and [`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md). Current contract and material checkpoints live in GitHub Issue body/comments; execution evidence in commits/PR/checks. Do not use legacy SAY identifiers, Linear checkpoints or `nuinui begin/handoff/release` for native Issues.
-- **Compatible pre-existing SAY:** retain the legacy admitted claim, Base, Integration Watermark, Linear minimum checkpoints and canonical `nuinui handoff` only until that lifecycle is retired. [`CHECKOUTS.md`](./CHECKOUTS.md), [`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md) and [`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md) own the details.
+- **Native GitHub D1:** consume the single Human `nuinui-checkout-check` PASS and perform only the prescribed mutation-boundary recheck; use the activated Git-only checkout/startup route in [`CHECKOUTS.md`](./CHECKOUTS.md) and [`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md). Current contract and material checkpoints live in GitHub Issue body/comments; execution evidence in commits/PR/checks. Native Issues use no legacy SAY identifier or `nuinui begin/handoff/release` lifecycle.
+- **Compatible pre-existing SAY:** retain the legacy admitted claim, Base, Integration Watermark, current GitHub Issue comment checkpoints and canonical `nuinui handoff` only while the existing owner remains proven. [`CHECKOUTS.md`](./CHECKOUTS.md), [`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md) and [`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md) own the local safety details.
 - **Shared contracts:** [Coding Agent workflow](../../shared/CODING-AGENT-WORKFLOW.md), [prompt style](../../shared/AGENT-PROMPT-STYLE.md), [prompt preflight](../../shared/AGENT-PROMPT-PREFLIGHT.md). Read current execution role/checkout from [`LANES.conf`](./LANES.conf); do not infer lane topology from historical names or the agent's initial `pwd`.
 - **D2-C fixed-SHA read-only audit** remains under [`ASTRA-AUDIT.md`](./ASTRA-AUDIT.md). Audit executor escalation, reservation, budgets and final proof are separate from source implementation.
 
@@ -152,7 +152,7 @@ Repository-owned documentation / specification / policy workはsource-code imple
 - verificationがdocumentation/policy consistencyを確認するread-only / focused checkで足り、source-code implementation-side test-debug loopを必要としない;
 - scopeがdocumentation / specification / policy workからsource-code implementationへmaterially拡大しない。
 
-この例外ではimplementation lane、Base checkpoint、implementation-agent sessionを要求しない。ChatGPTが編集、必要なfocused verification、blocking review、commit / push / mergeまで担当してよい。Native GitHub Workのcontract / material checkpointはGitHub Issue body/commentsへ、execution evidenceはGitHub commits / PRs / checksから確認する。Linearへ記録できるのは、compatible pre-existing SAY taskがすでにadmittedされたlifecycle自身から要求するminimum checkpointだけである。
+この例外ではimplementation lane、Base checkpoint、implementation-agent sessionを要求しない。ChatGPTが編集、必要なfocused verification、blocking review、commit / push / mergeまで担当してよい。Work contractとmaterial checkpointはGitHub Issue body/commentsへ、execution evidenceはGitHub commits / PRs / checksから確認する。Legacy ownerがcurrent Issueとlocal stateから確認できない場合は停止する。
 
 ユーザーの許可なしに新しいrepository policy / product ruleをChatGPT判断だけで直接commitしてはならない。許可済みplanの意味上のscopeを越える場合はwrite前にplanを更新して再承認を得る。
 
@@ -174,7 +174,7 @@ CI / repository tooling / automation workのうち、product implementationか�
 
 典型例は、既存CI jobへrepository内にすでに存在するcheck commandを1 step追加するだけで、上記条件をすべて満たす変更である。
 
-この例外ではdeclared execution lane、Base checkpoint、implementation-agent sessionをclaimしない。ChatGPTがbranch、edit、focused verification、blocking review、commit / push、PR、mergeを担当してよい。Work記録はcurrent authorityに従い、native GitHub WorkではGitHub Issue / repository evidenceを使う。minimum Linear compatibility checkpointはcompatible pre-existing SAY taskに限る。
+この例外ではdeclared execution lane、Base checkpoint、implementation-agent sessionをclaimしない。ChatGPTがbranch、edit、focused verification、blocking review、commit / push、PR、mergeを担当してよい。Work記録はGitHub Issue body/commentsとrepository evidenceに残す。Legacy ownerがcurrent Issueとlocal stateから確認できない場合は停止する。
 
 write直前にlatest remote SHAとtarget file freshnessを再確認する。freshness driftによってintended change、scope、またはverification routeが一意でなくなった場合はwriteせず再評価する。
 
@@ -192,6 +192,6 @@ Simple deterministic terminal commands are Human assistance under [`CHECKOUTS.md
 
 ## Continuity
 
-Current native Work uses GitHub Issue body for scope, Issue comments for decisions/pushed continuation checkpoints and commits/PR/checks for implementation facts. Compatible pre-existing SAY alone retains minimum legacy Linear checkpoint records. Reconstruct current remote/Issue authority across chats; do not manufacture lengthy handoff transcripts.
+Current Work uses the GitHub Issue body for scope, Issue comments for decisions and pushed continuation checkpoints, and commits/PRs/checks for implementation facts. Continue compatible pre-existing SAY only when the current Issue and local ownership state agree. Reconstruct current remote/Issue authority across chats; do not manufacture lengthy handoff transcripts.
 
 Canonical owners: [`CHECKOUTS.md`](./CHECKOUTS.md) (checkout, admissions and exceptions), [`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md) (startup), [`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md) (slicing and integration), [`AGENT-SKILLS.md`](./AGENT-SKILLS.md) (skills), [`LOCAL-TOOLS.md`](./LOCAL-TOOLS.md) (helpers) and [`MANUAL-E2E.md`](./MANUAL-E2E.md) (Human testing).

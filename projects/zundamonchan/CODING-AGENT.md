@@ -11,7 +11,7 @@ This document defines ZundaMonChan-specific agent roles and safeguards. Shared p
 - ChatGPT independently reviews the exact pushed HEAD, manages any blocking fixes, and handles the PR and merge under the current task contract and shared Git workflow.
 - The Human alone performs required physical-device validation and reports its result. Compilation or a successful build is not hardware verification.
 
-Use one sequential implementation track and the ordinary shared primary-checkout Git workflow. Do not add project-specific worktrees, lanes, or agent handoff infrastructure. Do not import nuinuiCAD-specific Linear, SAY, declared-lane, Astra audit, or E2E lifecycle rules.
+Use one sequential implementation track and the ordinary shared primary-checkout Git workflow. Do not add project-specific worktrees, lanes, or agent handoff infrastructure. Do not import nuinuiCAD-specific SAY, declared-lane, Astra audit, or E2E lifecycle rules.
 
 ## Device safety
 

@@ -13,7 +13,7 @@ Each Manual E2E unit is classified by judgment only:
 
 `Judgment` does not select a different executor. Both kinds are executed by Human under current policy.
 
-Canonical GitHub Issue comments own Manual E2E plans, results and operational evidence under [ISSUES.md](./ISSUES.md). Only compatible already-admitted SAY generations retain applicable Linear bookkeeping.
+Canonical GitHub Issue comments own Manual E2E plans, results and operational evidence under [ISSUES.md](./ISSUES.md). Compatible already-admitted SAY generations continue only when their current Issue identity and local ownership state agree.
 
 ## When Manual E2E is required
 
@@ -181,7 +181,7 @@ and snapshot identity. Only the Human operates and judges GUI units. Record
 the plan, observations, results and exact closure under ISSUES. Host readiness
 never means product PASS.
 
-Do not use legacy e2e-start, nuinui-e2e-prepare, SAY/Linear state or an
+Do not use legacy e2e-start, nuinui-e2e-prepare, or legacy SAY identity as
 implementation-release gate for new native Issues. Exact compatible
 already-admitted SAY recovery remains reachable through CHECKOUTS and
 LOCAL-TOOLS legacy references.

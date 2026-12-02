@@ -6,14 +6,14 @@ This document owns **implementation slice boundaries**, safe checkpoints, integr
 post-integration drift decisions. Work/Issue decomposition belongs to
 [`CONTRACT-DECISIONS.md`](./CONTRACT-DECISIONS.md); checkout admission to
 [`CHECKOUTS.md`](./CHECKOUTS.md) and [`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md); agent selection to
-[`CODING-AGENT.md`](./CODING-AGENT.md); PR/review/CI/merge to [`LINEAR-GITHUB.md`](./LINEAR-GITHUB.md).
+[`CODING-AGENT.md`](./CODING-AGENT.md); PR/review/CI/merge to [`ISSUES.md`](./ISSUES.md).
 
 - **GitHub-native D1 (active):** use the existing single product implementation checkout and Git-only
   lifecycle. The canonical `sayosomi/nuinuiCAD#N` Issue body owns scope/acceptance; Issue comments own
-  material decisions and exact pushed checkpoints. No SAY identifier, Linear checkpoint, or legacy
+  material decisions and exact pushed checkpoints. No SAY identifier or legacy
   `nuinui begin/handoff/release` applies.
-- **Compatible pre-existing SAY only:** already-admitted legacy generations retain their declared lane,
-  durable claim, minimum Linear checkpoints, and eligible `nuinui integrate-clean` assistance. The last
+- **Compatible pre-existing SAY only:** an already-admitted legacy generation retains its declared lane,
+  durable claim, GitHub Issue comment checkpoints, and eligible `nuinui integrate-clean` assistance. The last
   section adds these rules; they never grant a native D1 route.
 - **D2-C evaluator audit:** fixed-SHA and read-only under its separate admission; no concurrent product
   implementation or conversion of audit findings into source-edit permission. See
@@ -86,15 +86,14 @@ output or blindly replay a mutation. See [`CHECKOUTS.md`](./CHECKOUTS.md) and
 [`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md).
 
 Pause/handoff at a pushed checkpoint. A checkpoint alone does **not** incorporate newer `main` or release
-a legacy lane. GitHub-native checkpoints go to current GitHub Issue comments; legacy SAY also retains its
-separately required minimum Linear record.
+a legacy lane. Record current Work checkpoints in the canonical GitHub Issue comments.
 
 ### Merge checkpoint
 
 An intermediate slice may merge only if it forms a reviewable semantic change, completes focused
 verification, is pushed, leaves the intended base coherent, and permits remaining acceptance without an
 implicit dependency on unmerged work. Protected PR/CI and exact pushed-HEAD blocking review remain
-mandatory under [`LINEAR-GITHUB.md`](./LINEAR-GITHUB.md).
+mandatory under [`ISSUES.md`](./ISSUES.md).
 
 ### Integration checkpoint
 
@@ -150,7 +149,7 @@ A blocking review PASS identifies the exact topic SHA as **Review Head**. Before
 freshly check `main`, later drift, mergeability, required CI, and authorization. `NON-INTERFERING` drift
 alone neither invalidates Review Head nor forces integration; a fresh actual merge-gate requirement still
 applies. New source fixes or integration that changes the pushed head require the relevant independent
-review and CI gates. See [`LINEAR-GITHUB.md`](./LINEAR-GITHUB.md).
+review and CI gates. See [`ISSUES.md`](./ISSUES.md).
 
 ## Re-evaluate boundaries when evidence changes
 
@@ -191,7 +190,7 @@ acceptance in Issue comments; re-read current Issue and latest `main` before the
 Use `Refs #N` for intermediate or still-incomplete acceptance, and `Closes #N` only
 when full acceptance—including
 required Human Manual E2E—is verified. Exact PR linking, review, CI, merge, and completion gates belong
-to [`LINEAR-GITHUB.md`](./LINEAR-GITHUB.md) and [`ISSUES.md`](./ISSUES.md).
+to [`ISSUES.md`](./ISSUES.md).
 
 ## Verification and Human E2E failure
 
@@ -212,15 +211,15 @@ premises changed. Stabilization/re-entry and Human-only outcome judgment remain 
 ## Compatible pre-existing SAY only
 
 **This section does not apply to a new GitHub-native Issue.** Existing admitted SAY generations keep
-their manifest-declared lane, durable claim/Base, minimum Linear records, and `nuinui` lifecycle until
-separate retirement under [#286](https://github.com/sayosomi/dev-context/issues/286). Current
+their manifest-declared lane, durable claim/Base, GitHub Issue comment checkpoints, and `nuinui` lifecycle
+while their existing ownership remains proven. Current
 `LANES.conf` and [`CHECKOUTS.md`](./CHECKOUTS.md) own actual capacity/physical state;
 [`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md) owns durable handoff.
 
 ### Lane selection and cross-lane dependencies
 
-Before a new legacy implementation start, ChatGPT reconciles fresh remote state, actual Linear occupancy,
-and the Coordinator's [parallel admission gate](./CHAT-COORDINATOR.md). Route an admitted start through
+Before a legacy continuation, ChatGPT reconciles fresh remote state, current GitHub Issue comments, actual
+local lane occupancy, and the Coordinator's [parallel admission gate](./CHAT-COORDINATOR.md). Route an admitted continuation through
 the single `nuinui begin` operation described in [`LOCAL-TOOLS.md`](./LOCAL-TOOLS.md); that helper
 performs its full declared-lane audit rather than requiring a second Human preflight.
 
@@ -268,14 +267,14 @@ terminal assistance, not a second source executor. [`LOCAL-TOOLS.md`](./LOCAL-TO
 
 ### Legacy checkpoint and release records
 
-At lane start/pause/next PR, preserve the minimum external `Implementation checkpoint` fields required by
-[`LINEAR-ISSUES.md`](./LINEAR-ISSUES.md), **including durable Claim**, lane, Issue, branch, immutable
-Base, exact pushed checkpoint, completed/remaining acceptance, current/next slice, and next safe action.
-Do not maintain a competing shortened template here. Record Integration Watermark, Review Head and
-Post-integration Drift as needed so a rotation does not repeat integration.
+At lane start/pause/next PR, record the `Implementation checkpoint` in the canonical GitHub Issue comments,
+including durable Claim, lane, Issue, branch, immutable Base, exact pushed checkpoint, completed/remaining
+acceptance, current/next slice, and next safe action. Do not maintain a competing shortened template here.
+Record Integration Watermark, Review Head and Post-integration Drift as needed so a rotation does not repeat
+integration.
 
 A same-Issue next PR may use a newly admitted lane/branch and freshly verified Base after the prior slice
 merges; do not silently reuse the previous branch or release an active generation solely because an
-intermediate PR merged. Keep minimum Linear status/checkpoint semantics and actual lane release/recovery
-with [`LINEAR-ISSUES.md`](./LINEAR-ISSUES.md), [`CHECKOUTS.md`](./CHECKOUTS.md), and
-[`LINEAR-GITHUB.md`](./LINEAR-GITHUB.md). Do not apply these records or helper steps to GitHub-native D1.
+intermediate PR merged. Keep current GitHub Issue state and physical lane release/recovery consistent with
+[`ISSUES.md`](./ISSUES.md), [`CHECKOUTS.md`](./CHECKOUTS.md), and
+[`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md). Do not apply legacy records or helper steps to GitHub-native D1.

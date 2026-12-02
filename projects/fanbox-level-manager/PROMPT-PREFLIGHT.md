@@ -105,7 +105,7 @@ The prompt contains exactly one `Verification block: begin` line and exactly one
 
 ## Exclusions
 
-This checker does not validate semantic or product behavior, architecture, Issue meaning, implementation correctness, changed-file scope, or business logic. It does not require or infer nuinuiCAD lane, claim, checkpoint, handoff-ticket, handoff-command, topic-remote, active-lane, declared-lane, or Linear metadata. No nuinuiCAD execution-field semantics apply to this project.
+This checker does not validate semantic or product behavior, architecture, Issue meaning, implementation correctness, changed-file scope, or business logic. It does not require or infer nuinuiCAD lane, claim, checkpoint, handoff-ticket, handoff-command, topic-remote, active-lane, or declared-lane metadata. No nuinuiCAD execution-field semantics apply to this project.
 
 Japanese and other non-ASCII product literals are allowed. Product-language and style review remains with the shared prompt-style owner.
 

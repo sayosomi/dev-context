@@ -5,8 +5,7 @@
 ## Activation boundary
 
 C1 GitHub Issues Work authority is active after its coordinated owner PR was
-merged and authoritative GitHub `main` was read back. The Worker disabled mode
-alone is not an authority-transfer signal.
+merged and authoritative GitHub `main` was read back.
 
 The separate D1 general Git-only route becomes effective only after its
 coordinated policy PR is independently reviewed, merged, read back on
@@ -35,7 +34,6 @@ not a fixed revision for later audits.
 - **Implementation facts:** latest remote `sayosomi/nuinuiCAD` repositoryとそのnormative source / specifications。
 - **Execution / review / merge facts:** GitHub branches、commits、PRs、Actions checks、authoritative merge read-back。
 - **Durable engineering / DSL specifications:** 対応するrepository-owned normative Markdown owner。
-- **Linear Issues / Documents:** identity、URL、provenanceを保持する歴史的参照。例外として、既存のSAY taskが従来の `nuinui` lifecycleを実行中の場合だけ、既存flowが要求する最低限のLinear execution/status checkpointを記録できる。
 
 GitHub Issue numberとSAY identifierは別のidentityであり、相互に置き換えない。dev-context自身のIssueは [root ISSUES.md](../../ISSUES.md) がownerする。このproject policyへdev-contextのpersistent worktree routingを持ち込まない。
 
@@ -111,11 +109,11 @@ Detailed physical admission and recovery remain owned by
 
 新しいWorkはGitHubの `sayosomi/nuinuiCAD#N` をcanonical IDとしてauthorする。Issue bodyにはcurrent problem、scope、required direction、dependencies、executable acceptance / verification、non-goalsを記録する。Materialな調査evidence、decision rationale、PR / audit checkpointはcommentsへ残す。
 
-Issue作成・変更前にlatest product repository、関連するrepository owner / specification、target Issueとmaterial comments、関連Issue / PRをfreshに読む。作成・変更が明示的に承認されたscopeに限る。Linearの枠不足を理由にBug報告を止めず、Linearへduplicate Workを作らない。
+Issue作成・変更前にlatest product repository、関連するrepository owner / specification、target Issueとmaterial comments、関連Issue / PRをfreshに読む。作成・変更が明示的に承認されたscopeに限る。
 
 ### GitHub-native Issue type labels
 
-Open Work Issueには、内容を表す `type:` ラベルを**原則ちょうど1つ**付ける。新規Issueの起票時に分類し、変更が必要になったら実際のscopeを確認して更新する。PRとclosed済みの旧Linear由来Issueに対して一括付与・再分類は要求しない。
+Open Work Issueには、内容を表す `type:` ラベルを**原則ちょうど1つ**付ける。新規Issueの起票時に分類し、変更が必要になったら実際のscopeを確認して更新する。PRとclosed済みIssueに対して一括付与・再分類は要求しない。
 
 | ラベル | 分類基準 |
 | --- | --- |
@@ -128,7 +126,7 @@ Open Work Issueには、内容を表す `type:` ラベルを**原則ちょうど
 
 分類は**主な成果物・目的**で判断する。未確定事項がある新機能を機械的に`type:research`へ移さず、Workの状態は`type:` labelとは独立して、[GitHub-native Issue state labels](#github-native-issue-state-labels)の必須規則に従って管理する。typeは優先度・進捗・担当者・Manual E2Eの要否を表さない。
 
-旧Linear分類`bug` / `Feature` / `Improvement`や、旧状態`Ready` / `Pending` / `Passed` / `Not Required`などを、新しいGitHub-native Issueの分類・状態管理として付与しない。既存ミラーIssueに残る旧ラベルは履歴・provenanceであり、現在の`type:`と併存していても一律に削除・置換しない。旧Linearでの付与規則は[`LINEAR-ISSUES.md`](./LINEAR-ISSUES.md)に歴史的記録として残す。
+過去のclassification / state labelを新しいGitHub-native Issueの分類・状態として再解釈しない。既存Issueに残るlabelは履歴として保持し、current `type:` / stateと一律に置換しない。
 
 ### Tier-specific native D1 implementation scope
 
@@ -166,7 +164,78 @@ Open Work Issueには次の状態labelを**必ずちょうど1つ**付け、curr
 
 各checkpointの完了前に、freshなIssue body / comments / labelsと関連evidenceを確認し、必要ならbodyと状態labelを同じcheckpointで更新する。古い状態labelは外し、無関係なlabelと履歴を保持する。write後はGitHubから再取得し、意図したstateと状態labelのexactly-one（対象外を除く）を確認する。更新不能・不一致なら未完了として報告し、根拠不十分なReady / Deferredを付けない。完了またはHuman判断による対応不要終了は既存のclose条件と理由に従う。Closed Issueの履歴labelの一括整理は要求しない。
 
-Issue bodyはcurrent meaningだけを持ち、obsoleteなcontract historyは積み重ねない。Close前にlatest remote repository / main、Issue bodyとcomments、required independent exact-head review、protected CI / verification、必要なHuman Manual E2Eをfreshに再確認する。Required Manual E2Eが残るIssueをcloseしない。PR linking / merge / closing keywordの詳細は [`LINEAR-GITHUB.md`](./LINEAR-GITHUB.md) がownerする。
+Issue bodyはcurrent meaningだけを持ち、obsoleteなcontract historyは積み重ねない。Close前にlatest remote repository / main、Issue bodyとcomments、required independent exact-head review、protected CI / verification、必要なHuman Manual E2Eをfreshに再確認する。Required Manual E2Eが残るIssueをcloseしない。
+
+## PR relationship and merge policy
+
+Implementation PRは対応するGitHub Issueを明示的にreferenceする。
+
+```text
+Refs #N
+```
+
+Post-merge verification、follow-up audit、またはその他のacceptanceが残る場合は`Refs #N`を使う。PR mergeと、すでに完了したrequired verificationだけでIssueのfull acceptanceを満たす場合に限り、次を使ってよい。
+
+```text
+Closes #N
+```
+
+Acceptanceが未検証のまま、PRがmergeされたという理由だけでIssueを自動closeしない。
+
+### Sequential PRs
+
+同一Issueに対する複数のsequential PRは[`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md)に従う。
+
+- Intermediate PRは`Refs #N`を使い、coherentなmerge checkpointを作り、Issueをcloseしない。
+- Intermediate merge後は、PR URL、verified checkpoint、remaining acceptanceをGitHub Issue commentへ記録し、次sliceの開始前にintended baseを確認する。
+- Final PRはfull-acceptance条件を満たす場合だけ`Closes #N`を使う。Human Manual E2Eが残る場合は`Refs #N`を使い、Issueをopenのままにする。
+
+### Review, CI, and merge authorization
+
+HumanによるWork開始またはexecution track継続の指示は、normal safe implementation、PR operation、protected merge、completion recordを認可し、intermediate / final PRごとの追加merge approvalやper-Task D1 activationは要求しない。新しいproduct / UX / scope decision、contract readinessの喪失、unresolved required failure、unsafe owner / interference conflict、destructive operation、ambiguous stateでは停止する。
+
+Mergeまたはauto-merge reservationごとに:
+
+- Sliceのmerge checkpointとrequired focused verificationを満たす。
+- Coding Agentのself-reportではなく、pushed exact HEADを独立reviewする。後続のpushed code changeには適用されるverificationとexact-HEAD re-reviewが必要。
+- Canonical Issue、PR/head/base、authoritative remote `main`、relevant post-integration drift、mergeability、required protection / CIをfreshに確認する。[`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md)のintegration watermarkと`NON-INTERFERING` drift ruleに従い、`main`が進んだだけで定例reintegrateしない。
+- Unresolved blocker、failed / unproven required checks、head/base ambiguity、unexpected ownership / contract changeがあればmergeしない。Branch protectionをbypassせず、agent報告のCI evidenceを代用しない。
+
+Required CIがすでに成功している場合はauto-mergeを要求しない。PR、reviewed HEAD、current `main`、drift、required CI、mergeability、existing authorizationをfreshに確認してordinary protected mergeを行う。CI failure、cancellation、unresolved / skipped required check、unknown statusはmergeの許可にならない。
+
+### GitHub Actions auto-merge reservation — CI pending
+
+`sayosomi/nuinuiCAD`でrequired `CI`がqueued / in progressの間に、pushed exact HEADへのindependent blocking reviewが`PASS`なら、ChatGPTはOWNER-authored PR Conversation commentを1回だけ投稿してよい。本文は次の4行を正確に使い、SHAは40文字のlowercaseとする。
+
+```text
+/auto-merge-reviewed
+head=<reviewed 40-character lowercase SHA>
+base=<fresh authoritative main 40-character lowercase SHA>
+review=PASS
+```
+
+`review=PASS`は実際のChatGPT blocking reviewを表す。Commentはreviewの代替ではなく、repository OWNERである`sayosomi`だけが投稿する。WorkflowはPR contextからPR numberを取得する。
+
+投稿前にfresh GitHub stateから次を証明する。
+
+- PRはopen、non-draft、`main`向けで、head / base両repositoryが`sayosomi/nuinuiCAD`。Reviewed HEADはcurrent PR headと一致する。
+- `base`はcurrent authoritative `main` SHAと一致する（PR `baseRefOid`だけでは不足）。Reservationでは通常のnon-interfering driftと異なり、current `main`がreviewed HEADのancestorであり、mergeabilityが一意で、既存reservationがない。
+- Actual protected required checkはGitHub Actions Appの`CI`。Reviewed HEADに対応するunambiguousな`pull_request` CI workflow runだけがpendingで、CI job failureはなく、required `CI` aggregatorは未完了である。Workflowが進行中と明確なら、aggregator checkがまだ現れていない事実だけではreservationを妨げない。
+- 欠落、複数、または曖昧なrun、status、permission、API data、check、identity、protection proofはfail closedする。
+
+OWNER commentは[`.github/workflows/auto-merge-reviewed.yml`](https://github.com/sayosomi/nuinuiCAD/blob/main/.github/workflows/auto-merge-reviewed.yml)を起動する。Workflowはmutation直前にeligibilityを再確認し、`enablePullRequestAutoMerge(expectedHeadOid, mergeMethod: MERGE)`で**予約だけ**を行う。`mergePullRequest`、`gh pr merge --auto`、force/admin/bypass、direct-merge fallbackによる直接mergeは禁止する。
+
+Reservation成功は、workflowのsuccess outputとfresh PR read-backの両方が`auto_merge.merge_method=merge`および`enabled_by=github-actions[bot]`を示す場合だけ認める。Comment投稿やworkflow開始だけでは証明にならない。Workflow failure、ambiguous state、unexpected reservationでは、再投稿・cancel・置換の前に調査する。
+
+Reservation mutation前にrequired CIが完了した場合、workflowはfail closedし、直接mergeしない。Fresh evidenceがordinary merge条件とexisting authorizationを満たす場合だけ、別のordinary merge routeを使える。Head / main drift、identity ambiguity、CI failureはharmlessなCI-completion raceではない。
+
+### Notification, resume, and completion
+
+Verified reservation後、chatでCIを待ったりpollしたりせず、そのexecution trackを終了する。Required CIがgreenになればGitHubがprotected mergeを行う。[`discord-bot-automerge-reconcile.yml`](https://github.com/sayosomi/nuinuiCAD/blob/main/.github/workflows/discord-bot-automerge-reconcile.yml)はbot mergeをreconcileし、Discord通知とdurable GitHub receiptを記録し、通知漏れにはbounded scheduled fallbackを持つ。[`discord-merge-notification.yml`](https://github.com/sayosomi/nuinuiCAD/blob/main/.github/workflows/discord-merge-notification.yml)もCI failureを通知する。
+
+Discord success / failure通知はautomatic resume、rerun、repair、merge、Issue / status updateを許可しない。Humanの明示的resume後に限り、fresh PR/head/base/CI/contract/authoritative-merge evidenceから継続する。Failureをflakyと決めつけたりblind retryしたりせず、既存のCI incidentとblocking-fix ownership ruleに従う。
+
+PR reservationまたはmergeだけではIssueをcloseしない。Merge確認後にauthoritative `main`、PR / merge commit、remaining acceptance、Human Manual E2E stateをread backする。Required Manual E2EはHuman-onlyでpost-mergeがdefaultであり、残る間はIssueをopenにする。明示的なpre-merge E2E exceptionが未解決failureを返した場合はmergeをblockする。Host preparation、CI、PR mergeはE2E PASSではない。
 
 ## Freshness and concurrent-write protection
 
@@ -176,15 +245,13 @@ Humanまたは別chatのwriteをstale snapshotから消さない。独立した�
 
 `contract:ready`はimplementation開始許可ではない。implementation直前にcurrent owner、dependencies、acceptance、latest repository、execution routeを再auditする。fact driftだけでcontract choiceが変わらなければReadyを保ってrefreshする。Materialな選択が発生すればPendingへ戻し、必須prerequisiteを失えばBlockedにする。一般activation checkpoint後のimplementation startupは、current Issue contractと既存Git-only safety policyに従う。contract readinessはWorkの状態であり、D1に追加のper-Task approval / activationを要求しない。
 
-## Existing mirror history and Linear compatibility
+## Existing GitHub history
 
-既存のLinear由来GitHub Issues / Documentsをrecreate、renumber、bulk rewrite、deleteしない。SAY URL、hidden `linear-issue-id` / `linear-document-id` / `linear-comment-id` markers、comments、close reason、attachment mappingを保持する。mirror由来の古いacceptanceをcurrent contractとして使う前に、そのIssueを個別にre-auditしてcurrent repository / specと照合する。履歴を現在のcontractに見せるため機械的に本文やlabelを書き換えない。
-
-Linearは新しいWorkやDocumentの作成先ではなく、既存SAY taskの旧 `nuinui` lifecycleが必要とする最小限のexecution/status checkpointにだけ一時的に使える。このcheckpointはGitHub Issue contractやGitHub execution evidenceをsupersedeしない。新規Linear Work / Documents、bulk Linear update、reverse sync、mirroring再開は許可しない。Phase BでverifiedされたCloudflare Worker disabled production modeを維持し、8件のhistorical DLQ messageを未変更のまま保つ。
+既存GitHub Issue / commentのhistoryとidentityは変更せず、bulk rewriteやdeleteをしない。過去のIssue bodyやlabelをcurrent contractとして使う前に、対象Issueをindividualにre-auditしてlatest repositoryとnormative specificationに照合する。historyをcurrent contractに見せるため機械的に本文やlabelを書き換えない。
 
 ## Maintenance boundary
 
-本documentはGitHub Issueのauthoring、current contract、readiness、freshness、completion、history preservationをownerする。Cutover checkpointは[#268](https://github.com/sayosomi/dev-context/issues/268)、GitHub PR linking / mergeは[`LINEAR-GITHUB.md`](./LINEAR-GITHUB.md)、checkout / implementation lifecycleは[`CHECKOUTS.md`](./CHECKOUTS.md)、[`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md)、および各role ownerが定める。個別TaskのSHA、branch、progressをこのdurable policyへ保存しない。
+本documentはGitHub Issueのauthoring、current contract、readiness、freshness、PR linking / review / CI / merge、completion、history preservationをownerする。Cutover checkpointは[#268](https://github.com/sayosomi/dev-context/issues/268)、checkout / implementation lifecycleは[`CHECKOUTS.md`](./CHECKOUTS.md)、[`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md)、および各role ownerが定める。個別TaskのSHA、branch、progressをこのdurable policyへ保存しない。
 
 ## Native GitHub Manual E2E checkpoints
 

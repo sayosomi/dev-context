@@ -42,7 +42,7 @@ required verification, commits only the intended changes, and pushes the
 specified branch normally. ChatGPT independently reviews the pushed state.
 
 This project does not adopt nuinuiCAD documentation/direct-edit exceptions,
-exact-fix exceptions, execution lanes, Linear semantics, Manual E2E semantics,
+exact-fix exceptions, execution lanes, Manual E2E semantics,
 or nuinuiCAD integration mechanics. It also does not add a parallel work
 management or ownership store.
 

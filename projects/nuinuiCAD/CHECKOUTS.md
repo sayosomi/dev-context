@@ -33,8 +33,8 @@ Activation checkpoints already recorded do not need repeating per Task.
 ## D1 — GitHub-native Git-only implementation
 
 Use only the registered implementation checkout. New GitHub Issues never use
-legacy `nuinui preflight/begin/handoff/release`, create SAY claims or write
-Linear checkpoints. The Human-selected implementation agent follows
+legacy `nuinui preflight/begin/handoff/release` or create SAY claims. The
+Human-selected implementation agent follows
 [`CODING-AGENT.md`](./CODING-AGENT.md); Issue-body autonomous conformance
 opt-in also remains D1, not a D2-C audit. D1 cannot proceed during an
 unfinished D2-C audit or active/ambiguous legacy ownership.
@@ -429,28 +429,16 @@ slice integration/drift follows
 
 ## Compatible pre-existing SAY `nuinui` operations — historical reference
 
-**Do not start a new SAY/Linear Work or route a new GitHub-native Issue
-through the old helper.** The legacy executable, source, tests, persistent
-metadata, receipts and historical Issue/Linear evidence are preserved. An
+The legacy executable, source, tests, persistent metadata, receipts and
+historical GitHub Issue evidence are preserved. An
 already admitted, unresolved SAY claim, release tombstone/lock, audit
 reservation or E2E marker still blocks conflicting native admission.
 
 For an actually existing pre-admitted SAY generation, retain its original
 strict schema, claim/Issue/Base/checkpoint identity, lifecycle and exact
-recovery rules. The [frozen pre-reduction CHECKOUTS.md](https://github.com/sayosomi/dev-context/blob/78dbbdc42322d69f202f6694523f4437891085cd/projects/nuinuiCAD/CHECKOUTS.md)
-is the complete compatible SAY-only operational reference, including:
-
-- [Phase B exception, historical only](https://github.com/sayosomi/dev-context/blob/78dbbdc42322d69f202f6694523f4437891085cd/projects/nuinuiCAD/CHECKOUTS.md#L33-L47);
-- [SAY audit reservation](https://github.com/sayosomi/dev-context/blob/78dbbdc42322d69f202f6694523f4437891085cd/projects/nuinuiCAD/CHECKOUTS.md#L450-L474);
-- [Human exact source-fix, preflight and legacy E2E handoff](https://github.com/sayosomi/dev-context/blob/78dbbdc42322d69f202f6694523f4437891085cd/projects/nuinuiCAD/CHECKOUTS.md#L475-L590);
-- [legacy integration and durable ownership/start/resume/release/recover](https://github.com/sayosomi/dev-context/blob/78dbbdc42322d69f202f6694523f4437891085cd/projects/nuinuiCAD/CHECKOUTS.md#L604-L860);
-- [legacy E2E marker/cleanup/release and failure paths](https://github.com/sayosomi/dev-context/blob/78dbbdc42322d69f202f6694523f4437891085cd/projects/nuinuiCAD/CHECKOUTS.md#L861-L928);
-- [one-time native checkout registration and recovery record](https://github.com/sayosomi/dev-context/blob/78dbbdc42322d69f202f6694523f4437891085cd/projects/nuinuiCAD/CHECKOUTS.md#L1002-L1064).
-
-These links preserve the **existing** compatible legacy contract for
-finishing/recovering an admitted generation; they are not an activation,
-independent permission to invoke legacy commands, or a second current route.
-Follow the applicable original helper and
+recovery rules only while its ownership remains proven by current GitHub Issue
+comments and local state. These documents do not create a new admission or
+recovery route. Follow the applicable existing helper and
 [`LOCAL-TOOLS.md`](./LOCAL-TOOLS.md) and
 [`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md) with exact read-only
 identity/ownership proof. Never infer an owner from checkout appearance,

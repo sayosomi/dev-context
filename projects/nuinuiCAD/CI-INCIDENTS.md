@@ -113,7 +113,7 @@ shared incident fixが必要なら、diagnostic detached stateのままproduct c
 
 1. incident scope / contractをChatGPTが確定;
 2. same selected implementation laneをrelease / normal startし直す、またはもう一方のFREE laneを使う;
-3. fresh Task branch + Base checkpointをLinearへ記録;
+3. fresh Task branch + Base checkpointをcanonical GitHub Issue commentへ記録;
 4. Luna implementation / verification;
 5. integration checkpoint / blocking review / merge。
 

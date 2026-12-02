@@ -75,9 +75,9 @@ GitHub Issue #123を外部状態から復元して続ける。前チャットは
 
 ## Rotation is not a Task pause
 
-Chat rotationだけではIssue / Linear status、execution ownership / claim、implementation / Human E2E checkout占有・release、Base / SHA、branch、active slice、tested commit、E2E generation / stateを変更しない。
+Chat rotationだけではIssue status、execution ownership / claim、implementation / Human E2E checkout占有・release、Base / SHA、branch、active slice、tested commit、E2E generation / stateを変更しない。
 実際にWorkをpause / releaseする場合は、適用される既存ownerの独立した手順に従う。
-既存SAYのpause / releaseのみ[LINEAR-ISSUES.md](./LINEAR-ISSUES.md)と[CHECKOUTS.md](./CHECKOUTS.md)の互換契約を使う。
+既存SAYのpause / releaseは[CHECKOUTS.md](./CHECKOUTS.md)と[EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md)のlocal safety boundaryに従う。GitHub Issue commentsとrepository stateから既存ownerを証明できなければ停止する。
 
 ## Role handoff and legacy compatibility
 
@@ -86,16 +86,13 @@ Chat rotationだけではIssue / Linear status、execution ownership / claim、i
 role変更のために新chatは不要であり、routingだけでは実行をadmitしない。
 
 **既にadmitされた未完了SAY generationだけ**は別の互換経路に留める。
-元のSAY Issue / generation identity、claim、lane、Base、checkpoint、minimum Linear status / release checkpointsを維持し、native Issueへ移行したり新しいSAY Workを開始したりしない。
+元のSAY Issue / generation identity、claim、lane、Base、checkpointを維持し、native Issueへ移行したりowner stateを推測したりしない。
 既存SAYのimplementation完了後は、正確なreleaseと`IMPLEMENTATION RELEASED` / Lane release checkpointの確認を**legacy E2E startより前**に行う。
-Human-test checkoutがBUSYでも完了したimplementation claimを保持せず、必要なlegacy `In Review` checkpointで待つ。
+Human-test checkoutがBUSYでも完了したimplementation claimを保持せず、release済みcheckpointをcanonical GitHub Issue commentに記録して待つ。Issue stateは[ISSUES.md](./ISSUES.md)のcurrent state-label ruleに従う。
 曖昧なownerや未完了releaseはfail closedする。
 
-既存SAYの詳細なhandoff / release / recoveryは[EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md)、[CHAT-IMPLEMENTATION.md](./CHAT-IMPLEMENTATION.md)、[CHECKOUTS.md](./CHECKOUTS.md)、[LOCAL-TOOLS.md](./LOCAL-TOOLS.md)、[LINEAR-ISSUES.md](./LINEAR-ISSUES.md)がownerする。
-旧multi-lane / release→E2Eの全文が必要な場合だけ[変更前のimmutable CHAT-WORKFLOW.md](https://github.com/sayosomi/dev-context/blob/0671ef4150cc75d882e25d0a4867dde6100af14f/projects/nuinuiCAD/CHAT-WORKFLOW.md)を歴史資料として参照する。
-これは新規native admissionを許可しない。
-
-旧SAYのmutationでterminal outputが失われた場合、最初にread-only `nuinui last-result` と実checkout・GitHub・最低限のLinear checkpointを照合する。
+既存SAYの詳細なhandoff / release / recoveryは[EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md)、[CHAT-IMPLEMENTATION.md](./CHAT-IMPLEMENTATION.md)、[CHECKOUTS.md](./CHECKOUTS.md)、[LOCAL-TOOLS.md](./LOCAL-TOOLS.md)がownerする。
+旧SAYのmutationでterminal outputが失われた場合、最初にread-only `nuinui last-result` と実checkout、current GitHub Issue comments、repository stateを照合する。ownershipを一意に証明できなければ停止する。
 記録や結果が欠落・不一致・不完全ならmutationをblind retryせず、対応するlegacy ownerのexact recoveryへrouteする。
 この復旧手順をGitHub-native D1へ流用しない。
 

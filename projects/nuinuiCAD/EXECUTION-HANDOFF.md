@@ -10,8 +10,8 @@ GitHub-native Git-only D1 is active following the completed
 [dev-context #268](https://github.com/sayosomi/dev-context/issues/268)
 checkpoint. There is no new per-Task activation or separate approval round.
 New `sayosomi/nuinuiCAD#N` Work uses ordinary Git in the single registered
-implementation checkout. It does **not** use a SAY identifier, Linear execution
-checkpoint, `nuinui preflight`, `nuinui begin`, `nuinui handoff`, `nuinui release`,
+implementation checkout. It does **not** use a legacy SAY identifier or
+`nuinui preflight`, `nuinui begin`, `nuinui handoff`, `nuinui release`,
 or a new durable legacy slot. Legacy `FREE` / `preflight=PASS` is not native
 admission evidence and legacy `BLOCKED` alone does not diagnose native state.
 
@@ -58,20 +58,17 @@ data, create extra worktrees, or silently repair legacy records. Lost command
 output is not proof that a mutation failed; inspect real state before any
 separately authorized recovery. No blind retry or new mandatory safety gate.
 
-## Compatible pre-existing SAY only — immutable reference
+## Compatible pre-existing SAY only
 
 An actually **already admitted** SAY generation remains bound to its original
 claim, Issue, lane, Base, checkpoint, release and exact recovery contract; it
 must not be silently converted into native D1. Its compatible public
 `nuinui handoff <SAY-N> <expected-main-sha>` command, durable identity
 resolution, remote-topic modes, retained startup proof, `HANDOFF VERIFIED`,
-terminal failure rules and old Human/agent order are preserved in the
-[immutable pre-reduction EXECUTION-HANDOFF.md](https://github.com/sayosomi/dev-context/blob/a387b3b02460683fb8ccdf743600c0a5032d7990/projects/nuinuiCAD/EXECUTION-HANDOFF.md).
-Use that history only with [CHECKOUTS.md](./CHECKOUTS.md),
-[LOCAL-TOOLS.md](./LOCAL-TOOLS.md), [LINEAR.md](./LINEAR.md), and
-[LINEAR-ISSUES.md](./LINEAR-ISSUES.md) for an exact existing legacy owner.
-Completed Cloudflare Phase B is historical in [#268](https://github.com/sayosomi/dev-context/issues/268),
-not a new-work exception. Do not remove old executable, metadata or evidence.
+terminal failure rules and old Human/agent order remain governed by the current
+[CHECKOUTS.md](./CHECKOUTS.md) and [LOCAL-TOOLS.md](./LOCAL-TOOLS.md). Continue
+only when the GitHub Issue and local owner state agree; otherwise stop. Do not
+remove old executable, metadata or evidence.
 
 ## Maintenance boundary
 

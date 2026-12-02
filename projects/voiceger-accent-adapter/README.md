@@ -71,6 +71,6 @@ Treat normal repository unit tests and opt-in real Voiceger integration tests as
 
 ## Project separation
 
-Do not inherit or copy nuinuiCAD-specific Linear workflow, declared-lane semantics, Astra policy, Manual E2E policy, or other nuinuiCAD product rules into this project.
+Do not inherit or copy nuinuiCAD-specific declared-lane semantics, Astra policy, Manual E2E policy, or other nuinuiCAD product rules into this project.
 
 Reusable development mechanics should remain in shared dev-context owners instead of being duplicated here.

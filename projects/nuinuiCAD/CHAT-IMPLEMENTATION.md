@@ -9,13 +9,12 @@ review、PR/merge、後続処理を調整する。**Chatは実行状態の正本
 - **New GitHub-native Issue:** D1 Git-only route is active. Current scope/acceptance is the
   `sayosomi/nuinuiCAD#N` Issue body; material decisions/checkpoints are Issue comments. Use
   [CHECKOUTS.md](./CHECKOUTS.md) and [EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md), not legacy SAY `nuinui
-  begin/handoff/release` or Linear lifecycle. The historical activation/pilots are recorded in
+  begin/handoff/release` lifecycle. The historical activation/pilots are recorded in
   [dev-context #268](https://github.com/sayosomi/dev-context/issues/268); no per-Task D1 activation is
   required.
-- **Compatible pre-existing SAY only:** Continue the already-admitted legacy generation and its minimum Linear
-  checkpoint lifecycle until [dev-context #286](https://github.com/sayosomi/dev-context/issues/286) safely
-  retires it. Follow the separate legacy section below. Do not treat chat creation or rotation as a new lane
-  claim.
+- **Compatible pre-existing SAY only:** Continue an already-admitted legacy generation only when its GitHub
+  Issue identity and local claim / physical ownership agree. An unknown or conflicting owner blocks; chat
+  creation or rotation never creates a new lane claim.
 - **Implementation executor:** [CODING-AGENT.md](./CODING-AGENT.md) owns the lower-tier default (e.g. Luna)
   and Human-explicit upper-tier choice (e.g. Astra / Sol Xhigh), selected outside the prompt. Explicit
   upper-tier selection is not the separate Issue-body opt-in required for autonomous conformance
@@ -66,7 +65,7 @@ discard a changed checkout.
 
 ## Review, merge and completion
 
-- [LINEAR-GITHUB.md](./LINEAR-GITHUB.md) alone owns PR linking, independent review, required CI, head/base
+- [ISSUES.md](./ISSUES.md) owns PR linking, independent review, required CI, head/base
   freshness, safe auto-merge and ordinary merge. Use `Refs #N` for intermediate or incomplete acceptance;
   `Closes #N` only when the merge meets **all** acceptance, including any required Human Manual E2E.
 - When required CI is still running, only the policy's exact owner-authored `/auto-merge-reviewed` reservation
@@ -77,8 +76,8 @@ discard a changed checkout.
   missing required checks block; do not bypass or blindly retry.
 - After verified merge, read back authoritative GitHub `main`, PR/commit and Issue acceptance, record material
   checkpoints, and return the implementation checkout safely to its normal clean state using
-  [CHECKOUTS.md](./CHECKOUTS.md)'s reset-free Git-only transition. Do not create Linear status/checkpoint or
-  SAY claims for native Work.
+  [CHECKOUTS.md](./CHECKOUTS.md)'s reset-free Git-only transition. Do not apply legacy SAY identity or local
+  lifecycle state to native Work.
 - Merge is not automatically Issue completion. Required Human Manual E2E or any other remaining acceptance
   stays open and is handed to the relevant owner. Never equate E2E host setup, automated verification or a PR
   merge with Human PASS. Follow [ISSUES.md](./ISSUES.md) for evidence and Issue closure.
@@ -93,16 +92,16 @@ contract, or a concrete unavailable tool/action.
 The following rules apply **only** when the Task was already admitted into the legacy `nuinui` lifecycle.
 [CHECKOUTS.md](./CHECKOUTS.md) owns its durable lane state/recovery;
 [EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md) owns handoff identity; [LOCAL-TOOLS.md](./LOCAL-TOOLS.md) owns
-the exact command syntax; [LINEAR-ISSUES.md](./LINEAR-ISSUES.md) owns minimum legacy checkpoints.
+the exact command syntax. The current GitHub Issue body/comments own Work and checkpoint history.
 
-- Re-read remote/Issue contract, applicable historical Linear checkpoint and actual lane state. A request to
+- Re-read remote/Issue contract, relevant Issue comments, and actual lane state. A request to
   start/resume must lead to actual execution or the **first complete actionable Human command**, not a
   needless extra preflight round trip. Never ask the Human to repeat fresh evidence already supplied.
 - If local legacy lane startup is required, use the canonical named-argument `nuinui begin-command` generator.
   The Human executes its generated exact `nuinui begin` line **in the same terminal**, without reconstructing
-  arguments or returning the line to ChatGPT. Mark Linear `In Progress` and save the `Implementation
-  checkpoint` / durable claim only **after** verified `IMPLEMENTATION STARTED` success and post-write
-  read-back; a mere planned start is not `In Progress`.
+  arguments or returning the line to ChatGPT. Record the implementation checkpoint in the GitHub Issue
+  comment and save the durable claim only **after** verified `IMPLEMENTATION STARTED` success and local
+  post-write read-back; a mere planned start is not `In Progress`.
 - Give the selected Coding Agent the exact `nuinui handoff <SAY-N> <expected-main-sha>` command. The agent
   executes it first; its façade derives lane, branch, Base, claim and remote-topic mode from verified durable
   evidence, not caller guesses. After `HANDOFF VERIFIED`, proceed with implementation. Failure blocks and
@@ -124,25 +123,25 @@ the exact command syntax; [LINEAR-ISSUES.md](./LINEAR-ISSUES.md) owns minimum le
 ### Legacy merge, release and E2E barrier
 
 - Use the same independent pushed-HEAD review, protected PR and CI policy in
-  [LINEAR-GITHUB.md](./LINEAR-GITHUB.md). Work completion and physical lane release are distinct.
+  [ISSUES.md](./ISSUES.md). Work completion and physical lane release are distinct.
 - When merge is authoritatively confirmed, the Human runs the named `nuinui release-command --lane
   <implementation-lane> --issue <SAY-123> --claim <durable-claim>` generator and executes its generated exact
   positional release line **in the same terminal**. Do not transcribe main/merge SHA into a guessed topic
   checkpoint, reorder arguments or substitute a claimless signature. [LOCAL-TOOLS.md](./LOCAL-TOOLS.md) and
   [CHECKOUTS.md](./CHECKOUTS.md) own generator identity, mutation-time proof, duplicate receipts and recovery.
 - If required Human Manual E2E alone remains after merge, **release the completed implementation generation
-  first**, confirm `IMPLEMENTATION RELEASED` and read back its `Lane release checkpoint`; synchronize the
-  minimum applicable Linear `In Review` status; only then admit an E2E run. Do not retain the old
+  first**, confirm `IMPLEMENTATION RELEASED` and read back its `Lane release checkpoint`; record the verified
+  implementation release in the GitHub Issue comment; only then admit an E2E run. Do not retain the old
   implementation claim while waiting for a Human-test checkout, and do not treat a BUSY Human-test lane as
   justification to postpone release.
 - If release is interrupted or fails, never guess physical `FREE`, revive the old claim, reset metadata, or
   start E2E until the actual release/cleanup is verified under [CHECKOUTS.md](./CHECKOUTS.md). Merged+E2E-only
-  Work can remain `In Review` during release recovery; do not incorrectly revert it to `In Progress` because
-  the physical checkout is still BUSY/BLOCKED/RELEASE-PENDING.
+  Issue stays open during release recovery; apply the current Issue state-label rule rather than treating a
+  BUSY/BLOCKED/RELEASE-PENDING checkout as completed acceptance.
 - Declare **final closure** only after required acceptance and Human E2E finish, the actual legacy lane is
-  proven `FREE`, required Linear status and Lane release checkpoint are recorded, and
-  [LINEAR-ISSUES.md](./LINEAR-ISSUES.md)'s post-write verification succeeds. A successful physical release is
-  not undone because Linear bookkeeping fails. Do not demand a duplicate preflight solely to re-prove a
+  proven `FREE`, the Lane release checkpoint is recorded in local state and the GitHub Issue comment, and
+  both are read back. A successful physical release is not undone by an Issue update failure; keep the Work
+  open until its current Issue evidence is repaired. Do not demand a duplicate preflight solely to re-prove a
   complete successful release envelope.
 
 ## Chat rotation, loading and maintenance
@@ -153,5 +152,5 @@ authoritative state, and use actual pause/release policy only if Work itself pau
 
 Read this document and [CHAT-WORKFLOW.md](./CHAT-WORKFLOW.md) for implementation-chat lifecycle; load the
 phase-specific owners through [README.md](./README.md). Keep checkout state machines, agent eligibility,
-slicing, command mechanics, PR/CI and Linear status details in their existing canonical documents rather than
+slicing, command mechanics, PR/CI and Issue checkpoint details in their existing canonical documents rather than
 copying them here.
