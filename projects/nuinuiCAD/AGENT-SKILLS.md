@@ -1,38 +1,6 @@
-# nuinuiCAD-specific Agent Skills
+# nuinuiCAD-specific Agent Procedures
 
-nuinuiCAD固有のAgents custom skill。共通skillは [`../../shared/AGENT-SKILLS.md`](../../shared/AGENT-SKILLS.md) を参照する。
-
-## Make DSL Changes Safely
-
-`make-dsl-changes-safely`
-
-nuinuiCAD DSL変更専用のimpact-check skill。
-
-DSL変更時に、変更内容に応じて次のsurfaceを確認する。
-
-- tokenizer / scanner
-- parser / AST
-- semantic analysis / resolution
-- typecheck
-- lowering / compilation
-- runtime / evaluation
-- serializer / canonical formatting
-- completion
-- rename
-- navigation
-- diagnostics
-- source spans / ranges
-- statement identity
-- editor integration
-- tests / fixtures
-
-各surfaceを`affected | intentionally unchanged | deferred | not applicable`に分類する。
-
-目的は毎回すべて変更することではなく、affected layerが旧仕様のまま残る事故を防ぐこと。
-
-特にsource span、replacement range、`@`、`::`、property access、日本語identifier、relative/absolute offset、stable statement identityを壊さない。
-
-後続Taskに割り当てたsurfaceを先取りしない。
+Generic Coding Agent skill discovery and selection use the agent's native harness with the current task contract and repository instructions. This document does not prescribe implementation skills. Read it for the repository-owned Manual E2E skill boundary or the project-specific work-packet authority overlay. Shared ChatGPT procedures are routed by [`../../shared/AGENT-SKILLS.md`](../../shared/AGENT-SKILLS.md).
 
 ## nuinuiCAD Luna MCP-backed Manual E2E
 
@@ -61,37 +29,6 @@ Human = transport or Human-judgment executor when required
 - current fixture / oracle: current GitHub Issue Manual E2E plan
 
 LunaへManual E2E operator roleの中でimplementation fix、root-cause redesign、test-plan redesign、missing oracleの発明、Human judgmentをさせない。
-
-## Implementation skill selection
-
-nuinuiCADのrepository implementation / blocking fixは下位Coding Agent（Lunaなど）が既定。Humanが明示指定すれば上位Coding Agent（AstraやSol Xhighなど）を使用できる。選択のauthorityは[`CODING-AGENT.md`](./CODING-AGENT.md)。ChatGPTはcurrent Taskに必要なskillを選び、implementation promptへconstraint / procedureとして反映する。
-
-一般的なimplementation:
-
-- `keep-task-scope-tight`
-- `reuse-existing-architecture`
-- 必要なら`keep-code-context-small`
-
-DSL変更:
-
-- 上記に加えて`make-dsl-changes-safely`
-
-required gate failure修正:
-
-- `fix-precommit-errors`
-
-implementation後blocking review:
-
-- ChatGPTが`review-against-contract`を適用する。
-
-## Lane-aware use
-
-skill selectionは[`LANES.conf`](./LANES.conf)に宣言された`role=implementation` laneで共通。
-
-- laneのBase checkpointは [`CHECKOUTS.md`](./CHECKOUTS.md) / [`CODING-AGENT.md`](./CODING-AGENT.md) に従う;
-- skillを理由にactive slice途中でlatest mainをmerge / rebaseしない;
-- skillがscope expansionを要求しそうならcurrent workをcheckpointし、ChatGPTへ戻す;
-- `role=human-test` laneでimplementation skillを使わない。
 
 ## Manual E2E selection
 
