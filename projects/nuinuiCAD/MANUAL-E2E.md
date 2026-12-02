@@ -4,7 +4,7 @@
 
 Manual E2E in nuinuiCAD means verification that requires an actual nuinuiCAD execution environment that web ChatGPT cannot operate directly.
 
-Current Manual E2E execution policy is **Human only**. Every Manual E2E unit is operated by the Human in the production host. ChatGPT / Sol High owns plan construction, oracle definition, freshness review, result classification, and routing.
+Current Manual E2E execution policy is **Human only**. Every Manual E2E unit is operated by the Human in the production host. ChatGPT owns plan construction, oracle definition, freshness review, result classification, and routing.
 
 Each Manual E2E unit is classified by judgment only:
 
@@ -260,7 +260,7 @@ campaign success. Campaign completion and source-Issue closure also require
 the exact-generation host cleanup and independent checkout closure described
 by the existing lifecycle owners and [ISSUES.md](./ISSUES.md).
 
-## Result handling by Sol High
+## Result handling by ChatGPT
 
 A unit-level observed mismatch is a `FAIL` candidate for classification, not yet a confirmed product failure. Do not set Manual E2E to product `FAIL` or begin implementation-failure decomposition from an observation alone.
 
@@ -268,7 +268,7 @@ A unit-level observed mismatch is a `FAIL` candidate for classification, not yet
 
 After safely executable independent units have finished, or after execution has stopped by explicit Human instruction, aggregate available evidence under [common runtime control](#common-runtime-control-after-a-unit-result). If the aggregate contains a `FAIL` candidate and no explicit stop / pause interrupted before triage completes, Human must complete focused triage before any final Manual E2E product `FAIL` classification.
 
-Before cleanup, release, close, revert, or teardown would destroy the current failure state, preserve production host / session / fixture long enough to collect and record transient evidence needed to classify that failure. Sol High determines the focused evidence set from current production path and observed failure class; do not make Human mechanically collect every possible artifact.
+Before cleanup, release, close, revert, or teardown would destroy the current failure state, preserve production host / session / fixture long enough to collect and record transient evidence needed to classify that failure. ChatGPT determines the focused evidence set from current production path and observed failure class; do not make Human mechanically collect every possible artifact.
 
 Relevant transient evidence may include, when materially discriminating:
 
@@ -384,7 +384,7 @@ Completion of these requirements is an explicit stabilization-cycle re-entry rec
 
 After actual-host triage confirms product failure, classify same-key stabilization history before routing. A gated key must complete the cross-owner re-audit and re-entry rules above; a first ungated qualifying failure permits one normal focused fix/rerun.
 
-Use latest contract and implementation to identify failure class, semantic owner and fix scope. Record current decisions/evidence under [ISSUES.md](./ISSUES.md); consult [CONTRACT-REAUDIT.md](./CONTRACT-REAUDIT.md), [CONTRACT-DECISIONS.md](./CONTRACT-DECISIONS.md) and [IMPLEMENTATION-SLICING.md](./IMPLEMENTATION-SLICING.md) only as relevant. Product changes follow [CODING-AGENT.md](./CODING-AGENT.md), [CHAT-IMPLEMENTATION.md](./CHAT-IMPLEMENTATION.md), checkout and PR owners. Never modify product code in the Human-test checkout or create an Issue for every symptom.
+Use the latest contract and implementation to identify failure class, semantic owner, and fix scope. Record current decisions and evidence under [ISSUES.md](./ISSUES.md); consult [CONTRACT-REAUDIT.md](./CONTRACT-REAUDIT.md) and [CONTRACT-DECISIONS.md](./CONTRACT-DECISIONS.md) only as relevant. Product changes follow [CODING-AGENT.md](./CODING-AGENT.md) and [shared Git workflow](../../shared/GIT-WORKFLOW.md), with review and CI under [ISSUES.md](./ISSUES.md). Never modify product code in the Human-test checkout or create an Issue for every symptom.
 
 Verify, review, merge and rerun affected units; retain prior evidence and stabilization history. All required units must actually PASS before final Passed.
 

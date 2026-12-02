@@ -2,42 +2,44 @@
 
 ## Purpose and authority
 
-個別のGitHub Issue contractを、latest repositoryとcurrent nuinuiCAD rulesに照らして再調査する手順を定める。Normal routeはIssueごとのtargeted re-auditであり、bulk relabelではない。
+This document defines targeted re-audits of individual GitHub Issue contracts against the latest product repository and current nuinuiCAD policy. Re-audit one Issue at a time; do not bulk relabel Issues.
 
-Current Issue body / comments / freshness / completionは[`ISSUES.md`](./ISSUES.md)、product decisionとdecompositionは[`CONTRACT-DECISIONS.md`](./CONTRACT-DECISIONS.md)、chat routingは[`CHAT-WORKFLOW.md`](./CHAT-WORKFLOW.md)、implementation slicingは[`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md)がownerする。Existing legacy executionはcurrent GitHub Issue commentsとlocal ownership evidenceが一致する場合だけ継続できる。不一致または不足はblockerとする。
+Current Issue body, comments, freshness, labels, and completion are owned by [ISSUES.md](./ISSUES.md). Product decisions and decomposition are owned by [CONTRACT-DECISIONS.md](./CONTRACT-DECISIONS.md). Implementation is owned by [CODING-AGENT.md](./CODING-AGENT.md) and uses Git mechanics from [shared Git workflow](../../shared/GIT-WORKFLOW.md). Native Human E2E remains under [MANUAL-E2E.md](./MANUAL-E2E.md) and its linked owners. Historical ownership ambiguity never authorizes mutation.
 
 ## Individual re-audit
 
-古い`contract:ready` text / labelがあることだけを根拠にcontractを維持しない。対象Issueを一件ずつfreshに読み、関係する範囲で次を再確認する。
+Do not keep an old contract:ready text or label solely because it already exists. Read the target Issue and fresh current authorities; check the relevant items:
 
-- latest Project Contextとcurrent durable rules;
-- latest remote `sayosomi/nuinuiCAD`のactual implementation、owner、API、data flow、supported surface;
-- repository normative specification / policyとIssueのcurrent semantics / acceptance;
-- current Issue body / material comments / related Issues / PRsにある過去decisionと、今も有効なもの;
-- recently merged foundationやrelated workによって実装済み・一部実装済み・duplicate・superseded・不要となったscope;
-- dependency / blocker / parent-child / same-Issue decomposition boundary;
-- Manual E2Eの必要性、oracle、fixture、Human executor;
-- current executable sliceとexecution route。ordinary GitHub-native startupは一般D1 activation checkpoint後にGit-only routeを使う。それ以前のstartupは保留する。
+- latest Project Context and current durable rules;
+- the latest remote sayosomi/nuinuiCAD implementation, owner, API, data flow, and supported surface;
+- repository normative specifications or policies and the Issue's current semantics and acceptance;
+- current Issue body, material comments, related Issues, and PRs, including which older decisions remain valid;
+- whether recently merged work made some scope complete, partial, duplicate, superseded, or unnecessary;
+- dependencies, blockers, parent/child links, and same-Issue decomposition;
+- need for Manual E2E, its oracle and fixture, and the Human executor;
+- the bounded implementation scope and ordinary Git/PR route.
 
-古いcontractを正当化するためではなく、current authorityから新たに判断する。旧decisionが整合する箇所は維持し、stale / contradictory / over-specified / under-specifiedな箇所を明示する。current authorityが複数の合理的な選択を残す場合は`contract:pending`にし、durable product decisionをChatGPTが代わりに決めない。executable contractに必要なprerequisiteが欠ける場合は`contract:blocked`にする。E2Eのみが残る場合の状態は[`ISSUES.md`](./ISSUES.md#github-native-issue-state-labels)に従う。
+Keep decisions that remain consistent with current authority and make stale, contradictory, over-specified, or under-specified parts explicit. If current authority leaves multiple reasonable product choices, set contract:pending and return the decision to ChatGPT or the Human. If a required prerequisite is unavailable, set contract:blocked. If only Human E2E remains, use the state rule in [ISSUES.md](./ISSUES.md#github-native-issue-state-labels).
+
+Existing metadata or an unclear historical owner is not a general implementation gate. Preserve actual unresolved work or live conflicting operations; do not infer ownership or clear state from an old record.
 
 ## Freshness and concurrent-write guard
 
-Issueを変更する直前に、target Issue body / material comments、latest repository / relevant normative owner、関係するIssue / PRをfreshに再取得する。調査snapshot後にHumanまたは別chatが追加したcontract updateを消さない。
+Immediately before changing an Issue, refresh its body and material comments, the latest repository and relevant normative owners, and related Issue/PR state. Preserve decisions added by a Human or another author after the audit snapshot.
 
-Independentな追記はreconcileする。scope、acceptance、またはdurable decisionが競合し一意に解決できない場合はstale writeを行わずHumanへ戻す。write後はIssueを再取得し、body、comments、state label、open / closed stateが意図したcurrent recordになったことを確認する。
+Reconcile independent additions. If scope, acceptance, or a durable decision conflicts and cannot be resolved uniquely, do not write a stale update; return the decision to the Human. After an authorized Issue write, fetch it again and confirm the body, comments, labels, and open/closed state match the intended current record.
 
-個別re-auditではIssue固有のsubstantiveな結果を記録する。必要に応じて、current implementation / primary owner、残すdecisionと更新するassumption / acceptance、code・normative spec・Issueの不一致と根拠、別Workへ移管またはsupersedeされたscope、dependency / decomposition、未解決のHuman decisionとその理由、Manual E2E / automated verificationのcurrent shapeを含める。Current contractはIssue bodyへ反映し、material evidence / rationale / audit resultはcommentsへ残す。Issue本文へobsolete historyを積み重ねず、chat transcriptを複製しない。
+Record substantive, Issue-specific findings. As applicable, include the current implementation owner, decisions kept or assumptions updated, code/spec/Issue discrepancies with evidence, scope moved or superseded, dependencies and decomposition, unresolved Human choices, and the current Manual E2E or automated verification shape. Keep current contract in the Issue body and material evidence or rationale in comments; do not copy chat transcripts.
 
 ## Completion
 
-個別re-auditが完了したら、同じcheckpointで次を行う。
+At the same checkpoint:
 
-1. Issue bodyをcurrent valid contractへ更新し、必要なevidence / rationaleをcommentへ残す。
-2. [`ISSUES.md`](./ISSUES.md#github-native-issue-state-labels) の必須state label ruleに従い、状態labelをcurrent evidenceと同期する。
-3. Manual E2E、dependency、Issue boundaryを再評価する。
-4. current executable sliceがある場合はimplementation slicing / execution routeを確認する。GitHub-native Workのstartupは一般D1 activation checkpoint前なら保留し、checkpoint後はGit-only policyに従う。
-5. Close前にはlatest repository `main`、Issue body / comments、required review / verification、全acceptance、Required Human Manual E2Eを独立に確認する。mergeだけで未完了Issueをcloseしない。
-6. write後のIssue read-backと状態labelの検証を同ownerの規則に従って完了する。
+1. Update the Issue body to the current valid contract and record necessary evidence or rationale in comments.
+2. Keep the state label consistent with current evidence under [ISSUES.md](./ISSUES.md#github-native-issue-state-labels).
+3. Reassess Manual E2E, dependencies, and Issue boundaries.
+4. If implementation remains, confirm its ordinary workflow in [CODING-AGENT.md](./CODING-AGENT.md) and [shared Git workflow](../../shared/GIT-WORKFLOW.md).
+5. Before closing, independently confirm latest repository main, Issue body/comments, required review and verification, all acceptance, and required Human Manual E2E. A merge alone does not close unfinished Work.
+6. Read back any Issue write and verify the state label.
 
-re-audit自体は完了したがproduct decision待ちなら`contract:pending`を残す。再調査の結果、Workが不要・duplicate・scope移管済みと判明した場合はGitHub Issue lifecycleに従い整理し、Readyに戻すことを目的にしない。
+If re-audit is complete but a product decision remains open, keep contract:pending. If the Work is no longer needed, is duplicate, or moved to another scope, follow the Issue lifecycle rules; do not force it back to Ready.

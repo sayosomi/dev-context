@@ -1,31 +1,8 @@
 # nuinuiCAD GitHub Issues — Work and contract policy
 
-この文書は `sayosomi/nuinuiCAD` のGitHub Issue authoring、current Work contract、readiness、completionをownerする。移行全体の承認と履歴は [dev-context #268](https://github.com/sayosomi/dev-context/issues/268)、入口は [nuinuiCAD Project Context](./README.md) がownerする。
-
-## Activation boundary
-
-C1 GitHub Issues Work authority is active after its coordinated owner PR was
-merged and authoritative GitHub `main` was read back.
-
-The separate D1 general Git-only route becomes effective only after its
-coordinated policy PR is independently reviewed, merged, read back on
-authoritative dev-context `main`, and recorded as the activation checkpoint in
-[dev-context #268](https://github.com/sayosomi/dev-context/issues/268). The
-completed #1374 pilot was one-off operational proof under a Human-waived
-policy-amendment prerequisite, not strict compliance with the unchanged
-pre-activation policy and not general activation. Until the general checkpoint
-is recorded, do not start ordinary GitHub-native implementation. After it, use
-the Git-only route without a separate per-Task approval or activation step.
-
-Reservation-free fixed-SHA audits are the normal route for new GitHub-native
-Research/Improvement evaluator Work only after the D2-C policy PR is
-independently reviewed and merged, its changes are read back on authoritative
-dev-context `main`, and a separate explicit activation checkpoint is recorded
-in #268. The D2-B pilot supplied historical operational proof, but neither its
-completion nor D1 implementation activation activates the evaluator route.
-Until all D2-C activation conditions are met, do not start a new
-reservation-free evaluator audit. The D2-B SHA remains historical evidence,
-not a fixed revision for later audits.
+This document owns GitHub Issue authoring, current Work contracts, readiness,
+and completion for sayosomi/nuinuiCAD. The project entrypoint is
+[nuinuiCAD Project Context](./README.md).
 
 ## Authority and identity
 
@@ -37,74 +14,23 @@ not a fixed revision for later audits.
 
 GitHub Issue numberとSAY identifierは別のidentityであり、相互に置き換えない。dev-context自身のIssueは [root ISSUES.md](../../ISSUES.md) がownerする。このproject policyへdev-contextのpersistent worktree routingを持ち込まない。
 
-## Evaluator audit checkpoints
+## Evaluator audit evidence
 
 Current evaluator Research/Improvement Work is tracked in a canonical GitHub
-Issue. The Issue body owns its current bounded semantic scope, acceptance, and
-non-goals. Comments retain material decisions, fixed-revision evidence,
-residual dispositions, and operational checkpoints.
+Issue. Its body owns bounded semantic scope, the exact tested SHA, acceptance,
+and non-goals. Comments retain material decisions, evidence, findings, and
+residual dispositions. Keep reproductions, reducers, logs, and other run
+artifacts outside the product checkout.
 
-Use explicit comment headings and record:
+Record the tested revision, current source and normative oracle, minimal
+reproduction, independent reproduction, nearby controls, expected and actual
+results, the first useful incorrect boundary, and residual scope. Follow the
+read-only evidence and checkout boundary in [ASTRA-AUDIT.md](./ASTRA-AUDIT.md).
 
-- `Evaluator audit start`: canonical Issue, existing checkout identity,
-  branch, exact fixed SHA, bounded scope, absolute evidence location outside the
-  checkout, executor, and explicit confirmation that the checkout is
-  available with no unfinished implementation or competing audit.
-- `Evaluator audit progress`: fixed SHA, current scope, absolute evidence location,
-  retained findings, residual dispositions, and any remote-main drift. The
-  audit SHA and scope remain fixed for that run; a required change stops it and
-  requires a new admission.
-- `Evaluator audit stop`: stop reason/outcome, confirmation that all audit
-  execution using the checkout has stopped, and retained evidence/residuals.
-- `Evaluator audit final checkout proof`: unchanged repository/worktree
-  identity, branch `main`, HEAD equal to the original fixed SHA, clean tracked
-  and untracked state, complete declared/registered two-checkout topology,
-  unchanged detached Human E2E checkout and idle state, current read-only
-  legacy ownership exclusion state with no unresolved owner or malformed
-  required record, and retained evidence/residuals. Record remote-main
-  drift without incorporating it. This is Sol's executor proof, not
-  independent verification and not a release checkpoint.
-- `Independent final checkout verification PASS`: ChatGPT posts this
-  checkpoint on the canonical product evaluator Research/Improvement Issue
-  immediately in the same continuation after independently accepting the
-  Human's complete output from the one read-only verification block. The block
-  is prepared after Sol's final audit report and executor checkout proof, uses
-  the current run's external evidence directory and original fixed SHA, and is
-  executed once by the Human without a separate approval round. No additional
-  verifier agent is required. ChatGPT assesses the returned output itself and
-  does not claim to have run the local checker.
-
-  Record, without exposing secrets: the current run identity, evidence
-  directory, and original fixed SHA; the complete `LANES.conf` / registered
-  topology result; each checkout's lane, absolute path, canonical repository
-  identity, declared role and idle policy, and verified state (`main` at the
-  exact fixed SHA and clean; `human-e2e` detached at its unchanged admission
-  HEAD and clean/idle); the current read-only legacy ownership and audit
-  exclusion state, with no active claim, lock, release-pending state,
-  reservation, malformed or missing required record, or ambiguous owner;
-  the retained report, evidence, and matching start, any progress, stop,
-  and executor-proof checkpoints; and the process/occupancy conclusion
-  that audit-owned processes stopped and no conflicting or unexplained
-  activity involves either checkout. A historical metadata snapshot or
-  recursive fingerprint comparison is not required. State explicitly that
-  this PASS ends the audit-specific exclusion for both checkouts.
-
-  This checkpoint establishes physical checkout reuse eligibility only. It
-  does not close the Research Issue or admit a later implementation, evaluator
-  audit, or Manual E2E operation. Keep the Research Issue open while residual
-  scope remains; any later operation requires its own separate fresh
-  admission. On `BLOCKED`, error, incomplete output, or ambiguity, do not post
-  this PASS and do not lift the exclusion.
-
-Issue comments are operational checkpoints, not atomic or machine-enforced
-locks. An unmatched audit-start comment, missing executor proof, missing
-independent PASS, or ambiguous execution state blocks implementation, another
-audit, Manual E2E, and checkout transition until explicit investigation and
-complete independent post-audit verification resolve it. A stop or executor
-proof comment alone is not proof that either checkout is safe to reuse.
-Detailed physical admission and recovery remain owned by
-[`CHECKOUTS.md`](./CHECKOUTS.md).
-
+Audit start/progress/stop/release comments, an independent Human checkout
+proof, and a separate local admission check are not required. An audit finding
+does not authorize implementation; use a separate authorized implementation
+Issue when a repair is needed.
 ## Native Issue authoring
 
 新しいWorkはGitHubの `sayosomi/nuinuiCAD#N` をcanonical IDとしてauthorする。Issue bodyにはcurrent problem、scope、required direction、dependencies、executable acceptance / verification、non-goalsを記録する。Materialな調査evidence、decision rationale、PR / audit checkpointはcommentsへ残す。
@@ -128,15 +54,28 @@ Open Work Issueには、内容を表す `type:` ラベルを**原則ちょうど
 
 過去のclassification / state labelを新しいGitHub-native Issueの分類・状態として再解釈しない。既存Issueに残るlabelは履歴として保持し、current `type:` / stateと一律に置換しない。
 
-### Tier-specific native D1 implementation scope
+### Bounded implementation Issue scope
 
-Native D1 implementation Issueは、boundedな**semantic mission / observable acceptance**、独立したsemantic oracle、関連するproducing owner / interface、required verification、non-goals、safety/stop limitsを具体的に記載する。
+A product implementation Issue defines a bounded semantic mission and
+observable acceptance, an independent oracle, relevant producing owners and
+interfaces, required verification, writable paths, exclusions, and safety
+limits. The current product [AGENTS.md](https://github.com/sayosomi/nuinuiCAD/blob/main/AGENTS.md)
+also applies. [CODING-AGENT.md](./CODING-AGENT.md) owns the implementation
+rules; do not use an agent's model choice to infer authority.
 
-**Humanが実際のUIで上位implementation Coding Agentを明示選択した場合だけ**、Issue中の想定source file/symbol一覧は調査のguideであり、修正可能なpathの網羅的allowlistではない。independent Base FAILとfirst-incorrect producing ownerの証拠に基づく必要最小限の横断修正、および正当な修正によって古くなったhistorical regression fixture/assertionの意味的に検証済みの更新は、[`CODING-AGENT.md`](./CODING-AGENT.md)の制約下で追加のper-file Human approvalなしに実施できる。新しいpath/ownerと因果関係は報告する。新機能・別mission・materialなsemantic/architecture/API/依存関係変更まで許可するものではない。
+Lower-tier implementation is the default and retains strict Issue-specific
+writable paths and owner boundaries. A Human may explicitly authorize an
+existing bounded upper-tier causal-repair scope; [CODING-AGENT.md](./CODING-AGENT.md)
+defines the first-owner correction boundary and its stop conditions. Never
+infer that authorization from a prompt, self-report, or Issue wording. An
+upper-tier choice does not authorize autonomous conformance discovery.
 
-**下位Coding Agentには従来のIssue-specificな厳格なwritable file/owner boundariesを明示して維持する。** 事前に許可していないpathやmaterial scopeへ進む前に従来どおりescalateする。Issueの表現、prompt、agent自身の申告から上位tierを推定しない。Humanによる当該Taskの上位tier選択を確認できない場合は、下位tierの厳格な境界を適用する。executor/tierを途中変更する場合はChatGPT/Humanがtier-specificなcontractを再確認してから追加mutationする。
-
-上位tierの選択だけでautonomous conformance discoveryは始められない。closed matrix、独立oracle、budgetおよび**別個のIssue本文の完全一致opt-in** `Autonomous conformance discovery and repair: authorized` が必要。D2-Cのfixed-SHA read-only auditはimplementationに変わらず、compatible pre-existing SAYやcheckout、review、CI、Human Manual E2Eのgateも緩和しない。
+Autonomous conformance discovery and repair requires the exact Issue-body
+field **Autonomous conformance discovery and repair: authorized** plus the
+settled oracle, closed matrix, owners, numeric exploration ceiling,
+verification, guardrails, exclusions, and stop conditions defined in
+[CODING-AGENT.md](./CODING-AGENT.md). No other wording or linked read-only audit
+implies opt-in.
 
 ## Contract state and Work completion
 
@@ -168,82 +107,85 @@ Issue bodyはcurrent meaningだけを持ち、obsoleteなcontract historyは積�
 
 ## PR relationship and merge policy
 
-Implementation PRは対応するGitHub Issueを明示的にreferenceする。
+An implementation PR explicitly references its product Issue:
 
-```text
-Refs #N
-```
+    Refs #N
 
-Post-merge verification、follow-up audit、またはその他のacceptanceが残る場合は`Refs #N`を使う。PR mergeと、すでに完了したrequired verificationだけでIssueのfull acceptanceを満たす場合に限り、次を使ってよい。
-
-```text
-Closes #N
-```
-
-Acceptanceが未検証のまま、PRがmergeされたという理由だけでIssueを自動closeしない。
+Use Refs #N while post-merge verification, Human E2E, or other acceptance
+remains. Use Closes #N only when merging the PR and already completed required
+verification satisfy the Issue's full acceptance. Do not close an Issue only
+because its PR merged.
 
 ### Sequential PRs
 
-同一Issueに対する複数のsequential PRは[`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md)に従う。
+Split one Issue across multiple PRs only at a natural, coherent merge point.
+Use one implementation PR at a time. Each intermediate PR uses Refs #N, and
+the Issue remains open. After an intermediate PR merges, read back the
+authoritative main and record its PR, merge, and remaining acceptance before
+starting the next PR from freshly verified current main. Do not integrate an
+unmerged prior slice or use a separate integration watermark. The final PR may
+use Closes #N only if all acceptance is complete; otherwise use Refs #N.
 
-- Intermediate PRは`Refs #N`を使い、coherentなmerge checkpointを作り、Issueをcloseしない。
-- Intermediate merge後は、PR URL、verified checkpoint、remaining acceptanceをGitHub Issue commentへ記録し、次sliceの開始前にintended baseを確認する。
-- Final PRはfull-acceptance条件を満たす場合だけ`Closes #N`を使う。Human Manual E2Eが残る場合は`Refs #N`を使い、Issueをopenのままにする。
+### Review, CI, and protected merge
 
-### Review, CI, and merge authorization
+A Human instruction to begin or continue the Work authorizes the ordinary safe
+implementation, PR, protected merge, and completion path. It does not authorize
+a new product decision, destructive recovery, or bypass of required review or
+verification.
 
-HumanによるWork開始またはexecution track継続の指示は、normal safe implementation、PR operation、protected merge、completion recordを認可し、intermediate / final PRごとの追加merge approvalやper-Task D1 activationは要求しない。新しいproduct / UX / scope decision、contract readinessの喪失、unresolved required failure、unsafe owner / interference conflict、destructive operation、ambiguous stateでは停止する。
+Before merge:
 
-Mergeまたはauto-merge reservationごとに:
+- Complete the Issue-specific local verification required by current product
+  AGENTS.md and the authorized Issue. Keep every existing local obligation
+  until #356's separate CI allocation and activation criteria are met; this
+  policy change does not activate them.
+- Obtain an independent review of the exact pushed PR HEAD. Any later commit
+  requires the applicable verification and a new exact-HEAD review.
+- Freshly verify the current Issue, PR head, base, authoritative main,
+  mergeability, repository protection, and required CI evidence. Review and
+  tests must apply to the exact pushed revision and relevant base. If base
+  drift invalidates reviewed or tested evidence, re-audit and obtain the
+  required fresh proof.
+- Confirm that every required check and specific required CI step succeeded.
+  Aggregate green alone does not replace step-level evidence required by the
+  Issue or current AGENTS.md. Failure, cancellation, required skips, missing
+  evidence, or unknown status blocks merge.
+- Use the ordinary protected merge. Do not bypass branch protection and do
+  not create or rely on a CI-pending auto-merge reservation.
 
-- Sliceのmerge checkpointとrequired focused verificationを満たす。
-- Coding Agentのself-reportではなく、pushed exact HEADを独立reviewする。後続のpushed code changeには適用されるverificationとexact-HEAD re-reviewが必要。
-- Canonical Issue、PR/head/base、authoritative remote `main`、relevant post-integration drift、mergeability、required protection / CIをfreshに確認する。[`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md)のintegration watermarkと`NON-INTERFERING` drift ruleに従い、`main`が進んだだけで定例reintegrateしない。
-- Unresolved blocker、failed / unproven required checks、head/base ambiguity、unexpected ownership / contract changeがあればmergeしない。Branch protectionをbypassせず、agent報告のCI evidenceを代用しない。
+If required CI is still pending, wait for its actual result. Notifications are
+evidence only; they never authorize automatic resume, rerun, repair, merge, or
+Issue updates. After a merge, read back authoritative main, the PR and merge
+commit, remaining acceptance, and Human E2E status. A required Human E2E
+remains Human-only; the existing explicit pre-merge exception and its failure
+blocking rule remain in force. Host setup or CI success is not an E2E PASS.
 
-Required CIがすでに成功している場合はauto-mergeを要求しない。PR、reviewed HEAD、current `main`、drift、required CI、mergeability、existing authorizationをfreshに確認してordinary protected mergeを行う。CI failure、cancellation、unresolved / skipped required check、unknown statusはmergeの許可にならない。
-
-### GitHub Actions auto-merge reservation — CI pending
-
-`sayosomi/nuinuiCAD`でrequired `CI`がqueued / in progressの間に、pushed exact HEADへのindependent blocking reviewが`PASS`なら、ChatGPTはOWNER-authored PR Conversation commentを1回だけ投稿してよい。本文は次の4行を正確に使い、SHAは40文字のlowercaseとする。
-
-```text
-/auto-merge-reviewed
-head=<reviewed 40-character lowercase SHA>
-base=<fresh authoritative main 40-character lowercase SHA>
-review=PASS
-```
-
-`review=PASS`は実際のChatGPT blocking reviewを表す。Commentはreviewの代替ではなく、repository OWNERである`sayosomi`だけが投稿する。WorkflowはPR contextからPR numberを取得する。
-
-投稿前にfresh GitHub stateから次を証明する。
-
-- PRはopen、non-draft、`main`向けで、head / base両repositoryが`sayosomi/nuinuiCAD`。Reviewed HEADはcurrent PR headと一致する。
-- `base`はcurrent authoritative `main` SHAと一致する（PR `baseRefOid`だけでは不足）。Reservationでは通常のnon-interfering driftと異なり、current `main`がreviewed HEADのancestorであり、mergeabilityが一意で、既存reservationがない。
-- Actual protected required checkはGitHub Actions Appの`CI`。Reviewed HEADに対応するunambiguousな`pull_request` CI workflow runだけがpendingで、CI job failureはなく、required `CI` aggregatorは未完了である。Workflowが進行中と明確なら、aggregator checkがまだ現れていない事実だけではreservationを妨げない。
-- 欠落、複数、または曖昧なrun、status、permission、API data、check、identity、protection proofはfail closedする。
-
-OWNER commentは[`.github/workflows/auto-merge-reviewed.yml`](https://github.com/sayosomi/nuinuiCAD/blob/main/.github/workflows/auto-merge-reviewed.yml)を起動する。Workflowはmutation直前にeligibilityを再確認し、`enablePullRequestAutoMerge(expectedHeadOid, mergeMethod: MERGE)`で**予約だけ**を行う。`mergePullRequest`、`gh pr merge --auto`、force/admin/bypass、direct-merge fallbackによる直接mergeは禁止する。
-
-Reservation成功は、workflowのsuccess outputとfresh PR read-backの両方が`auto_merge.merge_method=merge`および`enabled_by=github-actions[bot]`を示す場合だけ認める。Comment投稿やworkflow開始だけでは証明にならない。Workflow failure、ambiguous state、unexpected reservationでは、再投稿・cancel・置換の前に調査する。
-
-Reservation mutation前にrequired CIが完了した場合、workflowはfail closedし、直接mergeしない。Fresh evidenceがordinary merge条件とexisting authorizationを満たす場合だけ、別のordinary merge routeを使える。Head / main drift、identity ambiguity、CI failureはharmlessなCI-completion raceではない。
-
-### Notification, resume, and completion
-
-Verified reservation後、chatでCIを待ったりpollしたりせず、そのexecution trackを終了する。Required CIがgreenになればGitHubがprotected mergeを行う。[`discord-bot-automerge-reconcile.yml`](https://github.com/sayosomi/nuinuiCAD/blob/main/.github/workflows/discord-bot-automerge-reconcile.yml)はbot mergeをreconcileし、Discord通知とdurable GitHub receiptを記録し、通知漏れにはbounded scheduled fallbackを持つ。[`discord-merge-notification.yml`](https://github.com/sayosomi/nuinuiCAD/blob/main/.github/workflows/discord-merge-notification.yml)もCI failureを通知する。
-
-Discord success / failure通知はautomatic resume、rerun、repair、merge、Issue / status updateを許可しない。Humanの明示的resume後に限り、fresh PR/head/base/CI/contract/authoritative-merge evidenceから継続する。Failureをflakyと決めつけたりblind retryしたりせず、既存のCI incidentとblocking-fix ownership ruleに従う。
-
-PR reservationまたはmergeだけではIssueをcloseしない。Merge確認後にauthoritative `main`、PR / merge commit、remaining acceptance、Human Manual E2E stateをread backする。Required Manual E2EはHuman-onlyでpost-mergeがdefaultであり、残る間はIssueをopenにする。明示的なpre-merge E2E exceptionが未解決failureを返した場合はmergeをblockする。Host preparation、CI、PR mergeはE2E PASSではない。
+A deferred Human E2E is not unfinished implementation and does not by itself
+prevent a later implementation. Preserve an actual live conflicting operation
+and stop when it affects the requested work. Existing metadata alone is not a
+general implementation gate. Same-Task continuation uses its existing branch
+and preserves authorized changes under the shared Git safety rules.
 
 ## Freshness and concurrent-write protection
 
-Issue作成、contract更新、readiness変更、completionの直前に、対象Issue body / material commentsとlatest repository stateをread backする。related Issue / PRやnormative ownerがcontractに影響する場合もfreshに確認する。
+Before Issue creation, contract update, readiness change, or completion, refresh
+the target Issue body and material comments and the latest relevant repository
+state. Refresh related Issues/PRs and normative owners when they affect the
+contract.
 
-Humanまたは別chatのwriteをstale snapshotから消さない。独立した追記はreconcileし、scope / acceptance / decisionが競合して一意に統合できない場合はwriteを止めてHuman判断を求める。write後もIssueを再取得して内容・stateを確認する。
+Do not erase a Human or other author's update from a stale snapshot. Reconcile
+independent additions. If scope, acceptance, or a durable decision conflicts
+and cannot be resolved uniquely, stop the write and return the choice to the
+Human. Read the Issue back after each authorized write.
 
-`contract:ready`はimplementation開始許可ではない。implementation直前にcurrent owner、dependencies、acceptance、latest repository、execution routeを再auditする。fact driftだけでcontract choiceが変わらなければReadyを保ってrefreshする。Materialな選択が発生すればPendingへ戻し、必須prerequisiteを失えばBlockedにする。一般activation checkpoint後のimplementation startupは、current Issue contractと既存Git-only safety policyに従う。contract readinessはWorkの状態であり、D1に追加のper-Task approval / activationを要求しない。
+contract:ready does not replace the implementation-start re-audit. Before
+implementation, verify the current product repository and AGENTS.md, the
+Issue's scope and dependencies, required verification, concluded prior work,
+clean checkout, and a fresh origin/main. Follow [CODING-AGENT.md](./CODING-AGENT.md)
+and [shared Git workflow](../../shared/GIT-WORKFLOW.md) for safe branch use.
+Do not require Human LOCAL CHECK PASS.
+Preserve work and stop if the current state is unsafe or conflicting; do not
+repair it by reset, stash, force, or deletion.
 
 ## Existing GitHub history
 
@@ -251,7 +193,13 @@ Humanまたは別chatのwriteをstale snapshotから消さない。独立した�
 
 ## Maintenance boundary
 
-本documentはGitHub Issueのauthoring、current contract、readiness、freshness、PR linking / review / CI / merge、completion、history preservationをownerする。Cutover checkpointは[#268](https://github.com/sayosomi/dev-context/issues/268)、checkout / implementation lifecycleは[`CHECKOUTS.md`](./CHECKOUTS.md)、[`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md)、および各role ownerが定める。個別TaskのSHA、branch、progressをこのdurable policyへ保存しない。
+This document owns nuinuiCAD Issue authoring, current contracts, readiness,
+freshness, PR relationships, review, CI, merge, completion, and history
+preservation. Ordinary implementation policy is in [CODING-AGENT.md](./CODING-AGENT.md)
+and Git mechanics in the [shared Git workflow](../../shared/GIT-WORKFLOW.md).
+Native Human E2E and recovery remain in [MANUAL-E2E.md](./MANUAL-E2E.md) and
+its linked owners. This document does not store per-Task branch, SHA, or
+progress records.
 
 ## Native GitHub Manual E2E checkpoints
 

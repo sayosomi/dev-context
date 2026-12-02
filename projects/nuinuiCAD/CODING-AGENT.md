@@ -1,47 +1,87 @@
 # nuinuiCAD Implementation Coding Agent Policy
 
-## Current and legacy routes
+## Ownership and ordinary implementation workflow
 
-This document owns nuinuiCAD implementation Coding Agent selection, its project role boundary and tier-specific causal repair authority, the two direct-execution exceptions, and the autonomous-conformance Issue opt-in. Detailed checkout, handoff, slicing, integration and E2E mechanics remain with their existing owners.
+The authorized product Issue and current product AGENTS.md define the scope,
+writable paths, required verification, and stop conditions. This document owns
+implementation-agent policy, bounded causal repair authority, direct-execution
+exceptions, and the autonomous-conformance opt-in. Git mechanics belong to
+[shared Git workflow](../../shared/GIT-WORKFLOW.md). Current decisions and
+scope live in the Issue body/comments; implementation evidence lives in Git,
+PRs, and checks.
 
-- **Native GitHub D1:** consume the single Human `nuinui-checkout-check` PASS and perform only the prescribed mutation-boundary recheck; use the activated Git-only checkout/startup route in [`CHECKOUTS.md`](./CHECKOUTS.md) and [`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md). Current contract and material checkpoints live in GitHub Issue body/comments; execution evidence in commits/PR/checks. Native Issues use no legacy SAY identifier or `nuinui begin/handoff/release` lifecycle.
-- **Compatible pre-existing SAY:** retain the legacy admitted claim, Base, Integration Watermark, current GitHub Issue comment checkpoints and canonical `nuinui handoff` only while the existing owner remains proven. [`CHECKOUTS.md`](./CHECKOUTS.md), [`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md) and [`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md) own the local safety details.
-- **Shared contracts:** [Coding Agent workflow](../../shared/CODING-AGENT-WORKFLOW.md), [prompt style](../../shared/AGENT-PROMPT-STYLE.md), [prompt preflight](../../shared/AGENT-PROMPT-PREFLIGHT.md). Read current execution role/checkout from [`LANES.conf`](./LANES.conf); do not infer lane topology from historical names or the agent's initial `pwd`.
-- **D2-C fixed-SHA read-only audit** remains under [`ASTRA-AUDIT.md`](./ASTRA-AUDIT.md). Audit executor escalation, reservation, budgets and final proof are separate from source implementation.
+Keep one active implementation per repository. For a new Task, use the
+existing primary checkout at `/Users/yosomi/Code/nuinuiCAD` only after the
+prior implementation has concluded.
+Verify origin points to sayosomi/nuinuiCAD, the working tree is clean, and no
+prior implementation work remains unresolved. Fetch origin and verify the
+current origin/main, switch to main, fast-forward only to that verified main,
+then create a topic branch from it. If a branch or checkout cannot be updated
+safely, preserve its state and report the actual condition. Do not use reset,
+stash, force-switch, force-push, or rebase as default recovery.
 
-## Implementation agent selection and roles
+A same-Task continuation uses its existing branch and preserves authorized
+dirty changes under the shared Git safety rules. Do not start a different Task
+on unresolved work. Complete the Issue-specific implementation and required
+current local verification, then commit and push normally. Open a PR, obtain
+independent review of the exact pushed HEAD, satisfy required CI, use the
+ordinary protected merge, read back authoritative main, and safely return the
+primary checkout to main with fast-forward-only Git. Do not create an
+auto-merge reservation or an integration watermark.
 
-**Lower-tier Coding Agents (Luna, etc.) are the default.** A Human may explicitly choose an **upper-tier Coding Agent (Astra, Sol Xhigh, etc.)** for ordinary implementation or blocking fixes, including compatible pre-existing SAY execution. Upper-tier selection does **not** authorize autonomous conformance; that scope separately requires the exact Issue-body opt-in below.
+If a Human explicitly owns pushing for a particular project or Task, preserve
+that assignment.
 
-The Human chooses the actual product/model/effort and UI session outside the implementation prompt. ChatGPT may recommend a tier and a new session by default; narrow same-branch, same-slice continuation may reuse a session. No product/model/effort or self-reported model family is a prompt-level admission identity.
+Keep all existing Issue-specific local verification obligations until the
+separate #356 activation criteria are satisfied. This policy change does not
+activate CI allocation or change CI configuration. A deferred Human E2E is
+not unfinished implementation and does not by itself block a later Task.
+Preserve an actual live conflicting operation; old metadata alone is not a
+general gate for new implementation. Never clear a generation, process, or
+legacy record to make work appear idle.
 
-- **ChatGPT:** fetch fresh remote/current Issue authority; settle product/architecture and acceptance, semantic owner, scope, slice, lane, checkpoints and prompt; decide failure classification, review, integration and merge.
-- **Selected implementation Coding Agent:** implement the authorized source slice, test, diagnose in-scope failures, commit/push, and resolve approved integration conflicts. No open-ended product design, unrelated cleanup, unapproved dependencies or architecture decisions.
-- **Human:** select actual agent, approve genuine decisions, perform eligible deterministic terminal operations and Human-only Manual E2E. Terminal assistance is not a second source-code implementation executor.
+## Coding Agent role and bounded causal repair
 
-Web ChatGPT may not directly edit nuinuiCAD product source through GitHub. Ordinary source implementation/repair uses an existing manifest-declared `role=implementation` checkout.
+Lower-tier implementation is the default. A Human may explicitly authorize
+an existing bounded upper-tier causal-repair scope for a particular Issue.
+No model, tier, prompt wording, or agent self-report expands authority. The
+assigned Coding Agent implements the approved scope, runs its required
+verification, commits and pushes, and reports the exact pushed SHA and
+results. It does not invent product decisions, add unrelated cleanup or
+dependencies, or redesign architecture. Human GUI execution and judgment for
+Manual E2E remain Human-only.
 
-## GitHub-native D1 causal repair authority — Human-selected upper tier only
+An explicitly authorized upper-tier causal scope still requires a bounded
+semantic mission and observable acceptance, an independent semantic oracle,
+relevant producing owners and interfaces, required verification, exclusions,
+and safety limits. Anticipated file and symbol paths are guidance rather than
+an exhaustive mutation allowlist only for that expressly authorized scope.
+After independently reproducing a failure against the authorized Base and
+identifying its earliest incorrect producing owner, the agent may make the
+smallest causally necessary first-owner correction and directly affected
+source, tests, fixtures, and expected values across newly reached paths
+without another per-file approval. Report the new paths, owners, and causal
+reason. Keep exact Base FAIL, neighboring controls, corrected PASS, and
+required contract-preserving regression, parity, and full-suite verification.
 
-This rule applies **only while the Human has explicitly selected an upper-tier implementation Coding Agent** in the actual UI for the current GitHub-native D1 Task. The lower-tier default (Luna, etc.) retains the existing strict Issue-specific writable file/owner limits and escalation; neither a prompt nor an agent self-report proves upper-tier selection. If the Human's upper-tier choice for the current Task cannot be confirmed, apply these lower-tier strict limits rather than infer elevated authority. Switching the executor/tier mid-Task requires ChatGPT/Human to recheck the intended tier-specific Issue scope **before any additional mutation**. This rule does not broaden compatible SAY or convert D2-C read-only audit work into implementation.
+An unrelated historical test path qualifies only when the authorized repair
+itself made an existing assertion or fixture stale and the corrected
+expectation is independently established from the semantic oracle. Never
+skip, relax, waive, or weaken a check, or add a production bypass to make a
+failure disappear.
 
-The Issue must still bound the **semantic mission and observable acceptance**, independent semantic oracle, relevant producing owners/interfaces, required verification, exclusions, and safety limits. For the Human-selected upper tier only, anticipated file/symbol paths are **guidance, not an exhaustive mutation allowlist**. Once a defect has been independently reproduced against Base and its earliest incorrect producing owner identified, the agent may make the **smallest causally necessary first-owner correction** and directly affected source, tests, fixtures and expected values across previously unlisted paths, without a new per-file Human scope approval. The newly reached files/owners and causal reasons must be reported. Retain exact Base FAIL, neighboring controls, corrected PASS, and required contract-preserving regression, parity and full-suite verification.
-
-An unrelated historical test path qualifies only when the authorized correctness repair itself made an existing assertion/fixture stale **and** the corrected expectation is established independently from the semantic oracle. Never skip, relax, waive or weaken a check, or add a compensating production bypass, to make a failure disappear.
-
-A truly new feature/mission, unresolved semantic oracle or product decision, material semantic-owner/interface/API/architecture/dependency redesign, Human-only GUI/host proof, unsafe/unowned checkout, unexpected drift, exceeding a closed exploration ceiling, or actual process/resource risk still requires a safe checkpoint and **BLOCKED**. Merely crossing an anticipated file-path boundary within the unchanged authorized semantic mission is not a stop condition for the eligible upper tier. All ordinary D1 Human LOCAL CHECK, volatile ownership recheck, non-force Git, independent exact-HEAD review, protected PR/CI, and Human Manual E2E gates remain mandatory. Upper-tier selection **alone** never authorizes autonomous conformance discovery; that mode still needs the separate exact Issue-body opt-in below.
-
-## Execution safety and evidence
-
-Use [`CHECKOUTS.md`](./CHECKOUTS.md) and [`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md) for canonical exact admission/startup. After the Human's one-command PASS, verify only changed/volatile remote `main` and topic refs, branch/HEAD/clean state, and conflicting ownership immediately before mutation; do not rebuild the full inventory. Re-read the current Issue scope and comments. A dirty/untracked file, wrong branch, lock/release state, remote drift, ownership conflict or ambiguity is a stop. Preserve state; no reset, stash, rebase, force, overwrite, deleting user work, new checkout/worktree or legacy-metadata repair. Never merge/rebase main mid-slice; integrate only at the checkpoint in [`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md).
-
-Keep changes within the settled semantic mission and agreed verification, applying the tier-specific path/owner boundary above; commit intended files only, normal non-force push, and report branch, Base SHA, exact pushed HEAD, changes, commands/results, acceptance, blockers and residual risks. Retain independent pushed-HEAD blocking review, protected PR/CI and required Human Manual E2E gates. On ambiguous scope, oracle, dependencies or safety, preserve only a safe checkpoint and return to ChatGPT/Human.
-
-For compatible pre-existing SAY, target the assigned checkout irrespective of initial `pwd` and execute the **exact** supplied `nuinui handoff <SAY-N> <expected-main-sha>` as its first identity operation. A failed handoff stops; do not redundantly rebuild helper-owned proof or blindly retry. This command is never a native GitHub startup step.
+A new feature or mission, unresolved oracle or product decision, material
+owner/interface/API/architecture/dependency redesign, Human-only GUI proof,
+unsafe or unowned checkout, unexpected drift, exceeding an authorized closed
+exploration ceiling, or actual process/resource risk requires a safe
+checkpoint and BLOCKED. Crossing an anticipated path boundary inside the same
+authorized semantic mission is not by itself a stop condition for the
+expressly authorized upper-tier scope. The lower-tier default retains strict
+Issue-specific writable-path and owner limits.
 
 ## Autonomous conformance discovery and repair — explicit Issue-body opt-in
 
-Autonomous conformance is a separately authorized D1 **implementation** mode, not the D2-C audit, a different lane, or a new approval/metadata mechanism. An upper-tier agent can be selected without invoking this mode. The following settled oracle, matrix, budgets and stop conditions remain authoritative.
+Autonomous conformance is a separately authorized **implementation** mode, not a read-only evaluator audit or a separate checkout/metadata mechanism. An upper-tier agent can be selected without invoking this mode. The following settled oracle, matrix, budgets and stop conditions remain authoritative.
 
 
 The current implementation Issue body must contain the explicit field
@@ -83,7 +123,7 @@ from historical audit findings.
   actual hangs, resource exhaustion, or other safety failures, preserve a
   safe pushed checkpoint and stop for diagnosis. Prefer existing runner
   controls; do not add a new quota or ledger, promise endless execution, or
-  waive platform limits. D2-C read-only evaluator audits retain their own
+  waive platform limits. read-only evaluator audits retain their own
   separate per-run accepted-program and Rust-request budgets unchanged.
 - **Acceptance and verification:** define expected results, required controls,
   reproduction and regression evidence, and the criteria for matrix
@@ -114,8 +154,8 @@ One Issue may cover multiple in-scope defects; do not automatically create a
 separate Bug Issue for each family.
 
 Keep edits and tests within the Issue's authorized semantic mission,
-owners/interfaces and verification boundary. Only a Human-selected upper-tier
-GitHub-native D1 executor may also follow the first-owner and causally stale
+owners/interfaces and verification boundary. Only a Human-authorized upper-tier
+Coding Agent may also follow the first-owner and causally stale
 regression path exception above; a newly discovered file/producer within the
 unchanged mission is not by itself a material scope expansion. Lower-tier
 agents retain strict Issue-specific writable boundaries. Do not change the
@@ -127,71 +167,97 @@ expected and actual result, exact candidate revision, completed and residual
 matrix cells, source changes, verification, and Git checkpoints in the existing
 Issue/PR surfaces.
 
-This mode remains an implementation Task: use the ordinary D1 Git-only
-admission, single registered implementation checkout, GitHub-native branch and
-checkpoint lifecycle, independent pushed-HEAD review, protected PR/CI, and
-Human Manual E2E requirements. It does not use D2-C audit admission,
-fixed-SHA read-only execution, audit reservations, or audit final-checkout
-closeout. Manual E2E remains Human-only. Human chooses the actual
+This mode follows the ordinary implementation workflow in the existing
+primary checkout, with the required local verification, independent
+pushed-HEAD review, protected PR/CI, and Human Manual E2E requirements. It does
+not use the read-only audit's fixed-SHA boundary, reservations, or final
+checkout proof. Manual E2E remains Human-only. Human chooses the actual
 implementation-agent product, model, and effort in the Codex UI outside the
 prompt. Do not name, prescribe, or verify those selections in the prompt.
 
 ## ChatGPT direct-execution exceptions
 
-### Documentation / policy direct execution exception
+### Documentation and policy
 
-Repository-owned documentation / specification / policy workはsource-code implementationとは別のexecution classとする。
+Repository-owned documentation, specification, and policy work is a separate
+execution class from product source implementation. ChatGPT may perform the
+work directly only when all of these conditions hold:
 
-次の条件をすべて満たすdocumentation/policy Taskは、implementation Coding Agentを使わずChatGPTがremote repository上で直接実行してよい。
+- The target is limited to repository-owned documentation or policy, such as
+  docs, AGENTS.md, README.md, ARCHITECTURE.md, or CHANGELOG files.
+- No source code, test code, fixture, build configuration, CI, runtime behavior,
+  or generated artifact changes.
+- Before editing, the Human explicitly approves a plan naming the target files,
+  current problem, purpose, and intended change.
+- The approved plan may include new product, UX, architecture, engineering, or
+  operational rules when those decisions are stated in the plan.
+- The latest remote repository, current management/specification state, and
+  relevant policy owners are checked before editing.
+- Read-only or focused documentation/policy consistency checks are sufficient;
+  no source implementation test-debug loop is needed.
+- The work remains within the approved documentation/policy scope.
 
-- 変更対象が`docs/**`、`AGENTS.md`、repository/project `README.md`、`ARCHITECTURE.md`、CHANGELOG等のrepository-owned documentation / specification / policy fileに限定される;
-- source code、test code、fixtures、build設定、CI、runtime behavior、generated artifactを変更しない;
-- target file、current problem、change purpose、intended change summaryをユーザーへ事前提示し、ユーザーの明示的な許可を得ている;
-- 文面修正だけでなく、新しいproduct / UX / architecture / engineering / operational ruleを決定する変更も、この明示的なplanのscope内であれば対象にできる;
-- latest remote repository、current management/spec state、関連するpolicy ownerを確認してから編集する;
-- verificationがdocumentation/policy consistencyを確認するread-only / focused checkで足り、source-code implementation-side test-debug loopを必要としない;
-- scopeがdocumentation / specification / policy workからsource-code implementationへmaterially拡大しない。
+Use ordinary Git, PR, independent exact-HEAD review, required CI, and protected
+merge. This exception does not waive those requirements. If source, tests,
+generated output, broad implementation debugging, or work beyond the approved
+plan becomes necessary, stop and return to the ordinary implementation route.
+Do not commit a new policy or product rule without explicit Human approval.
 
-この例外ではimplementation lane、Base checkpoint、implementation-agent sessionを要求しない。ChatGPTが編集、必要なfocused verification、blocking review、commit / push / mergeまで担当してよい。Work contractとmaterial checkpointはGitHub Issue body/commentsへ、execution evidenceはGitHub commits / PRs / checksから確認する。Legacy ownerがcurrent Issueとlocal stateから確認できない場合は停止する。
+### Narrow CI and repository-tooling work
 
-ユーザーの許可なしに新しいrepository policy / product ruleをChatGPT判断だけで直接commitしてはならない。許可済みplanの意味上のscopeを越える場合はwrite前にplanを更新して再承認を得る。
+A narrow, uniquely determined CI/tooling-only change that is independent of
+product implementation may also be performed directly by ChatGPT when all of
+these conditions hold:
 
-途中でsource code / test / generated outputの変更、broad implementation-side debugging、または許可済みplanを越える変更が必要になった場合は例外を解除し、通常のimplementation Coding Agent lifecycleへ戻す。
+- The target is limited to a CI workflow/configuration, repository-only
+  automation/tooling, or narrow wiring of an existing repository check.
+- It does not change product source, runtime or DSL semantics, fixtures,
+  generated artifacts, or product build output/packaging semantics.
+- The latest remote repository makes the intended narrow change unambiguous.
+- Before editing, the Human explicitly approves a plan naming the target files,
+  current problem, purpose, and intended change.
+- Focused CI/tooling verification is sufficient; no broad test-debug loop is
+  needed.
+- Manual E2E is not required.
+- The change does not need conflict resolution, integration-heavy work, or
+  ambiguous failure diagnosis.
 
-### Narrow CI/tooling direct execution exception
+A typical case is adding one existing repository check to an existing CI job.
+Use ordinary Git, PR, independent exact-HEAD review, required CI, and protected
+merge. Check remote freshness and target-file freshness immediately before
+editing. If drift changes the intended scope or verification route, stop and
+reassess. If product source, broad debugging, conflict resolution, or excluded
+work becomes necessary, stop direct execution and return to the ordinary
+implementation route. This exception does not restore the old only_chatgpt
+execution model.
 
-CI / repository tooling / automation workのうち、product implementationから独立した**狭く一意なCI/tooling-only変更**は、source-code implementationとは別のexecution classとする。
+## Terminal operation and Human E2E
 
-次の条件をすべて満たすTaskは、implementation Coding Agentを使わずChatGPTが直接実行してよい。
+The assigned agent runs routine terminal operations in the existing primary
+checkout. Human terminal assistance is limited to an approved, bounded command
+when the agent lacks the required local capability; follow the shared Human
+terminal instructions. Human assistance does not transfer source ownership.
+Do not use Human exact-fix or integrate-clean operations as an implementation
+route.
 
-- targetがCI workflow / CI config、repository-only automation / tooling、またはrepository checkの狭い配線変更に限定される;
-- product source implementation、runtime semantics、DSL semantics、fixtures、generated artifacts、product build output / packaging semanticsを変更しない;
-- latest remote repositoryからintended changeが一意に決まり、implementation scopeが狭い;
-- target file、current problem、change purpose、intended change summaryをユーザーへ事前提示し、ユーザーの明示的な許可を得ている;
-- verificationがread-onlyまたはfocusedなCI/tooling checkで完結し、broad test-debug loopを必要としない;
-- Manual E2Eを必要としない;
-- conflict resolution、integration-heavy work、またはambiguous failure diagnosisを必要としない。
-
-典型例は、既存CI jobへrepository内にすでに存在するcheck commandを1 step追加するだけで、上記条件をすべて満たす変更である。
-
-この例外ではdeclared execution lane、Base checkpoint、implementation-agent sessionをclaimしない。ChatGPTがbranch、edit、focused verification、blocking review、commit / push、PR、mergeを担当してよい。Work記録はGitHub Issue body/commentsとrepository evidenceに残す。Legacy ownerがcurrent Issueとlocal stateから確認できない場合は停止する。
-
-write直前にlatest remote SHAとtarget file freshnessを再確認する。freshness driftによってintended change、scope、またはverification routeが一意でなくなった場合はwriteせず再評価する。
-
-途中でproduct source / runtime behavior / DSL semantics側の変更、broad debugging、conflict resolution、integration-heavy work、またはその他の除外scopeが必要になった場合はdirect executionを停止し、通常のimplementation Coding Agent + declared implementation lane lifecycleへ戻す。
-
-このexceptionは旧 `only_chatgpt` execution model全体を復活させるものではない。
-
-## Human assistance and legacy integration
-
-**Single obvious source fix:** a Human may run one specifically authorized textual `exact-fix` invocation only under the eligibility, scope and safety checks in [`CHECKOUTS.md`](./CHECKOUTS.md) and [`LOCAL-TOOLS.md`](./LOCAL-TOOLS.md). No general source implementation, design, debug loop, conflict resolution or ambiguous repair is authorized.
-
-**Deterministic conflict-free legacy integration:** after fresh Base/current-main drift and contract audit, eligible conflict-free merge-only integration with settled verification may use Human `nuinui integrate-clean`. Relevant semantic drift, conflicts, verifier diagnosis, source changes, integration repair or uncertain state return to the assigned Coding Agent. Existing Review Head/Integration Watermark and required CI/blocking review remain in force. See [`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md), [`CHECKOUTS.md`](./CHECKOUTS.md), and [`LOCAL-TOOLS.md`](./LOCAL-TOOLS.md).
-
-Simple deterministic terminal commands are Human assistance under [`CHECKOUTS.md`](./CHECKOUTS.md) and [shared Agent Skills](../../shared/AGENT-SKILLS.md), not transfer of source ownership. Confirmed Manual E2E implementation failures are fixed on a free implementation lane, **not** in the Human-test checkout, and rerun on a new exact tested commit under [`MANUAL-E2E.md`](./MANUAL-E2E.md).
+Human alone launches and judges actual GUI Manual E2E under [MANUAL-E2E.md](./MANUAL-E2E.md).
+Never fix product code in the Human-test checkout. A confirmed E2E product
+failure returns to an authorized Issue and ordinary implementation in the
+primary checkout; rerun affected units against the new exact tested revision.
 
 ## Continuity
 
-Current Work uses the GitHub Issue body for scope, Issue comments for decisions and pushed continuation checkpoints, and commits/PRs/checks for implementation facts. Continue compatible pre-existing SAY only when the current Issue and local ownership state agree. Reconstruct current remote/Issue authority across chats; do not manufacture lengthy handoff transcripts.
+Use the current GitHub Issue for scope and decisions and current Git branches,
+commits, PRs, and checks for implementation facts. Same-Task continuation uses
+the existing branch and preserves authorized work. Reconstruct current facts
+from GitHub and the repository; no chat role or handoff record changes Work
+status, branch, SHA, or E2E state.
 
-Canonical owners: [`CHECKOUTS.md`](./CHECKOUTS.md) (checkout, admissions and exceptions), [`EXECUTION-HANDOFF.md`](./EXECUTION-HANDOFF.md) (startup), [`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md) (slicing and integration), [`AGENT-SKILLS.md`](./AGENT-SKILLS.md) (skills), [`LOCAL-TOOLS.md`](./LOCAL-TOOLS.md) (helpers) and [`MANUAL-E2E.md`](./MANUAL-E2E.md) (Human testing).
+Canonical owners: [ISSUES.md](./ISSUES.md) (Issue contract, review, CI, and
+merge), [shared Git workflow](../../shared/GIT-WORKFLOW.md) (Git mechanics),
+the current product [AGENTS.md](https://github.com/sayosomi/nuinuiCAD/blob/main/AGENTS.md),
+[ASTRA-AUDIT.md](./ASTRA-AUDIT.md) (read-only evaluator audit),
+[AGENT-SKILLS.md](./AGENT-SKILLS.md) (project skill overlay),
+[LOCAL-TOOLS.md](./LOCAL-TOOLS.md) and [CHECKOUTS.md](./CHECKOUTS.md) (native
+E2E and actual historical recovery), and [MANUAL-E2E.md](./MANUAL-E2E.md)
+(Human testing).

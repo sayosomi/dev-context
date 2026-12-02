@@ -51,12 +51,12 @@ Historically, the former `Executor: Luna` VS Code Manual E2E used:
 
 - Read [`projects/nuinuiCAD/README.md`](./README.md) first as the nuinuiCAD project entrypoint before applying this project-specific authority / state overlay.
 - current Work / contract authorityはGitHub Issue bodyとする。Materialなevidence / decisionsはIssue commentsに記録し、execution factsはGitHub commits / PRs / checksから確認する。
-- repository / declared-lane / checkpoint stateは [`CHECKOUTS.md`](./CHECKOUTS.md)、[`CODING-AGENT.md`](./CODING-AGENT.md)、およびshared declared-lane ownerに従う。
+- implementation scopeとordinary Git workflowは [CODING-AGENT.md](./CODING-AGENT.md) と [shared Git workflow](../../shared/GIT-WORKFLOW.md) に従う。Native Human E2Eと実際に必要なlegacy recoveryは [CHECKOUTS.md](./CHECKOUTS.md) と [LOCAL-TOOLS.md](./LOCAL-TOOLS.md) に従う。
 - active interim routingは [`CODEX-ONLY-INTERIM.md`](./CODEX-ONLY-INTERIM.md) がActiveな場合に読み、現在のruleを記録する。
-- recipient / executorごとのroutingは [`CHAT-COORDINATOR.md`](./CHAT-COORDINATOR.md)、[`CHAT-WORKFLOW.md`](./CHAT-WORKFLOW.md)、[`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md)、[`MANUAL-E2E.md`](./MANUAL-E2E.md)、[`LOCAL-TOOLS.md`](./LOCAL-TOOLS.md) のうちrelevantなownerを読む。
+- ordinary implementationは [CODING-AGENT.md](./CODING-AGENT.md) と [shared Git workflow](../../shared/GIT-WORKFLOW.md) を使う。Human E2Eまたはlegacy command/recoveryが関係する場合だけ、[MANUAL-E2E.md](./MANUAL-E2E.md)、[CHECKOUTS.md](./CHECKOUTS.md)、[LOCAL-TOOLS.md](./LOCAL-TOOLS.md) のrelevantなownerを読む。
 - `nuinui` local-state evidenceとManual E2Eのcurrent oracleは、shared packet contractに必要な場合だけproject ownerからfreshに取得する。
-- nuinuiCAD固有のdeclared-lane、checkpoint、Manual E2E、recipient / executor terminologyをshared skillへ戻さない。
+- nuinuiCAD固有のManual E2Eやhistorical recovery detailsをshared skillへ戻さない。laneやcheckpoint fieldsを通常implementation packetへ追加しない。
 
 このoverlayはshared skillのfreshness、unknown preservation、no-guessing、no-write、stop-condition semanticsを弱めない。policy本文をpacketへ複製せず、競合・stale evidence・不明ownerは推測で埋めず停止する。
 
-すべてのskillはparent task、repository `AGENTS.md`、current GitHub Issue contract、declared-lane policyを上書きしない。
+すべてのskillはparent task、repository AGENTS.md、current GitHub Issue contract、ordinary Git safetyを上書きしない。

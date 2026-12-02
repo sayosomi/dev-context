@@ -6,20 +6,20 @@ implementation contractの策定時に、platform標準挙動やnuinuiCADの既�
 
 ChatGPTは既存authorityから決められる事項を自分でcontractへ落とし、ユーザー確認は実際にproduct / UX / future semanticsが分岐する判断へ絞る。
 
-この文書は、追加Work / scopeをsame Issueに残すかindependent Issueへ分けるかもownerする。chat session / Issue Authoring運用は [`CHAT-WORKFLOW.md`](./CHAT-WORKFLOW.md)、PR / execution sliceの分け方は [`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md) がauthority。
+この文書は、追加Work / scopeをsame Issueに残すかindependent Issueへ分けるかをownerする。Issue contractから実装へ進むrouteは[ISSUES.md](./ISSUES.md)、[CODING-AGENT.md](./CODING-AGENT.md)、[shared Git workflow](../../shared/GIT-WORKFLOW.md)に従う。
 
 ## Issue Authoring boundary
 
-Issue作成、Bug調査、仕様相談、contract策定、acceptance整理、dependency / decompositionは`CHAT-WORKFLOW.md`のIssue Authoring chatで並行して行ってよい。
+Issue作成、Bug調査、仕様相談、contract策定、acceptance整理、dependency / decompositionはread-onlyなauthoring workとして扱い、repository implementationと分ける。
 
 Issue Authoringはrepository implementationではない。
 
-- Authoring chat数にimplementation capacity上限を適用しない。
-- execution laneをclaimしない。
-- contractをReadyにしただけではimplementationを開始しない。各Workのstartup gateはcurrent policyとIssue identityに応じて適用する。
-- compatible pre-existing SAY taskのrepository implementation / blocking fixは、Ready後にmanifest-declared implementation laneへ割り当て、既存lifecycleのCoding Agent ruleに従って実行する。一般D1 activation checkpoint後のGitHub-native Workはsingle-checkout Git-only routeに従う。checkpoint前はstartupしない。
+- Issue authoringや調査を実装開始と取り違えない。
+- Ready contractだけではimplementationを開始しない。
+- 新しいimplementationは、prior workの結了とcleanなexisting primary checkoutを確認し、current origin/mainからordinary Gitでtopic branchを作る。
+- 実際に残る既存operationが新しいWorkと競合する場合は保全して停止する。古いmetadataの存在だけを一般的なimplementation gateにしない。
 
-複数Authoring chatが同じIssueを扱う場合、GitHub Issue write前にcurrent body / material commentsを再取得し、別chatのcurrent decisionを失わない。競合するproduct decisionをlast-write-winsで上書きしない。
+Issueを更新する前にcurrent body / material commentsを再取得し、Humanや別のauthorによるcurrent decisionを失わない。競合するproduct decisionをlast-write-winsで上書きしない。
 
 ## Rule
 
@@ -53,18 +53,46 @@ Issueのimplementation contractを策定するとき、次のいずれかから�
 
 ### Interactive decision for embodied UX branches
 
-real product branchのうち、差がplacement、density、hierarchy、visual emphasis、selection、hover/focus、keyboard、scroll、resize等の**体験可能なUX**として現れ、文章説明よりhands-on比較の方が判断しやすい場合は、[`CHAT-AUTHORING.md`](./CHAT-AUTHORING.md) のInteractive Decision Mockを使ってよい。
+real product branchのうち、差がplacement、density、hierarchy、visual
+emphasis、selection、hover/focus、keyboard、scroll、resize等の体験可能な
+UXとして現れ、文章説明よりhands-on比較の方が判断しやすい場合は、
+Interactive Decision Mockを使ってよい。
 
-順序は必ず次とする。
+典型例:
 
-1. latest repository / platform / normative spec / durable policyから一意に決まる事項を先に除外する。
-2. 残ったreal UX branchだけをmockの比較軸にする。
-3. fake / static fixtureでproduction semanticsから分離できる範囲に限定してHumanへ触って比較してもらう。
-4. Humanが選んだ結果をcurrent GitHub Issue body / commentsへ記録して初めてproduct decisionとして扱う。
+- placement / panel split / toolbar placement
+- information density / row height / card-vs-table
+- hierarchy / grouping / disclosure
+- visual emphasis / cue placement / detail hierarchy
+- hover / focus / selection / context menu interaction
+- keyboard interaction / tab behavior
+- resize / narrow-width behavior
+- 複数の独立したUX branchを組み合わせた比較
 
-mockそのもの、fixture、仮interaction、default variantはauthorityではない。mockで見せたからという理由でDSL semantics、diagnostic meaning、persistence、canonical ownership、runtime architecture、compatibility等を決めない。
+次をすべて満たすときに使う。
 
-mockとtarget hostに差がある場合、その差が選択判断へ影響し得ることを明示する。host固有挙動を正確に確認しなければ決められないbranchは、approximationだけでReadyにしない。
+1. latest repository、normative specification、policyを確認しても複数の合理的なuser-facing UX選択肢が残る。
+2. 選択差が見た目、空間、操作感として体験可能で、hands-on比較に意味がある。
+3. fake / static fixture dataでproduction semanticsから安全に分離できる。
+
+進め方:
+
+1. latest repository、spec、current GitHub Issueから一意に決まる事項を先に除外する。
+2. Human判断が必要なUX branchだけを独立した比較軸として整理する。
+3. disposableなinteractive mockを作り、必要なbranchをtoggle / selectable variantとして触れる状態にする。
+4. 判断に関係する場合はclick、keyboard、scroll、resize、themeなども近似する。
+5. browser approximation等でtarget hostそのものではない場合、その差を明示する。
+6. Humanが触って選択した結果だけをcurrent product decisionとしてGitHub Issue body / commentsへ記録する。
+7. 選択結果をacceptance criteria / Manual E2E planへ落とし、他のcontract条件も満たせばcontract:readyへ進める。
+
+mockそのもの、fixture、仮interaction、default variantはauthorityではない。
+mockで見せたことだけを理由にDSL / document / persistence semantics、
+runtime evaluation、diagnostics、canonical data ownership、source of truth、
+architecture、host lifecycle、production transport、compatibility、migration、
+またはcurrent authorityから一意に決まるbehaviorを決めない。target hostとの差が
+判断に影響し得る場合は明示し、実hostの確認が必要なbranchをapproximationだけで
+Readyにしない。Issue authoring用mockはproduction codeから分離した比較用artifactであり、
+production implementationやdurable specificationではない。
 
 ## Ready contract refresh vs Pending
 
@@ -109,7 +137,7 @@ Issue boundaryは「original feature全体の完成に必要か」だけでは�
 - semantic completion / verification oracleがcurrent Issueと不可分;
 - current Issueのimplementation sliceを分けるだけで十分で、Work scopeを移す理由がない。
 
-same Issueでも複数sequential PR / execution routeへ分けてよい。詳細は`IMPLEMENTATION-SLICING.md`。
+same Issueを複数PRへ分ける場合は、自然なmerge boundaryごとにsequentialに進める。各PRのreview、CI、merge、次のPRのfresh baseは[ISSUES.md](./ISSUES.md)がownerする。
 
 ### Extract a new / existing leaf Issue
 
@@ -133,33 +161,28 @@ original Issueを完了させた後でも延期可能な追加feature / cleanup 
 
 ### Short decision tree
 
-```text
-real independent scope + semantic owner + independent acceptance + safe completion?
-  YES -> new / existing leaf Issueを検討
-  NO  -> same Issue
+    real independent scope + semantic owner + independent acceptance + safe completion?
+      YES -> new or existing leaf Issueを検討
+      NO  -> same Issue
 
-same Issueだがimplementation boundaryは分けられる?
-  YES -> Same Issue + sequential slice / PR
+    same Issueだが自然なimplementation boundaryを分けられる?
+      YES -> same Issueでsequential PR。次は前PRのmerge/read-back後に開始
+      NO  -> one coherent PR
 
-additional Workはoriginal completion後でも独立延期可能?
-  YES -> new Issue
-```
+    additional Workはoriginal completion後でも独立延期可能?
+      YES -> new Issue
 
-Issue boundary、chat、execution laneは別判断。
+Implementation route:
 
-```text
-new leaf Issue
-  -> Authoring / GitHub Issue contract ready
-  -> native GitHub Issue: after the general D1 activation checkpoint, implementation uses the Git-only workflow
-  -> compatible pre-existing SAY task: existing lifecycle checkpoint and declared-lane startup rules
+    authorized Issue + current product AGENTS.md
+      -> ordinary implementation in the existing primary checkout
+      -> current verified origin/mainからtopic branch
+      -> bounded implementation and required verification
+      -> sequential PRs as needed; each next PR starts after previous merge/read-back
+      -> exact pushed HEAD independent review, required CI, protected merge
 
-same Issue next slice
-  -> GitHub-native Work: fresh topic branch from the latest verified main under IMPLEMENTATION-SLICING.md
-  -> compatible pre-existing SAY Work: current legacy lane or safe checkpoint / later restart
-  -> implementation Coding AgentはLuna xhigh
-```
-
-execution capacity / laneは`LANES.conf` + `CHECKOUTS.md`、implementation executorは`CODING-AGENT.md`、slice / checkpointは`IMPLEMENTATION-SLICING.md`をauthorityとする。
+Issue contractは[ISSUES.md](./ISSUES.md)、implementation rulesは[CODING-AGENT.md](./CODING-AGENT.md)、Git mechanicsは
+[shared Git workflow](../../shared/GIT-WORKFLOW.md)をownerとする。Native Human E2Eは[MANUAL-E2E.md](./MANUAL-E2E.md)と関連ownerへrouteする。
 
 ## Parent after decomposition
 
@@ -205,7 +228,7 @@ actual implementationを調べる質問と、normative behaviorを決める質�
 4. acceptance cluster / semantic ownerを見てreal Work boundaryがあるか確認する。
 5. platform標準または既存nuinuiCAD ruleから一意に決まる事項をcontractへ直接記録する。
 6. 一意に決まらないproduct decisionだけをユーザーへ確認する。
-7. boundary map / implementation slicing / later execution routingは`IMPLEMENTATION-SLICING.md`、`CHECKOUTS.md`、`CODING-AGENT.md`で決定する。
+7. implementation routeとGit safetyは[CODING-AGENT.md](./CODING-AGENT.md)および[shared Git workflow](../../shared/GIT-WORKFLOW.md)に従い、native Human E2Eは[MANUAL-E2E.md](./MANUAL-E2E.md)等の関連ownerにrouteする。
 8. GitHub Issue write直前にcurrent body / material commentsを再取得し、並行Authoringの変更を失わないことを確認する。
 9. 決定後、Issue body / commentsとreadiness語彙、Manual E2E plan、dependencyを整合させ、write後にread backする。
 
