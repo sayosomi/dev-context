@@ -4,7 +4,7 @@
 
 この文書は**implementation agent専用**。Manual E2E test operatorなど、repository implementationを変更しないexecution roleには適用しない。
 
-Project固有のrepository policy、task contract、Agent skill ruleがある場合はそちらを優先し、shared ruleよりstricterなrequirementを追加できる。ただし、このshared completeness gateを省略してunder-specified promptをexecutableに扱ってはならない。Agent promptのlanguage / formattingは [`AGENT-PROMPT-STYLE.md`](./AGENT-PROMPT-STYLE.md) に従う。Project-specificなpublication checkerは、projectが明示的にrouteする場合だけ [`AGENT-PROMPT-PREFLIGHT.md`](./AGENT-PROMPT-PREFLIGHT.md) のopt-in mechanicsを使う。
+Project固有のrepository policy、task contract、applicable repository-owned procedureがある場合はそちらを優先し、shared ruleよりstricterなrequirementを追加できる。Generic skill discovery / selectionはCoding Agentのnative harnessとcurrent repository instructionsに従う。ただし、このshared completeness gateを省略してunder-specified promptをexecutableに扱ってはならない。Agent promptのlanguage / formattingは [`AGENT-PROMPT-STYLE.md`](./AGENT-PROMPT-STYLE.md) に従う。Project-specificなpublication checkerは、projectが明示的にrouteする場合だけ [`AGENT-PROMPT-PREFLIGHT.md`](./AGENT-PROMPT-PREFLIGHT.md) のopt-in mechanicsを使う。
 
 Projectがimplementation Coding Agentのdefault product / reasoning effort / resource policyを定義している場合は、そのproject-specific authorityを使う。ユーザーまたはcurrent Taskの明示指定はproject defaultより優先する。Project-specific defaultがない場合、このshared workflowだけを根拠に特定Coding Agent product / effortを仮定しない。
 
@@ -51,6 +51,8 @@ preparation中にauthoritative remote stateがadvanceしていた場合:
 ## Implementation prompt
 
 Implementation promptはhigh-level task descriptionではなく、executable implementation contractとして扱う。current implementation Taskの実行に必要な情報だけを書く。
+
+Generic skill discovery / selectionはCoding Agentのnative harnessに任せる。ChatGPTのimplementation promptは、task contract、constraints、scope、required verificationと必要なrepository procedureを伝える。ordinary implementationに対してnamed local skillを指示したり、固定skill listを要求したりしない。
 
 ### Coding Agent prompt/output timestamp boundary
 
@@ -171,8 +173,6 @@ existing IssueがあるTaskはそのIssueを再利用するが、management upda
 - implementation後はChatGPTがrequired blocking review / verificationを行う。
 - blocking issueのfixはcurrent planに従う。Coding Agentへproduct redesignを委ねない。
 - commit / push / branch / review ruleは [`GIT-WORKFLOW.md`](./GIT-WORKFLOW.md) を参照する。
-
-Agent skillを使う場合は [`AGENT-SKILLS.md`](./AGENT-SKILLS.md) とproject固有skill policyからcurrent Taskに必要なものだけ選ぶ。
 
 ## Completion report
 
