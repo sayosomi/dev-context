@@ -22,9 +22,15 @@ stash, force-switch, force-push, or rebase as default recovery.
 
 A same-Task continuation uses its existing branch and preserves authorized
 dirty changes under the shared Git safety rules. Do not start a different Task
-on unresolved work. Complete the Issue-specific implementation and required
-current local verification, then commit and push normally. Open a PR, obtain
-independent review of the exact pushed HEAD, satisfy required CI, use the
+on unresolved work. Implementation slices in one Work accumulate on the same
+topic branch. At each scoped checkpoint, complete local verification, commit
+and push, then obtain an independent review of that exact pushed HEAD before
+continuing. A later commit requires a fresh review. Do not require an
+intermediate PR, CI run, or merge unless a following slice has an actual
+dependency on merged `main`; record that reason.
+
+At the final coherent integration boundary, open one PR, obtain blocking
+independent review of the exact pushed PR HEAD, satisfy required CI, use the
 ordinary protected merge, read back authoritative main, and safely return the
 primary checkout to main with fast-forward-only Git. Do not create an
 auto-merge reservation or an integration watermark.
@@ -258,6 +264,7 @@ merge), [shared Git workflow](../../shared/GIT-WORKFLOW.md) (Git mechanics),
 the current product [AGENTS.md](https://github.com/sayosomi/nuinuiCAD/blob/main/AGENTS.md),
 [ASTRA-AUDIT.md](./ASTRA-AUDIT.md) (read-only evaluator audit),
 [AGENT-SKILLS.md](./AGENT-SKILLS.md) (project skill overlay),
-[LOCAL-TOOLS.md](./LOCAL-TOOLS.md) and [CHECKOUTS.md](./CHECKOUTS.md) (native
-E2E and actual historical recovery), and [MANUAL-E2E.md](./MANUAL-E2E.md)
-(Human testing).
+[MANUAL-E2E.md](./MANUAL-E2E.md) (Human judgment and Issue evidence), the
+[VS-CODE-E2E.md](./VS-CODE-E2E.md) host router, and the repository-local
+[nuinuiCAD E2E skill](https://github.com/sayosomi/nuinuiCAD/blob/main/.agents/skills/nuinuicad-e2e/SKILL.md)
+(dogfood build and isolated host preparation).

@@ -164,8 +164,6 @@ After independent review, required CI, and merge, first read back authoritative 
 
 この documentは次を吸収しない。
 
-- nuinui helperのimplementation architecture
-- nuinuiCAD product lane policy
 - project-specific implementation rule
 - [shared/GIT-WORKFLOW.md](./shared/GIT-WORKFLOW.md)がすでにownerするshared Git mechanics
 - shared documentがすでにownerするCoding Agent prompt / style detail

@@ -137,7 +137,7 @@ Issue boundaryは「original feature全体の完成に必要か」だけでは�
 - semantic completion / verification oracleがcurrent Issueと不可分;
 - current Issueのimplementation sliceを分けるだけで十分で、Work scopeを移す理由がない。
 
-same Issueを複数PRへ分ける場合は、自然なmerge boundaryごとにsequentialに進める。各PRのreview、CI、merge、次のPRのfresh baseは[ISSUES.md](./ISSUES.md)がownerする。
+same Issue内のimplementation sliceは、同じtopic branch上で順次commit / pushし、各sliceのscoped local verificationとexact pushed HEADのindependent reviewを終えてから続ける。通常はfinal coherent boundaryまでPR / CI / mergeを挟まない。実際にmerged mainへの依存があるときだけintermediate integrationを使い、その理由をIssueへ記録する。PR、required CI、protected mergeのownerは[ISSUES.md](./ISSUES.md)。
 
 ### Extract a new / existing leaf Issue
 
@@ -165,9 +165,13 @@ original Issueを完了させた後でも延期可能な追加feature / cleanup 
       YES -> new or existing leaf Issueを検討
       NO  -> same Issue
 
-    same Issueだが自然なimplementation boundaryを分けられる?
-      YES -> same Issueでsequential PR。次は前PRのmerge/read-back後に開始
+    same Issueでimplementation sliceを分けて進められる?
+      YES -> 同じtopic branchでscoped verification / commit / push / independent reviewを順次行い、final coherent boundaryでPR / required CI
       NO  -> one coherent PR
+
+    次のsliceにmerged mainが実際に必要?
+      YES -> 依存理由を記録してintermediate integration
+      NO  -> 中間PR / CI / mergeを要求しない
 
     additional Workはoriginal completion後でも独立延期可能?
       YES -> new Issue
@@ -177,12 +181,14 @@ Implementation route:
     authorized Issue + current product AGENTS.md
       -> ordinary implementation in the existing primary checkout
       -> current verified origin/mainからtopic branch
-      -> bounded implementation and required verification
-      -> sequential PRs as needed; each next PR starts after previous merge/read-back
-      -> exact pushed HEAD independent review, required CI, protected merge
+      -> each bounded slice: scoped local verification -> commit / push
+         -> independent review of the exact pushed HEAD before continuing
+      -> continue on the same topic branch unless an actual merged-main dependency requires integration
+      -> final coherent boundary: PR -> exact pushed HEAD independent review
+         -> required CI -> protected merge -> authoritative read-back
 
 Issue contractは[ISSUES.md](./ISSUES.md)、implementation rulesは[CODING-AGENT.md](./CODING-AGENT.md)、Git mechanicsは
-[shared Git workflow](../../shared/GIT-WORKFLOW.md)をownerとする。Native Human E2Eは[MANUAL-E2E.md](./MANUAL-E2E.md)と関連ownerへrouteする。
+[shared Git workflow](../../shared/GIT-WORKFLOW.md)をownerとする。Human Manual E2Eは[MANUAL-E2E.md](./MANUAL-E2E.md)とproduct-owned skillへrouteする。
 
 ## Parent after decomposition
 
@@ -228,7 +234,7 @@ actual implementationを調べる質問と、normative behaviorを決める質�
 4. acceptance cluster / semantic ownerを見てreal Work boundaryがあるか確認する。
 5. platform標準または既存nuinuiCAD ruleから一意に決まる事項をcontractへ直接記録する。
 6. 一意に決まらないproduct decisionだけをユーザーへ確認する。
-7. implementation routeとGit safetyは[CODING-AGENT.md](./CODING-AGENT.md)および[shared Git workflow](../../shared/GIT-WORKFLOW.md)に従い、native Human E2Eは[MANUAL-E2E.md](./MANUAL-E2E.md)等の関連ownerにrouteする。
+7. implementation routeとGit safetyは[CODING-AGENT.md](./CODING-AGENT.md)および[shared Git workflow](../../shared/GIT-WORKFLOW.md)に従い、Human Manual E2Eは[MANUAL-E2E.md](./MANUAL-E2E.md)とproduct-owned skillへrouteする。
 8. GitHub Issue write直前にcurrent body / material commentsを再取得し、並行Authoringの変更を失わないことを確認する。
 9. 決定後、Issue body / commentsとreadiness語彙、Manual E2E plan、dependencyを整合させ、write後にread backする。
 

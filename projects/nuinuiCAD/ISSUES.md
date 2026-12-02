@@ -12,7 +12,7 @@ and completion for sayosomi/nuinuiCAD. The project entrypoint is
 - **Execution / review / merge facts:** GitHub branches、commits、PRs、Actions checks、authoritative merge read-back。
 - **Durable engineering / DSL specifications:** 対応するrepository-owned normative Markdown owner。
 
-GitHub Issue numberとSAY identifierは別のidentityであり、相互に置き換えない。dev-context自身のIssueは [root ISSUES.md](../../ISSUES.md) がownerする。このproject policyへdev-contextのpersistent worktree routingを持ち込まない。
+Historical comments may contain legacy SAY identifiers. Treat them only as historical evidence, not as a current Work identity or launch route. dev-context自身のIssueは [root ISSUES.md](../../ISSUES.md) がownerする。このproject policyへdev-contextのpersistent worktree routingを持ち込まない。
 
 ## Evaluator audit evidence
 
@@ -116,15 +116,22 @@ remains. Use Closes #N only when merging the PR and already completed required
 verification satisfy the Issue's full acceptance. Do not close an Issue only
 because its PR merged.
 
-### Sequential PRs
+### Sequential implementation slices
 
-Split one Issue across multiple PRs only at a natural, coherent merge point.
-Use one implementation PR at a time. Each intermediate PR uses Refs #N, and
-the Issue remains open. After an intermediate PR merges, read back the
-authoritative main and record its PR, merge, and remaining acceptance before
-starting the next PR from freshly verified current main. Do not integrate an
-unmerged prior slice or use a separate integration watermark. The final PR may
-use Closes #N only if all acceptance is complete; otherwise use Refs #N.
+Slices within one Work accumulate on the same topic branch. At each scoped
+checkpoint, complete its local verification, commit and push the changes, then
+obtain an independent review of that exact pushed HEAD before continuing. A
+later commit requires a new review of the new HEAD. Do not require an
+intermediate PR, CI run, or merge between slices unless the next slice has an
+actual dependency on merged `main`; record that dependency and why
+integration is needed.
+
+Open one PR at the final coherent integration boundary, run its required CI,
+and obtain the blocking independent review of the exact pushed PR HEAD before
+the ordinary protected merge. After merge, read back authoritative `main` and
+record the merge and remaining acceptance. Use `Closes #N` only when the PR
+and completed verification satisfy the Issue's full acceptance; otherwise
+use `Refs #N`.
 
 ### Review, CI, and protected merge
 
@@ -197,109 +204,53 @@ This document owns nuinuiCAD Issue authoring, current contracts, readiness,
 freshness, PR relationships, review, CI, merge, completion, and history
 preservation. Ordinary implementation policy is in [CODING-AGENT.md](./CODING-AGENT.md)
 and Git mechanics in the [shared Git workflow](../../shared/GIT-WORKFLOW.md).
-Native Human E2E and recovery remain in [MANUAL-E2E.md](./MANUAL-E2E.md) and
-its linked owners. This document does not store per-Task branch, SHA, or
-progress records.
+Human Manual E2E judgment and Issue evidence remain in [MANUAL-E2E.md](./MANUAL-E2E.md)
+and the product-owned [nuinuiCAD E2E skill](https://github.com/sayosomi/nuinuiCAD/blob/main/.agents/skills/nuinuicad-e2e/SKILL.md).
+This document does not store per-Task branch, SHA, or progress records.
 
-## Native GitHub Manual E2E checkpoints
+## Human Manual E2E issue evidence
 
-This section defines Issue evidence for the native route. General tool activation requires a separately reviewed policy merge and explicit dev-context #286 checkpoint; this document alone is not activation. The product Issue body owns scope, acceptance and Human Manual E2E eligibility, while comments retain operational evidence and decisions. Tool activation and a merge never amount to a product Manual E2E PASS.
+The current product Issue body defines Manual E2E scope, Required or Not
+Required status, tested SHA, per-unit oracle, and remaining acceptance. Issue
+comments retain execution decisions and actual-host evidence. The Human alone
+operates and judges the GUI. Follow [MANUAL-E2E.md](./MANUAL-E2E.md) for
+judgment and result handling, and the repository-local [nuinuiCAD E2E skill](https://github.com/sayosomi/nuinuiCAD/blob/main/.agents/skills/nuinuicad-e2e/SKILL.md)
+for dogfood build and isolated host setup. Setup readiness, build success, or
+host launch is never a product PASS.
 
-### Native identity
+### Plan, tested build, and per-unit result
 
-The canonical GitHub Work identity is `sayosomi/nuinuiCAD#<N>`, with canonical
-URL `https://github.com/sayosomi/nuinuiCAD/issues/<N>`. `<N>` is a positive
-canonical decimal GitHub Issue number with no sign, whitespace, or leading
-zeroes.
+Before execution, keep a current Issue plan with each required unit's ID,
+fixture and initial state, action, expected observable result, evidence
+needed, and `Judgment: Objective | Human`. Confirm the exact tested 40-digit
+SHA and map affected acceptance to the current production path under
+[MANUAL-E2E.md](./MANUAL-E2E.md#post-merge-implementation-backed-reverse-map-re-audit).
+Use the product skill's exact-SHA launcher and external fixture procedure;
+do not fall back to an older snapshot or a retired dev-context helper route.
 
-The native helper serializes the Issue locally as
-`GH-sayosomi-nuinuiCAD-<N>` and maps it one-to-one back to the canonical
-GitHub Issue. This token is distinct from legacy `SAY-<N>` and is accepted
-only by `nuinui-e2e --production`; the old `nuinui` and
-`nuinui-e2e-prepare` executables do not accept it. This implementation change
-does not write live metadata, equate GitHub Issue number N with SAY-N, modify
-the legacy marker schema, or reinterpret an existing SAY record as native Work.
+For each unit, record the actual Human observation as `PASS`, `FAIL`,
+`BLOCKED`, or `unexecuted`, plus the tested SHA, snapshot identity, fixture,
+action, expected and observed result, and evidence pointer. Keep setup or
+environment failure distinct from product failure. A changed tested SHA
+requires affected-path and acceptance re-audit; preserve valid historical
+per-unit results at their original SHA rather than replacing them with an
+aggregate result.
 
-### Operational comment checkpoints
+### Multi-Issue campaign attribution
 
-After native tooling is independently reviewed, merged, read back, and
-activated, retain these
-checkpoints in the canonical GitHub Issue comments. Comments are durable
-evidence, not an atomic lane lock or a substitute for checkout proof.
+A campaign Issue may coordinate a shared tested snapshot and Human test
+window for units belonging to several source Issues. Keep an explicit mapping
+from each campaign unit to its source Issue and acceptance-unit ID. Each source
+Issue retains its own verdict or a direct link to stable evidence containing
+that verdict. For each mapped result, preserve the campaign Issue URL, tested
+SHA and snapshot identity, unit IDs, fixture and initial state, action,
+expected and observed result, judgment, verdict, evidence pointer, and the
+applicable E2E Stabilization Key/history.
 
-- **Manual E2E plan and required acceptance:** record the current Issue
-  acceptance and Required status, the plan and eligibility decision, and the
-  relevant owner links. Keep the
-  Human-only execution, oracle, classification, stabilization, actual-host
-  evidence, and post-merge verification rules in
-  [`MANUAL-E2E.md`](./MANUAL-E2E.md).
-- **Tested implementation:** record the reviewed merge, authoritative tested
-  commit and exact tested ref, and evidence mapping the required units to the
-  production path. For post-merge reverse-map evidence, follow
-  [`MANUAL-E2E.md`](./MANUAL-E2E.md#post-merge-implementation-backed-reverse-map-re-audit).
-- **E2E start:** record the canonical Issue, its exact reserved local token
-  mapping if used, manifest lane and checkout identity, exact tested ref, and
-  unique generation / marker / session identity with the admission evidence.
-- **E2E progress and stop:** record material progress, any interruption or
-  stop reason, what execution is known to have stopped, retained evidence, and
-  unresolved process, ownership, or recovery facts.
-- **Human result:** record `PASS`, `FAIL`, or `BLOCKED` with the applicable
-  oracle observations and actual-host evidence. Apply classification and
-  judgment only under [`MANUAL-E2E.md`](./MANUAL-E2E.md).
-- **Closure and final checkout proof:** record exact-generation cleanup and
-  release evidence, marker/session state, and the independent final proof of
-  repository/worktree identity, safe idle return, clean state, and complete
-  registered-worktree topology.
-- **Recovery and rerun:** retain every unresolved recovery condition and the
-  evidence required before an exact recovery or a separately admitted rerun.
-  An unmatched start, missing closure proof, ambiguous owner, or unresolved
-  interruption blocks reuse and rerun.
-
-### Multi-Issue campaign evidence and source acceptance
-
-For a native campaign spanning multiple source Issues, the campaign Issue
-alone owns the physical generation, its tested SHA/snapshot, and its start,
-host, progress/stop, cleanup, and closure checkpoints. Record these checkpoints
-only in the campaign Issue comments, using the existing native lifecycle owners:
-[`CHECKOUTS.md`](./CHECKOUTS.md),
-[`VS-CODE-E2E.md`](./VS-CODE-E2E.md), and
-[`LOCAL-TOOLS.md`](./LOCAL-TOOLS.md). The campaign Issue is the sole native
-generation identity; do not create synthetic child generations or imply that
-a source Issue owns any part of that physical lifecycle.
-
-Each source Issue must retain a separately attributable case-level result in
-its own comments, or a direct link to stable evidence containing the result.
-For every mapped source acceptance unit, record the campaign Issue URL,
-campaign generation ID, exact tested SHA and snapshot identity, campaign and
-source acceptance unit ID(s), fixture and initial state, action, expected and
-observed results,
-`Judgment: Objective | Human`, Human verdict (`PASS`, `FAIL`, `BLOCKED`, or
-`unexecuted`), relevant evidence pointers, and the E2E Stabilization Key and
-history when applicable. Shared evidence may be referenced from multiple
-source Issues only when it proves each listed observation; live interactions
-still require the Human's actual-host observation and report. Keep the
-campaign-to-source acceptance mapping explicit and preserve an independent
-verdict for every source unit.
-
-Campaign success never implies source-Issue PASS, and a result for one source
-unit never supplies another source unit's verdict. Apply the Human stop
-priority, independent-unit continuation, actual-host triage before confirmed
-FAIL, and same-key stabilization rules in
-[`MANUAL-E2E.md`](./MANUAL-E2E.md). A changed tested SHA requires affected
-mapping re-audit and a new properly admitted campaign generation; any retained
-unaffected PASS stays attributed to its original SHA/snapshot and includes
-explicit continued-applicability evidence. Never overwrite historical
-per-unit results with an aggregate or new-SHA PASS.
-
-Do not claim campaign completion or close any source Issue until the campaign
-has exact-generation host cleanup and independent detached checkout closure
-proof under the existing lifecycle owners. Then assess and close each source
-Issue independently, only after all of its own acceptance, review, CI, merge,
-and required Manual E2E conditions are verified. Missing provenance, stale
-acceptance/oracles, ambiguous mapping, or an unresolved stabilization gate
-blocks the affected result or closure.
-
-This attribution rule does not change ordinary single-Issue native E2E or
-compatible already-admitted SAY evidence and lifecycle rules.
-
-These checkpoints do not create lane metadata or synthetic receipts. The manifest-declared Human-test checkout is already registered. Prior to the explicit #286 general tool activation checkpoint, only the approved bounded pilot may run. After that checkpoint, normal native Manual E2E is permitted with the same exact-SHA, checkout topology, ownership, Human-executor and cleanup gates in [`CHECKOUTS.md`](./CHECKOUTS.md). The #1373 product repair rerun remains governed by that product Issue; it does not condition the E2E tool's activation.
+Campaign success never implies a source-Issue PASS, and one source unit's
+result never supplies another's. Shared evidence is reusable only when it
+proves every attributed observation. Human stop/pause instructions take
+priority; preserve collected evidence and mark unfinished units unexecuted.
+Before closing any Issue, verify its own required review, CI, merge, acceptance,
+and Human Manual E2E result. If an isolated profile's use or cleanup state is
+unclear, leave it in place and report the uncertainty.
