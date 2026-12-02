@@ -11,7 +11,8 @@ scope live in the Issue body/comments; implementation evidence lives in Git,
 PRs, and checks.
 
 Keep one active implementation per repository. For a new Task, use the
-existing primary checkout only after the prior implementation has concluded.
+existing primary checkout at `/Users/yosomi/Code/nuinuiCAD` only after the
+prior implementation has concluded.
 Verify origin points to sayosomi/nuinuiCAD, the working tree is clean, and no
 prior implementation work remains unresolved. Fetch origin and verify the
 current origin/main, switch to main, fast-forward only to that verified main,

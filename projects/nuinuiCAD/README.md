@@ -20,7 +20,7 @@ This README is the concise project router. Current SHA, branch, Task progress, a
 
 ## Loading by task
 
-Read the current product [AGENTS.md](https://github.com/sayosomi/nuinuiCAD/blob/main/AGENTS.md) and the relevant owner for the actual task phase. For changes to dev-context itself, follow the root [DEVELOPMENT.md](../../DEVELOPMENT.md) and [ISSUES.md](../../ISSUES.md), not product checkout policy.
+For development work, read the [shared development workflow](../../shared/DEVELOPMENT.md), the current product [AGENTS.md](https://github.com/sayosomi/nuinuiCAD/blob/main/AGENTS.md) and the relevant owner for the actual task phase. For changes to dev-context itself, follow the root [DEVELOPMENT.md](../../DEVELOPMENT.md) and [ISSUES.md](../../ISSUES.md), not product checkout policy.
 
 | Task / condition | Read only the relevant owner(s) |
 | --- | --- |
