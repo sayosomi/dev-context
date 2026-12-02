@@ -2,7 +2,7 @@
 
 この document は、`sayosomi/dev-context` の GitHub Issue authoring、current contract、contract lifecycle、contract re-audit の canonical owner である。
 
-実装のcheckout / persistent worktree / branch / commit / push / review / PR / merge / sync lifecycleは [root `DEVELOPMENT.md`](./DEVELOPMENT.md) と shared Git ownerへrouteする。この document はその全文を複製せず、Issueの作成・契約・監査境界を定める。
+実装のcheckout / branch / commit / push / review / PR / merge / sync lifecycleは [root `DEVELOPMENT.md`](./DEVELOPMENT.md) と shared Git ownerへrouteする。この document はその全文を複製せず、Issueの作成・契約・監査境界を定める。
 
 ## Authority and ownership
 
@@ -31,7 +31,7 @@ dev-context documentが`/Users/yosomi/Code/nuinuiCAD`などexternal repository�
 
 責務の詳細なownerは次のとおりである。
 
-- dev-context自身の実装 lifecycle、persistent worktree、Git mechanics: [root `DEVELOPMENT.md`](./DEVELOPMENT.md) と shared owner
+- dev-context自身の実装 lifecycle、既存checkoutの再利用、Git mechanics: [root `DEVELOPMENT.md`](./DEVELOPMENT.md) と shared owner
 - dev-context GitHub Issue authoring、current contract、contract label、contract update、re-audit、Issue completion: この document
 - shared mechanics: [shared development router](./shared/DEVELOPMENT.md) とそこからrouteされる owner document
 - nuinuiCAD固有のpolicy: [`projects/nuinuiCAD/`](./projects/nuinuiCAD) 配下の owner document
@@ -68,17 +68,15 @@ read-only investigationには承認を要しない。調査でfollow-up Workの�
 
 Issue Authoringはrepository implementationではない。Authoring中は次を行わない。
 
-- `/Users/yosomi/Code/dev-context-dev` を新しいimplementation Taskへrepurposeしない
+- `/Users/yosomi/Code/dev-context-dev` でimplementationを開始しない
 - implementation topic branchを開始しない
 - repository fileを変更しない
 - contractが`contract:ready`になっただけでimplementationを開始しない
 - implementation PRを作成しない
 
-Issue Authoringではread-onlyなrepository / GitHub investigationだけを行ってよい。Authoring conversationの数はdev-contextのsingle implementation-track capacityで制限しない。
+Issue Authoringではread-onlyなrepository / GitHub investigationだけを行ってよい。
 
-`/Users/yosomi/Code/dev-context-dev` はdev-contextのsingle-track persistent development worktreeであり、Issue Authoringのために新しいworktreeを作らない。implementationを開始するときだけ、[root `DEVELOPMENT.md`](./DEVELOPMENT.md) のcurrent persistent-worktree policyに従って安全にrepurposeする。
-
-Issue AuthoringはnuinuiCADのmanifest-declared laneをclaimせず、そのcapacityを消費しない。nuinuiCAD lane occupancyだけを理由にdev-context Issue Authoringまたはdev-context implementationを`contract:blocked`とは分類しない。
+`/Users/yosomi/Code/dev-context-dev` はimplementationに使う既存checkoutである。Issue Authoringのためにcheckoutを切り替えず、implementation開始時は [root `DEVELOPMENT.md`](./DEVELOPMENT.md) の通常のGit branch workflowに従う。
 
 ## Contract state labels
 
@@ -118,7 +116,7 @@ current authorityの調査が完了し、executorへ渡せるcontractが成立�
 
 required prerequisite、external capability、またはupstream decisionが利用できず、現時点でexecutable contractを完成できない状態。
 
-単なるimplementation開始待ち、Humanの空き時間待ち、またはnuinuiCADのmanifest-declared lane occupancyは`contract:blocked`の理由にしない。
+単なるimplementation開始待ちやHumanの空き時間待ちは`contract:blocked`の理由にしない。
 
 ## Ask Human only for real decision branches
 
@@ -146,7 +144,7 @@ Workをnew Issueへ分離するのは、次のすべてを満たす独立した�
 4. **Safe standalone completion** — 先に完了してもrepository stateが一貫する
 5. **Durable tracking value** — review、failure、rollback、ownershipを別Issueで追う durable valueがある
 
-単にPRを小さくする、parallelismを増やす、または管理上分割しやすくするだけではnew Issueを作成しない。一つのIssueを複数のsequential PRで実装することは、このIssue boundaryとは別に判断できる。
+単にPRを小さくする、または管理上分割しやすくするだけではnew Issueを作成しない。一つのIssueを複数のsequential PRで実装することは、このIssue boundaryとは別に判断できる。
 
 ## Issue body and comments
 
@@ -212,7 +210,7 @@ labelとIssue本文の意味を食い違わせない。
 
 fact driftがscope、semantics、acceptanceを一意に保つ場合はReadyのままrefreshしてよい。新しいmaterialなcontract choiceが生じたらimplementationを開始せず`contract:pending`へ戻す。executable contractを妨げるprerequisiteが失われたら`contract:blocked`へ戻す。
 
-dev-contextのimplementation startとは、[root `DEVELOPMENT.md`](./DEVELOPMENT.md) のsingle-track policyに従い、次のTask用に `/Users/yosomi/Code/dev-context-dev` を安全にrepurposeして、freshに検証したintended mainからtopic branchへ移ることを指す。Taskごとの新しいworktree作成を意味しない。
+dev-contextのimplementation startとは、[root `DEVELOPMENT.md`](./DEVELOPMENT.md) に従って既存の `/Users/yosomi/Code/dev-context-dev` checkoutのclean stateとremoteを確認し、freshに検証した `origin/main` から通常のtopic branchを作成することを指す。
 
 Issue Authoringからimplementationを開始する場合も、Authoringのread-only boundaryを越える前にこのre-auditを完了する。
 
@@ -228,7 +226,7 @@ dev-context自身のgovernanceを変えるIssueは、自分のcontract assumptio
 - owner / responsibility routing
 - approval / review / PR lifecycle
 - Issue contract semantics
-- execution capacity / worktree governance
+- checkout reuse / worktree governance
 
 merge前に、次を比較する。
 
@@ -299,6 +297,6 @@ nuinuiCAD-specificなcheckout / audit routingやHuman Manual E2E classification�
 
 ## Maintenance boundary
 
-この documentはGitHub Issueのauthoring、contract、re-audit、PR relationship、completionだけをownerする。persistent worktree governance、single-track execution、standard clone boundary、merge/read-back/sync lifecycle、nuinuiCAD separation、Human repository-file write approval gateの詳細は [root `DEVELOPMENT.md`](./DEVELOPMENT.md) とshared ownerに残す。
+この documentはGitHub Issueのauthoring、contract、re-audit、PR relationship、completionだけをownerする。既存checkoutの再利用、standard clone boundary、merge/read-back/sync lifecycle、Human repository-file write approval gateの詳細は [root `DEVELOPMENT.md`](./DEVELOPMENT.md) とshared ownerに残す。
 
 current TaskのSHA、branch、progress、temporary implementation planをこのdurable documentへ書き込まない。

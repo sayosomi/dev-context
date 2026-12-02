@@ -104,102 +104,17 @@ ChatGPTがscope narrow、remote repository stateだけで安全に実行・検�
 
 ## Checkout and worktree boundary
 
-### Standard clone
+`/Users/yosomi/Code/dev-context` はproduction / cache / toolbox cloneであり、tracked-file editsには使わない。read-only referenceと、merge後に `main` をfast-forward syncする用途で維持する。
 
-`/Users/yosomi/Code/dev-context` はproduction / cache / toolbox cloneであり、development edit checkoutではない。Markdown-only changeを含め、dev-context tracked fileの変更にこのstandard cloneのworking treeを使わない。
+`/Users/yosomi/Code/dev-context-dev` は既存のdev-context development checkoutであり、local implementationに再利用する。新しいTaskごとのcloneやworktreeを作らず、既存checkoutを物理削除しない。
 
-read-only inspectionと、canonical persistent worktreeをone-time bootstrapするために必要なGit / worktree metadata operationはstandard cloneで許可する。Luna/local implementation routeの編集、validation、commitはpersistent dev-context development worktreeで行う。GitHub-direct routeは明示的なremote-edit exceptionであり、GitHub toolsによるedit / commitをlocal checkoutで代替しない。
-
-### Canonical persistent dev-context development worktree
-
-Luna/local implementation routeのdev-context development edit checkoutは、正確に次のpathである。
+新しいTaskでは通常のGitで実際のrepository、`origin`、current branch、working-tree statusを確認する。`git rev-parse --show-toplevel` と `git remote get-url origin` でcheckoutが `/Users/yosomi/Code/dev-context-dev`、remoteが `sayosomi/dev-context` であることを確かめ、`git status --short` がcleanであることを確認する。`git branch --show-current` で実際のbranchを把握したうえで `git fetch origin --prune` を実行し、`origin/main` がfresh remote `main` を指すこと、target topic branchがlocal / remoteに既に存在しないことを確認する。条件が合えば、次のように `origin/main` からbranchを作る。
 
 ```text
-/Users/yosomi/Code/dev-context-dev
+git switch -c <topic-branch> origin/main
 ```
 
-これはpersistent development worktreeであり、各Taskごとに作成・削除しない。registered worktreeとして残し、Luna/local implementation Taskをsequentialに再利用する。GitHub-direct routeはこのworktreeをeditに使わず、standalone Human terminal routeもrepository file editを行わない。standard cloneは正確に `/Users/yosomi/Code/dev-context` のままであり、production / cache / toolbox専用で、development edit targetにはしない。
-
-dev-context developmentはat most one active development trackを許可するsingle-track executionである。parallelなdev-context implementationはnormal workflowに含めない。このpolicyが有効な間はsecond dev-context development worktreeを作成しない。将来parallel dev-context developmentが必要になった場合は、additional development worktreeを作成する前にこのpolicyを明示的に変更する。これはnuinuiCAD product lane capacityには適用しない。
-
-#### Persistent worktree bootstrap
-
-canonical persistent worktreeが存在しない場合に限り、one-time bootstrapで作成する。作成前にregistered worktree一覧とtarget pathをread-only inspectionし、standard cloneでfreshにverifiedした remote `main`からcanonical persistent worktreeを作成する。作成に使うstandard cloneの操作はGit / worktree metadata operationに限る。targetに予期しない既存path、既存登録、またはその他のambiguous stateがある場合はfail closedして`BLOCKED`で停止する。曖昧な状態をdelete、overwrite、reset、stash、force-repairして作成を進めない。
-
-このdurable documentには、current TaskのbranchやSHAをbootstrap ruleとして記録しない。詳細な共通Git mechanicsは [shared/GIT-WORKFLOW.md](./shared/GIT-WORKFLOW.md)へrouteする。
-
-#### Sequential Task transition
-
-Luna/local implementation routeを選択した各新しいdev-context development Taskでは、次を順に満たす。
-
-- fresh remote bootstrap（remote `main`のfresh verificationを含む）を行う。
-- 他のactive dev-context development Taskが存在しないことを確認する。
-- persistent worktreeをinspectし、cleanであることを必須とする。
-- prior Taskのimplementation / blocking-fix stateがconcludedであることを確認してからrepurposeする。
-- 既存のfreshness rulesに従って、意図したcurrent remote stateをfetchしてre-readする。
-- freshly verified remote `main`を基点にfresh topic branchをcreate / switchする。
-- そのsame persistent worktreeでedit、validation、commit、push、pushed-state blocking review、PR、required verification、mergeを行う。
-
-Human terminal routeはpersistent worktreeをedit pathとして使わず、GitHub-direct routeはfresh remote stateからGitHub toolsでtopic branchを作成してremote edit lifecycleを行う。どちらのrouteもstandard cloneをedit targetにせず、GitHub-direct routeのためにsecond local dev-context worktreeを作成しない。
-
-Task間でworktreeをremove / recreateしない。persistent worktreeをmerge後に`main`へ戻すことは必須ではなく、merged prior topic branchがnormal safe branch transitionまでlocalに残ることも許容する。next Taskを開始するためだけのbranch cleanupも要求しない。
-
-Current independent context operations and the normal sequential Task handoff use the activated `nuinui-context` route. Its expected context artifact is the `projects/nuinuiCAD/scripts/nuinui-context` blob at fresh authoritative `main`; the helper checks its installed executable identity separately. Use `nuinui-context context-dev-next --old-branch <expected-old-branch> --old-head <expected-old-head> --main <expected-main> --new-branch <new-branch>` with caller expectations fixed by ChatGPT. The façade proceeds only after the existing `context_dev_audit_prove` read-only audit succeeds, then reruns the transition owner's fresh mutation-boundary validation. Keep `context-dev-audit <expected-branch> <expected-head>` for diagnosis / explicit audit and `context-dev-transition <expected-old-branch> <expected-old-head> <expected-main> <new-branch>` as the underlying public boundary. The transition keeps the same registered worktree and performs only an ordinary detach/switch to exact `main` followed by fresh branch create/switch. The pre-activation `nuinui` bootstrap sequence is historical; compatible legacy lifecycle, audit reservation, and E2E operations remain on `nuinui` with its own artifact identity and result store.
-
-`context-dev-transition`、およびそれへ委譲する`context-dev-next`がexact immediate duplicateとして`DEV-CONTEXT ALREADY TRANSITIONED`と`mutation=no-op`を返した場合、そのenvelopeはrequested transitionが安全に完了済みであるterminal proofである。ChatGPTはその結果からcurrent Taskのnormal workflowへ直接継続する。duplicate invocationだけを理由に、追加の`context-dev-audit`、branch / HEAD / worktree-registration paste、最初のtransitionの確認、同じtransitionの再実行、またはgeneric diagnosisを求めない。current branchが進行済み、mismatched、またはambiguousな場合はalready-transitionedとは扱わず、従来どおりfail-closedしてnormal fresh-state routeを使う。このclarificationはsingle-track policyと通常のtransition safety rulesを変更しない。
-
-#### Standalone context CLI route (active)
-
-The independent context-only route was activated by the historical [#268 checkpoint](https://github.com/sayosomi/dev-context/issues/268#issuecomment-6137262760) and its current standalone operations were independently verified under [#286](https://github.com/sayosomi/dev-context/issues/286). Use this route for current context operations. The accepted activation and canary evidence remains valid; policy wording changes do not restart those gates, while live operations still verify fresh artifact and installed-executable identities.
-
-```text
-nuinui-context context-audit <expected-main> <expected-artifact-blob>
-nuinui-context context-sync <expected-main> <expected-artifact-blob>
-nuinui-context context-dev-audit <expected-branch> <expected-head>
-nuinui-context context-dev-transition <expected-old-branch> <expected-old-head> <expected-main> <new-branch>
-nuinui-context context-dev-next --old-branch <expected-old-branch> --old-head <expected-old-head> --main <expected-main> --new-branch <new-branch>
-nuinui-context context-check
-nuinui-context last-result
-```
-
-The compatible legacy `nuinui context-audit/context-sync` commands continue to expect the `scripts/nuinui` blob. Current independent context operations use `nuinui-context context-audit/context-sync`, which expects the separate `scripts/nuinui-context` blob at fresh authoritative `main`. Resolve the active helper's expected blob from current GitHub `main`; never substitute one executable's blob for the other.
-
-The standalone helper separately reports the invoked installed executable blob and the expected / synchronized Git artifact blob. `context-audit` reports the local checked-in artifact and installed executable identity; a behind checkout may have a different local artifact from the caller's expected target. `context-sync` verifies the expected target blob in the fetched target tree, then verifies the synchronized artifact after the guarded fast-forward. Keep the result stores independent: `nuinui` uses `nuinui-command-result-v1`, and `nuinui-context` uses `nuinui-context-command-result-v1`.
-
-The standalone route is active. The #286 verification established guarded standard-clone operations, persistent development-worktree audit / transition behavior, and separate installed-executable and Git-artifact identities. Do not remove or deprecate `nuinui`: its compatible SAY lifecycle, audit reservations, E2E operations, recovery behavior, and independent result store remain available. The context route preserves sequential development, canonical worktree identity, caller-supplied exact SHA expectations, guarded fast-forward, transition recovery evidence, and fail-closed semantics.
-
-#### Fail-closed reuse
-
-persistent development worktreeがdirty、unexpectedなunresolved Task state、ambiguousなGit state、またはfreshly verifiedなnew Task baseへ安全にtransitionできない状態なら`BLOCKED`として停止する。reuseを成立させるためだけにreset、stash、force-switch、overwrite、delete / recreateを行わない。
-
-#### Blocking review / fix continuity
-
-Luna/local implementation routeでは、implementation、validation、pushed-state blocking review、narrow blocking fix、PR lifecycleの全期間で、same persistent worktreeとcurrent topic branchを使い続ける。blocking fixのためにworktreeをrotateしない。
-
-dev-contextのpersistent worktreeはnuinuiCADのproduct laneではない。
-
-## Separation from nuinuiCAD declared lanes
-
-resource modelを混ぜない。
-
-```text
-sayosomi/nuinuiCAD product manifest-declared lanes (current configuration):
-  /Users/yosomi/Code/nuinuiCAD       main (role=implementation, idle=branch)
-  /Users/yosomi/Code/nuinuiCAD-e2e  human-e2e (role=human-test, idle=detached)
-
-sayosomi/dev-context repository:
-  /Users/yosomi/Code/dev-context        production/cache/toolbox clone
-  /Users/yosomi/Code/dev-context-dev   persistent single-track development worktree
-```
-
-明示的な境界は次のとおり。
-
-- dev-context worktreeはnuinuiCADのmanifest-declared laneではない。
-- dev-context taskはnuinuiCADのproduct lane capacityを消費しない。
-- nuinuiCAD lane occupancyだけを理由にdev-context developmentをblockしない。
-- dev-context worktreeを使うことは、nuinuiCADの追加product checkoutを作る許可にならない。
-- nuinuiCADのdurable lane claim / checkpoint semanticsをdev-context worktreeへmechanically適用しない。
-- root `DEVELOPMENT.md`がdev-context persistent worktree lifecycleをownerし、`projects/nuinuiCAD/CHECKOUTS.md`と`LANES.conf`がproduct declared lanesをownerする。
+実際のstateがcleanでない、repository / remoteに不一致がある、またはtarget branchが既にある場合は停止してstateを保持する。開始を成立させるためにreset、stash、force-switch、overwrite、delete / recreateをしない。Task間も既存checkoutをそのまま使い、unrelated stateを削除しない。
 
 ## Development lifecycle
 
@@ -212,11 +127,12 @@ fresh remote main
   -> approved task contract and optional explicit override
   -> selected route
        Luna/local:
-         persistent dev-context development worktree
-           -> fresh topic branch -> edit -> validation -> commit -> push
+         existing dev-context development checkout
+           -> inspect clean state and origin -> fetch and verify origin/main
+           -> create topic branch from origin/main -> edit -> validation
+           -> commit -> push
            -> pushed-state blocking review -> PR -> required verification
            -> merge -> authoritative GitHub read-back
-           -> retain persistent worktree for next Task
        Human terminal:
          terminal-only operation -> return results
        ChatGPT GitHub direct-edit:
@@ -231,7 +147,7 @@ source-code / executable changesはLuna routeをdefaultとし、complexなdocume
 
 validationは変更したresponsibilityに合わせる。universalなsingle suiteを前提にしない。
 
-- Markdown / routing: local link / route consistencyとrelevant context-check。
+- Markdown / routing: local link / route consistency。
 - Shell / helper: shell syntax、focused regression、必要な場合はcandidate / production isolation。
 - Loading / governance: duplicated or conflicting owner auditと、affected routerからのentrypoint / loading-path verification。
 - Blocking review: evidenceは必ずpush済みstateに対応させる。
@@ -240,16 +156,7 @@ validationは変更したresponsibilityに合わせる。universalなsingle suit
 
 merge後は、最初にauthoritative GitHub `main`をread backし、意図した変更が含まれることを確認する。その後にだけstandard local cloneを同期する。
 
-persistent development worktreeはmerge後もremoveしない。next sequential Taskに利用可能な状態として保持し、次のTask自身がfresh remote/bootstrapとsafe branch transitionを行う。mergeごとに直ちに`main`をcheckoutすることは、後続のsafe operationに必要な場合を除いて要求しない。
-
-Current standard-clone audit / sync uses the active standalone `nuinui-context` route after authoritative GitHub `main` read-back. Its artifact and installed-executable identity checks are separate, and interrupted or ambiguous mutations do not trigger blind retry or automatic fallback to another helper. The pre-activation `nuinui` bootstrap and fallback details are retained as historical compatibility guidance in [`LOCAL-TOOLS.md`](./projects/nuinuiCAD/LOCAL-TOOLS.md).
-
-```bash
-nuinui-context context-audit <expected-main> <expected-artifact-blob>
-nuinui-context context-sync <expected-main> <expected-artifact-blob>
-```
-
-`nuinui-context context-audit` is read-only and reports the local artifact and installed executable identities against caller-supplied fresh expectations. `nuinui-context context-sync` verifies the expected artifact in the fetched target tree and again after guarded fast-forward, then reads back HEAD, artifact, and clean state. A dirty, non-`main`, or non-fast-forwardable standard clone remains `BLOCKED`. The older `nuinui` bootstrap procedure and its `git pull --ff-only` fallback apply only to the historical pre-activation transition; they are not automatic fallbacks for the active standalone route. If a standalone mutation is interrupted or ambiguous, inspect only `nuinui-context last-result` and current checkout state before separately reviewed recovery.
+After independent review, required CI, and merge, first read back authoritative GitHub `main` and verify it contains the intended change. Then update the standard clone `/Users/yosomi/Code/dev-context` with ordinary Git. The executor checks that it is the expected repository, clean, and on local `main`; fetches with `git fetch origin --prune`; verifies fetched `origin/main` matches the verified remote `main` and local `main` is an ancestor; and runs `git merge --ff-only origin/main`. Finally verify `HEAD` equals `origin/main` and the checkout is clean. On divergence, dirty state, or any mismatch, stop and preserve the checkout. Human terminal execution is a fallback only when the executor lacks local access; sync is not a blanket Human task.
 
 ## Ownership boundaries
 

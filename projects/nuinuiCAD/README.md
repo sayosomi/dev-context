@@ -21,10 +21,6 @@ Repository: `sayosomi/nuinuiCAD`
   findings and escalation. [CHECKOUTS.md](./CHECKOUTS.md) and [ISSUES.md](./ISSUES.md) own fixed-SHA
   admission, sequential exclusion, operational checkpoints and independent final checkout proof. An audit does
   not authorize product source edits. The historical D2-B pilot is not a future audit SHA.
-- **Standalone context operations (active):** Use `nuinui-context`, as documented in
-  [LOCAL-TOOLS.md](./LOCAL-TOOLS.md), for independent context audit/sync, development worktree operations and
-  their result read-back. Check the Git artifact and installed executable identities separately; do not
-  substitute the legacy `nuinui` artifact.
 - **Native Human Manual E2E (active since #286 checkpoint):** The registered Human-test checkout supported a real signed VS Code GUI test that detected a product defect and completed checked host/checkout closure ([#1373 evidence](https://github.com/sayosomi/nuinuiCAD/issues/1373#issuecomment-6210238535)); later independent local checkout verification passed ([#1379 proof](https://github.com/sayosomi/nuinuiCAD/issues/1379#issuecomment-6228687181)). Product FAIL does not mean E2E infrastructure FAIL. General tool use was activated by reviewed [PR #316](https://github.com/sayosomi/dev-context/pull/316) and the explicit [#286 checkpoint](https://github.com/sayosomi/dev-context/issues/286#issuecomment-6229806159), **not** by a product-fix rerun. Every new run requires fresh exact admission and Human-only judgment; see [CHECKOUTS.md](./CHECKOUTS.md), [VS-CODE-E2E.md](./VS-CODE-E2E.md) and [MANUAL-E2E.md](./MANUAL-E2E.md).
 - **Legacy `nuinui` ownership:** The existing executables, generators, source, tests and durable local metadata remain preserved. Current GitHub Issue history and repository state must establish any existing owner; unexpected or ambiguous ownership blocks transition and recovery. See [CHECKOUTS.md](./CHECKOUTS.md), [EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md) and [LOCAL-TOOLS.md](./LOCAL-TOOLS.md) for the local safety boundary.
 
@@ -68,7 +64,7 @@ rules.
 | GitHub PR linking, independent review, CI, merge and auto-merge | [ISSUES.md](./ISSUES.md#pr-relationship-and-merge-policy) |
 | D2-C read-only evaluator audit | [ASTRA-AUDIT.md](./ASTRA-AUDIT.md), [CHECKOUTS.md](./CHECKOUTS.md), [ISSUES.md](./ISSUES.md) |
 | Human Manual E2E | [MANUAL-E2E.md](./MANUAL-E2E.md), [CHECKOUTS.md](./CHECKOUTS.md), [LOCAL-TOOLS.md](./LOCAL-TOOLS.md), [ISSUES.md](./ISSUES.md); for VS Code host, [VS-CODE-E2E.md](./VS-CODE-E2E.md). Load [VS-CODE-E2E-LOCALE.md](./VS-CODE-E2E-LOCALE.md) only for locale-specific verification |
-| Local helpers, context sync, command/result recovery | [LOCAL-TOOLS.md](./LOCAL-TOOLS.md); [CHECKOUTS.md](./CHECKOUTS.md) for Human exact-fix or legacy release/ownership |
+| Local tools, command/result recovery | [LOCAL-TOOLS.md](./LOCAL-TOOLS.md); [CHECKOUTS.md](./CHECKOUTS.md) for Human exact-fix or legacy release/ownership |
 | Existing legacy ownership or transition question | [CHECKOUTS.md](./CHECKOUTS.md), [EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md) and [LOCAL-TOOLS.md](./LOCAL-TOOLS.md); an unresolved owner remains blocked |
 | CI incident / lane-based reproduction | [CI-INCIDENTS.md](./CI-INCIDENTS.md) only with a strong CI-incident signal |
 | User-facing command addition/change | [COMMAND-CONTRACTS.md](./COMMAND-CONTRACTS.md) |

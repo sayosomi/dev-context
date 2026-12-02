@@ -52,14 +52,10 @@ Expected baseは必ずしも`origin/main`ではない。連続Taskでは前Task�
 
 ## Checkout / worktree
 
-- 通常の開発ではprimary repository checkoutを使う。Taskごとにworktreeを作らない。
-- 新しいworktreeを作ってよいのは、2本以上のimplementationを本当に同時並行で走らせる必要があり、同じcheckoutでは安全に進められない場合だけ。
-- 単に別branch / 別baseで作業したい、current Taskを切り替えたい、既存branchを保護したい、後で戻る可能性がある、という理由だけではworktreeを作らない。通常のbranch switch / fetch / merge等で対応する。
-- 連続Task、blocking fix、Manual E2E、PR merge後の追従作業は原則同じprimary checkoutを継続利用する。
-- 一時worktreeは、その並行実装が終了・merge・中止して不要になった時点で片付ける。放置して次Taskへ持ち越さない。
-- worktree削除前に`git status --short`等で未commit変更がないことを確認する。変更が残る場合は勝手に削除せずblocking pointとして報告する。
-- cleanな不要worktreeは、次の通常作業へ進む前に`git worktree remove <path>`で削除する。
-- unrelated user changesがある作業環境を無理に再利用しない。並列実装が不要なら新worktreeを既定解にせず、安全なbranch / checkout整理を優先する。
+- Projectが定める既存checkoutを再利用する。Taskごとに新しいclone / worktreeを通常作成しない。
+- Project固有のcheckout境界がある場合はそれを守る。各Projectの移行が明示されるまでは、ここでその境界を変更しない。
+- unrelated user changes、branch、worktreeを保持する。dirtyまたはambiguous stateを自動整理したり、別checkoutへ移したりしない。
+- checkout / worktree / branchはTask完了後も自動削除しない。physical cleanupが必要なら別途明示されたscopeに従う。
 - Taskごとにmain mergeやPR作成を機械的に要求しない。current track / planに従う。
 - unrelated user changes、branch、worktreeを勝手に削除・上書き・resetしない。
 - local target branchが既に存在すること自体をambiguity / blockerとして扱わない。cleanなstart / reuseでは、fresh fetch後、そのlocal target branchのHEADがcurrent Taskでfreshly verifiedしたexpected start checkpointと完全一致し、conflictingなunexpected remote target branchも存在しない場合は、そのbranchを通常switchして再利用してよい。HEAD不一致、branch ownership / provenanceが不明、またはremote conflictがある場合はfail closedする。dirtyなsame-Task continuationは直後の限定例外だけに従う。再作成のためだけに既存branchをdelete / resetしない。
