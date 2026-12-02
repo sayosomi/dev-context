@@ -108,6 +108,8 @@ ChatGPTがscope narrow、remote repository stateだけで安全に実行・検�
 
 `/Users/yosomi/Code/dev-context-dev` は既存のdev-context development checkoutであり、local implementationに再利用する。新しいTaskごとのcloneやworktreeを作らず、既存checkoutを物理削除しない。
 
+各repositoryでは一度に一つのimplementationを進める。新しいTaskを開始する前に、先行Taskの実装とPRが完了し、merge後のauthoritative `main` をread back済みであることを通常のGit / GitHub状態から確認する。Humanが明示的に中止したTaskの変更やbranchは保持する。未完了の先行Taskがあれば新しいTaskを開始しない。同一Taskの継続は既存branch上でshared Git safetyに従う。
+
 新しいTaskでは通常のGitで実際のrepository、`origin`、current branch、working-tree statusを確認する。`git rev-parse --show-toplevel` と `git remote get-url origin` でcheckoutが `/Users/yosomi/Code/dev-context-dev`、remoteが `sayosomi/dev-context` であることを確かめ、`git status --short` がcleanであることを確認する。`git branch --show-current` で実際のbranchを把握したうえで `git fetch origin --prune` を実行し、`origin/main` がfresh remote `main` を指すこと、target topic branchがlocal / remoteに既に存在しないことを確認する。条件が合えば、次のように `origin/main` からbranchを作る。
 
 ```text
@@ -147,7 +149,7 @@ source-code / executable changesはLuna routeをdefaultとし、complexなdocume
 
 validationは変更したresponsibilityに合わせる。universalなsingle suiteを前提にしない。
 
-- Markdown / routing: local link / route consistency。
+- Markdown / routing: local link / route consistencyと `git diff --check`。
 - Shell / helper: shell syntax、focused regression、必要な場合はcandidate / production isolation。
 - Loading / governance: duplicated or conflicting owner auditと、affected routerからのentrypoint / loading-path verification。
 - Blocking review: evidenceは必ずpush済みstateに対応させる。
