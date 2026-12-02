@@ -2,39 +2,14 @@
 
 ## Purpose and authority
 
-This document identifies the **active local helpers**, their safe command boundaries, and how to find older SAY-only behavior. It does not redefine implementation admission, checkout ownership, Human Manual E2E judgment, or helper internals.
+This document identifies the current native Human E2E helper, retained implementation helper files awaiting dependency-safe removal in Slice C, and historical recovery boundaries. It does not define a current implementation-admission route.
 
-- [Project router](./README.md): choose the relevant owner rather than loading every document.
-- [Root DEVELOPMENT.md](../../DEVELOPMENT.md): dev-context self-development, its existing development checkout, approval, PR, and post-merge sync.
-- [CHECKOUTS.md](./CHECKOUTS.md): nuinuiCAD checkout topology, native Human E2E ownership/recovery, and compatible admitted SAY state.
-- [EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md): GitHub-native implementation startup; legacy SAY handoff only for an existing admitted generation.
+- [Project router](./README.md): choose the relevant owner.
+- [CODING-AGENT.md](./CODING-AGENT.md) and [shared Git workflow](../../shared/GIT-WORKFLOW.md): ordinary implementation and Git mechanics.
+- [CHECKOUTS.md](./CHECKOUTS.md): native Human E2E ownership/recovery and compatible historical state.
 - [VS-CODE-E2E.md](./VS-CODE-E2E.md) and [MANUAL-E2E.md](./MANUAL-E2E.md): isolated host preparation and Human-only GUI execution/judgment.
 
-Authoritative tool/source state is the latest GitHub `sayosomi/dev-context` `main`. The standard clone `/Users/yosomi/Code/dev-context` is a production/cache/toolbox checkout, **not** a place to edit tracked files. Local development edits use the existing `/Users/yosomi/Code/dev-context-dev` checkout, or the approved GitHub-direct route. Neither checkout is an extra nuinuiCAD product lane. Do not infer the current state from a previous chat or a local clone alone.
-
-## Active: native D1 checkout admission (`nuinui-checkout-check`)
-
-After syncing the standard dev-context clone to the authoritative merged
-artifact, ChatGPT supplies exactly one of these forms with the current Issue,
-main or checkpoint SHA, and topic branch:
-
-~~~text
-/Users/yosomi/Code/dev-context/projects/nuinuiCAD/scripts/nuinui-checkout-check new --issue sayosomi/nuinuiCAD#N --main <fresh-40-character-main-sha> --branch <unused-topic> --human-clear
-/Users/yosomi/Code/dev-context/projects/nuinuiCAD/scripts/nuinui-checkout-check continue --issue sayosomi/nuinuiCAD#N --branch <exact-topic> --checkpoint <pushed-40-character-sha> --human-clear
-~~~
-
-`--human-clear` is the Human's affirmative confirmation that no otherwise
-unobservable implementation, evaluator or Human E2E owner is active. Do not
-supply it when occupancy cannot be established. The check is read-only and
-does not fetch, create a branch, write checkout metadata, or change a slot.
-`LOCAL CHECK PASS` means local admission conditions matched at check time;
-only ChatGPT verifies Issue/audit authority, and the Agent rechecks volatile
-conditions immediately before mutation. A `BLOCKED` result is final for
-that invocation; never run the retired `nuinui preflight` as a fallback.
-The short responsibility router is [EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md)
-and the state owner is [CHECKOUTS.md](./CHECKOUTS.md).
-
-
+The checkout-check and handoff-check executables, sources, generators, and tests remain temporarily because their dependencies require removal together in Slice C. They are retained artifacts, not a current implementation route. Do not invoke them for new implementation admission.
 
 ## Active: native GitHub Human E2E (nuinui-e2e --production)
 
@@ -76,11 +51,20 @@ If a mutation was interrupted, its output is missing, or ownership/artifact iden
 
 ## Legacy SAY compatibility — historical, not a new-work route
 
-The versioned `nuinui` and `nuinui-e2e-prepare` executables, generators, source and tests remain checked in for historical reference and **compatible already-admitted** SAY operations. Their `preflight`, `begin`, `start`, `handoff`, `release`, `audit-begin/audit-release`, `integrate-clean`, `exact-fix`, old context commands, and E2E start/prepare/cleanup/recovery are **not** the GitHub-native D1, D2-C, or Human E2E startup path. New native Work uses its GitHub Issue contract and current checkout owners; ambiguous legacy ownership remains blocked. Do not re-enable the retired `pr-auto-merge` command.
+The versioned nuinui and nuinui-e2e-prepare executables, generators,
+sources, and tests remain checked in for compatible historical recovery.
+Their admission, handoff, integration, audit, and E2E lifecycle commands are
+not the current implementation, evaluator-audit, or Human E2E startup route.
+New Work follows its GitHub Issue contract, [CODING-AGENT.md](./CODING-AGENT.md), and [shared Git
+workflow](../../shared/GIT-WORKFLOW.md).
 
-Already admitted unresolved SAY claims, reservations, locks/tombstones, E2E markers, sessions and receipts continue to block conflicting admission. Recover such work **only** after proving its exact legacy Issue, generation, owner, branch/Base/checkpoint/claim, checkout, and relevant artifacts with the original compatible helper; preserve the existing recovery and fail-closed semantics. The corresponding legacy `last-result` evidence remains separate.
-
-Use the current [CHECKOUTS.md legacy compatibility boundary](./CHECKOUTS.md#compatible-pre-existing-say-nuinui-operations--historical-reference) and [EXECUTION-HANDOFF.md](./EXECUTION-HANDOFF.md) for routing. Unresolved identity or ownership remains blocked.
+If a recovery operation actually targets an existing legacy generation, use
+the exact historical identity and state evidence in the current Issue together
+with the original compatible helper and the safety rules in
+[CHECKOUTS.md](./CHECKOUTS.md) and this document. Preserve ambiguous or
+interrupted state; do not infer ownership, clear metadata, or treat old
+metadata alone as a general implementation gate. The legacy last-result
+store remains separate from native E2E results.
 
 ## Helper development and fallback
 

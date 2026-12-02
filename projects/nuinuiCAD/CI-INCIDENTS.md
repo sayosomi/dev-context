@@ -2,130 +2,70 @@
 
 ## Purpose
 
-Issue-local regressionではなくshared `main` / common CI infrastructure由来のCI障害が疑われる場合のdiagnosis / local reproductionを定義する。
-
-通常のCI failureでは読まない。目的は4つ目のdiagnostic checkoutを作ることではなく、web evidenceで原因を絞り、local reproductionが本当に必要な場合だけ**FREEなimplementation lane**を一時利用すること。
+Use this procedure when a shared main or common CI infrastructure failure is more likely than a regression in the current Issue. An ordinary failure plausibly caused by the current diff remains an Issue regression. The purpose is to identify a shared failure with evidence, not to allocate another checkout.
 
 ## When to enter
 
-strong signal:
+Strong signals include:
 
-- semantic footprintが独立した複数PRで同じrequired job / stepが失敗;
-- failing ownerがcurrent Issue diffから外れ、Base checkpoint以降のmain advanceと相関;
-- latest mainまたはunrelated branchでも同じfailure signature;
-- current changeからfailing ownerへのplausible causal pathがない。
+- the same required job or step fails in multiple independent PRs;
+- the failing owner is outside the current Issue diff and correlates with a change on main;
+- the same failure signature occurs on latest main or an unrelated branch;
+- the current change has no plausible causal path to the failing owner.
 
-単独PRの普通のtest failureやcurrent diffが直接触るownerのfailureはshared incident扱いしない。
+A single PR failure in an owner directly changed by that PR is not a shared incident by itself.
 
 ## Incident authority
 
-local reproduction前にChatGPTが確定する。
+Before local reproduction, identify:
 
-- repository;
-- workflow run ID / URL;
+- the repository;
+- workflow run URL or ID;
 - failing head SHA;
-- failing job / step;
-- failing stepのexact command;
-- failing SHA時点のworkflow definition / setup sequence。
+- failing job and step;
+- the exact command for the failing step;
+- the workflow definition and setup sequence at the failing SHA.
 
-環境authorityはlatest mainではなく**失敗したhead SHAで実行されたworkflow**。
+The relevant environment authority is the workflow that ran at the failing head SHA, not a later workflow on main.
 
 ## Web evidence first
 
-local executionを最初のfallbackにしない。
+Do not use local execution as the first fallback. Inspect available run, job, log, artifact, diff, workflow, source, and test evidence first. If the web evidence establishes the exact failure and likely cause, do not reproduce it locally.
 
-まずwebから取得できるrun / job / logs / artifacts / diff / workflow / relevant source / testsを確認する。
+## Ordinary-checkout reproduction
 
-web evidenceだけでexact failureとcauseが十分ならlocal reproductionしない。
-
-## Declared-lane local reproduction
-
-local reproductionが必要なら [`CHECKOUTS.md`](./CHECKOUTS.md) の`FREE`なmanifest-declared implementation laneを使う。
-
-候補はcurrent `LANES.conf`の宣言順に確認する。全implementation laneがBUSYならincident reproductionのために新checkoutを作らず、どれかがsafe checkpointでrelease可能になるまで既存Taskを保全する。
-
-禁止:
-
-- `/Users/yosomi/Code/nuinuiCAD-ci-repro`の作成 / 使用;
-- additional worktree / clone;
-- `role=human-test` laneの転用;
-- BUSY laneをreset / stash / force-switchして空けること。
-
-## Executor
-
-local CI reproductionは原則Luna xhighへnarrow diagnostic Taskとして渡す。
-
-ChatGPTがworkflow evidence、exact failing SHA、selected FREE lane、exact commands / expected evidenceを確定する。Lunaへproduct redesignやunrelated cleanupを依頼しない。
-
-Human terminal executionが不可避なcapability gapとして残る場合も同じFREE laneだけを使用し、人間へcheckout / SHA / command選択を委ねない。
-
-## Lane preparation
-
-selected laneについて変更前に確認する。
-
-- current stateがFREE / clean;
-- remote access;
-- failing SHA availability;
-- no current Issue ownership。
-
-reproductionはfailing SHAをdetached HEADで行ってよい。product branch ownershipを持たない。
-
-state-changing Git operationはdiagnostic setupに必要なnon-destructive switchだけに限定する。reset / clean / stash / force operationは禁止。
+If local reproduction is necessary, use the existing primary checkout only after prior work has concluded and the checkout is clean. Verify the repository identity and preserve the previously verified branch and SHA. If actual unresolved work or a live conflicting operation remains, preserve it and diagnose from logs only; stop if more checkout access is required. Do not allocate another checkout, worktree, or clone, and do not terminate processes to make one available.
 
 ## Environment matching
 
-failing workflowからlocalで再現可能な条件を最大限一致させる。
+Match the failing revision and workflow environment as closely as the local platform allows:
 
 - exact failing SHA;
-- Node / Rust toolchain;
-- lockfile install (`npm ci`等);
+- Node and Rust toolchains;
+- lockfile installation;
 - environment variables;
-- prerequisite build / fixture generation;
-- failing step exact command。
+- prerequisite build or fixture generation;
+- exact failing CI command.
 
-OS / architecture等一致できない条件はevidenceへ明示する。MacでPASSしてもCI failure不存在を意味しない。
+Record OS, architecture, or environment differences that cannot be matched. A local PASS does not establish that the CI failure is absent.
 
 ## Reproduction sequence
 
-1. selected laneがFREE / cleanであることを再確認。
-2. `git fetch origin --prune`。
-3. failing SHAへdetached checkout。
-4. failing workflowのsetupを同じ順序で再現。
-5. exact failing CI commandを最初に実行。
-6. failing file / suite / test / first relevant errorを特定。
-7. race / flakyが疑われる場合だけfocused bounded repeat。
-8. evidenceをcurrent Issue / incident ownerへ戻す。
-9. laneをcleanなidle stateへrelease。
+1. Confirm prior work is concluded, the primary checkout is clean, and its current branch and SHA are recorded.
+2. Fetch the remote and safely prepare the existing checkout for the exact failing revision using ordinary Git.
+3. Reproduce the failing workflow's setup in the same order.
+4. Run the exact failing CI command first.
+5. Identify the failing file, suite, test, and first relevant error.
+6. Repeat only a bounded number of times when evidence suggests a race or flake, and state why each repeat is useful.
+7. Return the evidence to the current Issue or incident owner.
+8. Return the checkout to its previously verified state with an ordinary safe Git operation. If that is no longer safe, preserve the actual state and report it; do not force a cleanup.
 
-focused testから推測で始めず、まずexact CI commandを再現する。
+Never use reset, stash, force, or deletion to manufacture a clean starting or return state.
 
 ## If local does not reproduce
 
-local PASSをresolved扱いしない。
-
--一致できなかったOS / architecture / environmentを記録;
-- plausible race evidenceがある場合だけbounded repeat;
-- それでも再現しなければ`not reproduced locally`をevidenceとして返す。
+Do not mark the incident resolved because a local run passed. Record any platform or environment mismatch and, only when evidence supports a race, perform a bounded repeat. Otherwise report that the failure was not reproduced locally.
 
 ## From diagnosis to fix
 
-shared incident fixが必要なら、diagnostic detached stateのままproduct changeを始めない。
-
-1. incident scope / contractをChatGPTが確定;
-2. same selected implementation laneをrelease / normal startし直す、またはもう一方のFREE laneを使う;
-3. fresh Task branch + Base checkpointをcanonical GitHub Issue commentへ記録;
-4. Luna implementation / verification;
-5. integration checkpoint / blocking review / merge。
-
-CI diagnosisからimplementationへroleが変わる地点を明確にする。
-
-## Lane release
-
-reproduction後は:
-
-- repository changeなし;
-- generated artifact / dependency stateがworking treeをdirtyにしていない;
-- detached diagnosis stateからlane固有idle stateへ安全に戻す;
-- actual FREE stateを確認。
-
-安全にreleaseできなければ`BLOCKED / UNKNOWN`として報告し、強制cleanupしない。
+Do not begin a product change from a detached diagnostic state. If a fix is needed, use an approved product Issue and the ordinary implementation workflow in [CODING-AGENT.md](./CODING-AGENT.md) and [shared Git workflow](../../shared/GIT-WORKFLOW.md). Keep CI workflow behavior unchanged unless a separately authorized Issue owns that change.
