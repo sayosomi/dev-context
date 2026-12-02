@@ -46,7 +46,7 @@ Issue authoring / freshness / contract stateは [`ISSUES.md`](./ISSUES.md)、判
 5. incompatibleなproduct decision、scope、acceptance変更が競合した場合は勝手に上書きしない。
 6. latest repository、relevant owner / spec、related Issue / PRをread backし、write後にもIssue内容・stateを再取得する。
 
-細かなchat transcriptや議論履歴をIssueへ複製しない。Current contractはIssue bodyへ、material decision / evidenceはcommentsへ残す。通常AuthoringでLinearを更新しない。
+細かなchat transcriptや議論履歴をIssueへ複製しない。Current contractはIssue bodyへ、material decision / evidenceはcommentsへ残す。
 
 ## Interactive Decision Mock
 
@@ -110,7 +110,7 @@ Ready contractをGitHub Issue bodyへ記録する。一般D1 activation checkpoi
 
 ## Loading rule
 
-Issue Authoringでは [`CHAT-WORKFLOW.md`](./CHAT-WORKFLOW.md)、このdocument、[`ISSUES.md`](./ISSUES.md)、[`CONTRACT-DECISIONS.md`](./CONTRACT-DECISIONS.md)、およびrelevant current repository ownersを確認する。existing mirror historyを使う場合はそのIssueを個別にre-auditする。
+Issue Authoringでは [`CHAT-WORKFLOW.md`](./CHAT-WORKFLOW.md)、このdocument、[`ISSUES.md`](./ISSUES.md)、[`CONTRACT-DECISIONS.md`](./CONTRACT-DECISIONS.md)、およびrelevant current repository ownersを確認する。過去のIssue bodyやlabelはcurrent contractとして扱う前に個別にre-auditする。
 
 actual implementation factを判断するときはlatest remote repositoryをauthoritativeとする。
 

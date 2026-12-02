@@ -2,9 +2,9 @@
 
 ## Purpose and authority
 
-個別のGitHub Issue contractを、latest repositoryとcurrent nuinuiCAD rulesに照らして再調査する手順を定める。C1後のnormal routeはIssueごとのtargeted re-auditであり、Linear campaignやbulk relabelではない。
+個別のGitHub Issue contractを、latest repositoryとcurrent nuinuiCAD rulesに照らして再調査する手順を定める。Normal routeはIssueごとのtargeted re-auditであり、bulk relabelではない。
 
-Current Issue body / comments / freshness / completionは[`ISSUES.md`](./ISSUES.md)、product decisionとdecompositionは[`CONTRACT-DECISIONS.md`](./CONTRACT-DECISIONS.md)、chat routingは[`CHAT-WORKFLOW.md`](./CHAT-WORKFLOW.md)、implementation slicingは[`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md)がownerする。Pre-existing SAY execution checkpointだけがLinear status compatibilityを必要とする場合、その既存ownerを読む。
+Current Issue body / comments / freshness / completionは[`ISSUES.md`](./ISSUES.md)、product decisionとdecompositionは[`CONTRACT-DECISIONS.md`](./CONTRACT-DECISIONS.md)、chat routingは[`CHAT-WORKFLOW.md`](./CHAT-WORKFLOW.md)、implementation slicingは[`IMPLEMENTATION-SLICING.md`](./IMPLEMENTATION-SLICING.md)がownerする。Existing legacy executionはcurrent GitHub Issue commentsとlocal ownership evidenceが一致する場合だけ継続できる。不一致または不足はblockerとする。
 
 ## Individual re-audit
 
@@ -41,9 +41,3 @@ Independentな追記はreconcileする。scope、acceptance、またはdurable d
 6. write後のIssue read-backと状態labelの検証を同ownerの規則に従って完了する。
 
 re-audit自体は完了したがproduct decision待ちなら`contract:pending`を残す。再調査の結果、Workが不要・duplicate・scope移管済みと判明した場合はGitHub Issue lifecycleに従い整理し、Readyに戻すことを目的にしない。
-
-## Historical Linear campaign
-
-過去にはLinear `contract_reaudit` marker、Linear Contract status、Ready Queue statusをbulk更新するre-audit campaignが存在した。そのmarker / cutoff / concurrent-update記録と当時の手順はmigration historyとしてだけ参照する。C1後のnormal Work、GitHub-native Issue、または個別re-auditのために、そのcampaign markerを作成・適用したり、Linear label / status / descriptionを一括変更したりしない。
-
-既存SAY taskが従来の`nuinui` execution lifecycle上にあり、そのlifecycle自身がcheckpointを要求する場合だけ、current Issue contractを書き換えず最低限のLinear execution/status checkpointを残せる。これをre-audit campaignやLinear authorityの復帰に拡張しない。

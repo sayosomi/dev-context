@@ -88,6 +88,6 @@ If a material new product, architecture, dependency, or compatibility decision b
 
 ## Project separation
 
-Do not import nuinuiCAD-specific Linear workflow, declared lanes, Astra execution policy, Manual E2E policy, or nuinuiCAD checkout semantics.
+Do not import nuinuiCAD-specific declared lanes, Astra execution policy, Manual E2E policy, or nuinuiCAD checkout semantics.
 
 This project currently has no dedicated execution-handoff helper or prompt-publication checker. Do not invent one during ordinary implementation.

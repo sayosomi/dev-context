@@ -57,4 +57,4 @@ GitHub Issues in `sayosomi/fanbox-level-manager` are the primary Work / current 
 
 Long-lived product requirements and design belong in versioned documents in the product repository.
 
-Do not inherit or copy nuinuiCAD Linear workflow, declared-lane semantics, or other nuinuiCAD-specific policy into this project context.
+Do not inherit or copy nuinuiCAD declared-lane semantics or other nuinuiCAD-specific policy into this project context.

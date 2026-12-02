@@ -85,7 +85,6 @@ If connected tooling cannot mutate or verify one of those settings, report the e
 
 Do not copy the following nuinuiCAD-specific machinery into voiceger-editor solely to support this lifecycle:
 
-- Linear status automation;
 - declared execution lanes;
 - ChatGPT watchdog;
 - change-based CI classifier;

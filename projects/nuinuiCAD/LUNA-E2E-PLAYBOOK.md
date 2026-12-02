@@ -205,7 +205,7 @@ Historical compatible SAY-only closure command (not current native GitHub E2E):
 nuinui-e2e-prepare closure-command --issue SAY-123 [--lane <human-test-lane>]
 ```
 
-The unchanged original SAY helper and [frozen E2E chat reference](https://github.com/sayosomi/dev-context/blob/910724f722ce9fa2143939a3d6c228470fee837b/projects/nuinuiCAD/CHAT-E2E.md) preserve historical compatible ownership and closure. Current native host/checkout authority instead belongs to `CHECKOUTS.md` and `LOCAL-TOOLS.md`. Historical Luna result handling never overrides Human stop/pause, receipts or fail-closed recovery.
+The unchanged original SAY helper and current `CHECKOUTS.md` / `LOCAL-TOOLS.md` owners preserve physical ownership and closure safety. Historical Luna result handling never overrides Human stop/pause, receipts or fail-closed recovery.
 
 ## Archive maintenance rule
 

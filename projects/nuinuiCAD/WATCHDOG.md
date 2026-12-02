@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Long-running web ChatGPT development execution tracks can stop unexpectedly during CI waits, large-file work, tool failures, or context exhaustion. The watchdog records liveness directly on GitHub so an unexpected silent stop can be reported to Discord without routing periodic heartbeat writes through Linear or the Linear → GitHub Cloudflare mirror.
+Long-running web ChatGPT development execution tracks can stop unexpectedly during CI waits, large-file work, tool failures, or context exhaustion. The watchdog records liveness in GitHub Issue comments so an unexpected silent stop can be reported to Discord.
 
-This is an execution-liveness mechanism, not a work-management authority. Linear remains the source of truth for Issue state and progress. The GitHub watchdog comment is GitHub-only operational state.
+This is an execution-liveness mechanism. The current Work Issue body owns scope and acceptance; its comments own decisions and task checkpoints. Watchdog comments carry only execution liveness and do not change Work state.
 
 ## When to use it
 
@@ -23,39 +23,17 @@ Do not arm the watchdog for ordinary short conversation, research, or one-shot i
 
 Use `sayosomi/nuinuiCAD` GitHub Issue #514 as the watchdog state hub.
 
-- Use one GitHub Issue comment per active Linear Issue / ChatGPT execution track.
+- Use one GitHub Issue comment per active Work Issue / ChatGPT execution track.
 - Reuse and update the same watchdog comment; do not append one comment per heartbeat.
-- Never store heartbeat state in the GitHub Issue body. The body is owned by the Linear → GitHub mirror.
-- Watchdog comments are GitHub-only. They must not contain `linear-comment-id` mirror markers and must not be copied into Linear merely to persist heartbeat state.
-- GitHub-only comments are preserved by the current mirror contract.
+- Never store heartbeat state in the Work Issue body. Keep the watchdog record in its Issue comment.
+- The GitHub watchdog comment is the operational record for liveness; it is not a substitute for the current Work Issue contract or acceptance.
 
-The hub may be closed after SAY-198 completes. Comments on a closed GitHub Issue remain valid operational state.
 
 ## Record format
 
-The watchdog executor recognizes version 1 records in this exact comment shape:
+The executor recognizes version 1 JSON records bounded by the `chatgpt-watchdog:v1` comment marker. A record carries a display identifier, title and reference, plus `state`, `started_at`, `heartbeat_at`, and, after timeout, `timed_out_at`. Keep the record compatible with the deployed parser. Display fields identify the execution track in notifications; they do not define current Work scope, state, or acceptance. The state and timestamps determine liveness.
 
-```text
-<!-- chatgpt-watchdog:v1
-{"marker":"chatgpt-watchdog:v1","linear_issue":"SAY-198","title":"ChatGPT watchdog — GitHub heartbeat + 5-minute GitHub Actions stalled-session alert","url":"https://linear.app/sayosomi/issue/SAY-198/chatgpt-watchdog-github-heartbeat-5-minute-github-actions-stalled","state":"active","started_at":"2026-08-23T09:00:00.000Z","heartbeat_at":"2026-08-23T09:05:00.000Z"}
--->
-ChatGPT watchdog: `SAY-198` — **active**
-Last heartbeat: `2026-08-23T09:05:00.000Z`
-Linear: https://linear.app/sayosomi/issue/SAY-198/chatgpt-watchdog-github-heartbeat-5-minute-github-actions-stalled
-```
-
-Required JSON fields:
-
-- `marker`: exactly `chatgpt-watchdog:v1`
-- `linear_issue`: Linear Issue identifier
-- `title`: current Linear Issue title
-- `url`: direct Linear Issue URL
-- `state`: `active`, `timed_out`, or `done`
-- `started_at`: UTC ISO-8601 timestamp for the current execution-track start
-- `heartbeat_at`: UTC ISO-8601 timestamp for the most recent explicit heartbeat
-- `timed_out_at`: required by the executor when `state` is `timed_out`; omit it for a normally active record
-
-The visible lines are for human inspection. The JSON payload is authoritative for the watchdog executor.
+Allowed states are `active`, `timed_out`, and `done`. Timestamps are UTC ISO-8601 values. `timed_out_at` is required for `timed_out` records and omitted otherwise. The bounded JSON payload is authoritative for the watchdog executor.
 
 ## ChatGPT operating sequence
 
@@ -63,7 +41,7 @@ The visible lines are for human inspection. The JSON payload is authoritative fo
 
 When a qualifying execution track starts:
 
-1. Find the existing watchdog comment for that Linear Issue / execution track, if one exists.
+1. Find the existing watchdog comment for that GitHub Work Issue / execution track, if one exists.
 2. Create it if absent; otherwise update the same comment.
 3. Set `state: active`.
 4. Set both `started_at` and `heartbeat_at` to the current UTC ISO-8601 time.
@@ -81,7 +59,7 @@ While active:
 - set/keep `state: active`;
 - remove `timed_out_at` if the record had previously timed out. A heartbeat after `timed_out` therefore re-arms monitoring.
 
-Heartbeat writes go directly to the GitHub Issue comment. Do not write a Linear Comment and do not involve the Cloudflare mirror path.
+Heartbeat writes go directly to the GitHub Issue comment.
 
 ### Done / handoff
 
@@ -100,11 +78,11 @@ The repository workflow is the timeout authority.
 - `workflow_dispatch` is retained for deterministic verification.
 - Repository `GITHUB_TOKEN` reads and updates watchdog comments.
 - Existing `DISCORD_MERGE_WEBHOOK_URL` is reused for timeout notifications.
-- No Linear API key is required by the watchdog executor.
+- The executor reads and updates GitHub comments and sends Discord notifications.
 
 For an expired `active` record the executor:
 
-1. sends one Discord alert identifying the Linear Issue, title, last heartbeat, and direct Linear URL;
+1. sends one Discord alert identifying the execution track, title, last heartbeat, and its stored reference;
 2. after the alert succeeds, updates the same comment to `state: timed_out` and sets `timed_out_at`;
 3. ignores that record on later polls until a new heartbeat/start makes it `active` again.
 

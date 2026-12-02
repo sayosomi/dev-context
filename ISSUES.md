@@ -284,27 +284,7 @@ priority taxonomyの標準化は別のfuture Workとして扱う。
 
 ## Relationship to nuinuiCAD policy
 
-nuinuiCADの既存policyから再利用するのは、次の原則だけである。
-
-- Authoringとimplementationの分離
-- authorityから一意に決まるdetailをHumanへ機械的に戻さない
-- realなdurable product / workflow decisionはHumanへ戻す
-- concurrent Issue write guard
-- current contractをIssue bodyへ置く
-- material evidence / rationaleをcommentsへ残す
-- same Issue / new Issue boundary
-- Ready contract freshness re-audit
-
-dev-contextへ次を持ち込まない。
-
-- Linear lifecycle / status
-- Linear Project / Document semantics
-- GitHub Issues mirror semantics
-- `contract_reaudit` campaign marker
-- nuinuiCAD declared-lane routing
-- Manual E2E classification
-
-dev-contextではGitHub Issuesを直接primary Work / current-contract authorityとして扱う。Linearの導入、Linear mirror、Linear Project / Document、またはnuinuiCADのlane semanticsをdev-context Issue governanceへ追加しない。
+dev-contextではGitHub Issuesを直接primary Work / current-contract authorityとして扱う。nuinuiCAD-specificなcheckout / audit routingやHuman Manual E2E classificationは、それぞれのproject ownerに留め、このIssue policyへ移さない。
 
 ## Maintenance boundary
 
