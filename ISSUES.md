@@ -284,7 +284,18 @@ priority taxonomyの標準化は別のfuture Workとして扱う。
 
 ## Relationship to nuinuiCAD policy
 
-dev-contextではGitHub Issuesを直接primary Work / current-contract authorityとして扱う。nuinuiCAD-specificなcheckout / audit routingやHuman Manual E2E classificationは、それぞれのproject ownerに留め、このIssue policyへ移さない。
+dev-contextではGitHub Issuesを直接primary Work / current-contract authorityとして扱う。nuinuiCADの既存policyからは、次の再利用可能なauthoring / contract-management原則を引き継ぐ。
+
+- Authoringとimplementationの分離
+- authorityから一意に決まるdetailをHumanへ機械的に戻さない
+- realなdurable product / workflow decisionはHumanへ戻す
+- concurrent Issue write guard
+- current contractをIssue bodyへ置く
+- material evidence / rationaleをcommentsへ残す
+- same Issue / new Issue boundary
+- Ready contract freshness re-audit
+
+nuinuiCAD-specificなcheckout / audit routingやHuman Manual E2E classificationは、それぞれのproject ownerに留め、このIssue policyへ移さない。
 
 ## Maintenance boundary
 
