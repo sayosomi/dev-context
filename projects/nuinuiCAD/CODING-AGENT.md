@@ -247,9 +247,10 @@ Do not use Human exact-fix or integrate-clean operations as an implementation
 route.
 
 Human alone launches and judges actual GUI Manual E2E under [MANUAL-E2E.md](./MANUAL-E2E.md).
-Never fix product code in the Human-test checkout. A confirmed E2E product
-failure returns to an authorized Issue and ordinary implementation in the
-primary checkout; rerun affected units against the new exact tested revision.
+Do not edit product source from the test host or its isolated profile. A
+confirmed E2E product failure returns to an authorized Issue and ordinary
+implementation in the primary checkout; rerun affected units against the new
+exact tested revision.
 
 ## Continuity
 
