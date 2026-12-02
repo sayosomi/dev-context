@@ -6,7 +6,7 @@ VS Code上でCanvasの選択・ドラッグ・パンなどのpointer操作が突
 
 特に、wheel zoomなど一部のmouse入力は動く一方で、primary pointer操作だけが広く死ぬ症状を対象とする。
 
-このdocumentは [`VS-CODE-E2E.md`](./VS-CODE-E2E.md) のhost troubleshooting supplementであり、Manual E2EのPASS / FAIL classification自体は [`MANUAL-E2E.md`](./MANUAL-E2E.md) がauthority。
+このdocumentはshort [`VS-CODE-E2E.md`](./VS-CODE-E2E.md) host routerに、実際に観測したCanvas pointer-input diagnosisを補足する。launch、locale、isolated-profile setupではproduct skillの[troubleshooting reference](https://github.com/sayosomi/nuinuiCAD/blob/main/.agents/skills/nuinuicad-e2e/references/troubleshooting.md)を使う。Manual E2EのPASS / FAIL classificationは引き続き[`MANUAL-E2E.md`](./MANUAL-E2E.md)がauthority。
 
 ## Known incident signature — 2026-09-24
 
