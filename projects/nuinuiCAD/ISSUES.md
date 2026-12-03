@@ -224,7 +224,7 @@ This document does not store per-Task branch, SHA, or progress records.
 ## Human Manual E2E issue evidence
 
 The current product Issue body defines Manual E2E scope, Required or Not
-Required status, tested SHA, per-unit oracle, and remaining acceptance. Issue
+Required status, tested SHA, per-unit oracle, and remaining acceptance. Execution eligibility follows [MANUAL-E2E.md](./MANUAL-E2E.md#execution-eligibility-and-modes); PR creation, CI success, and merge are not start gates, and legacy post-merge-only timing wording is reconciled under that owner. Issue
 comments retain execution decisions and actual-host evidence. The Human alone
 operates and judges the GUI. Follow [MANUAL-E2E.md](./MANUAL-E2E.md) for
 judgment and result handling, and the repository-local [nuinuiCAD E2E skill](https://github.com/sayosomi/nuinuiCAD/blob/main/.agents/skills/nuinuicad-e2e/SKILL.md)
