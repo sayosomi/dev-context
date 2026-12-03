@@ -99,7 +99,7 @@ Open Work Issueには次の状態labelを**必ずちょうど1つ**付け、curr
 
 状態labelは上記の色に統一し、既存の`type:` labelの色は変更しない。
 
-起票・contract確定・個別re-audit・implementation / review / CIのcheckpoint・merge後のE2E待ち・開始・再開・中断・結果・E2Eからのimplementation復帰・completionで、担当者はcurrent stateを判定する。起票時は未確定ならPending、確定済みならReadyとし、必須prerequisiteがない場合はBlocked。実装・review・CI中は契約が有効な限りReadyを維持する。merge後にRequired Human Manual E2Eだけが残る場合はcontract labelを外し、Deferredへ変更する。E2Eの開始・再開・中断・実行上のBLOCKEDでは、他のacceptanceが残らない限りDeferredを維持する。複数Issueのcampaignでもsource Issueごとのacceptance・evidenceで判定し、campaign全体の進捗から一律に変更しない。confirmed product FAIL等で修正や契約再検討が必要になれば、現行のcontractに応じてReady / Pending / Blockedへ戻す。E2Eの分類・実行・判定・closureは引き続き[`MANUAL-E2E.md`](./MANUAL-E2E.md)等の現行ownerに従う。
+起票・contract確定・個別re-audit・implementation / review / CIのcheckpoint・merge前後のE2E待ち・開始・再開・中断・結果・E2Eからのimplementation復帰・completionで、担当者はcurrent stateを判定する。起票時は未確定ならPending、確定済みならReadyとし、必須prerequisiteがない場合はBlocked。merge前はE2Eの実施・保留・環境/setup BLOCKEDの有無にかかわらずcurrent contract state labelを維持し、契約が有効な限りReadyとする。merge後にRequired Human Manual E2Eだけが残る場合はIssueをopenのままcontract labelを外し、Deferredへ変更する。merge後のE2Eの開始・再開・中断・環境/setup BLOCKEDでは、他のacceptanceが残らない限りDeferredを維持する。複数Issueのcampaignでもsource Issueごとのacceptance・evidenceで判定し、campaign全体の進捗から一律に変更しない。product failure candidateはtriageし、confirmed product FAIL等で修正や契約再検討が必要になれば、現行のcontractに応じてReady / Pending / Blockedへ戻す。E2Eの分類・実施時期・保留モード・判定・closureは引き続き[`MANUAL-E2E.md`](./MANUAL-E2E.md)等の現行ownerに従う。
 
 各checkpointの完了前に、freshなIssue body / comments / labelsと関連evidenceを確認し、必要ならbodyと状態labelを同じcheckpointで更新する。古い状態labelは外し、無関係なlabelと履歴を保持する。write後はGitHubから再取得し、意図したstateと状態labelのexactly-one（対象外を除く）を確認する。更新不能・不一致なら未完了として報告し、根拠不十分なReady / Deferredを付けない。完了またはHuman判断による対応不要終了は既存のclose条件と理由に従う。Closed Issueの履歴labelの一括整理は要求しない。
 
@@ -157,15 +157,28 @@ Before merge:
   Aggregate green alone does not replace step-level evidence required by the
   Issue or current AGENTS.md. Failure, cancellation, required skips, missing
   evidence, or unknown status blocks merge.
+- Block merge for any unresolved product failure candidate or confirmed
+  product FAIL. Triage actual-host evidence, correct the product as needed,
+  and obtain the applicable fresh verification and independent review before
+  merging. Do not treat a product failure as mere deferral or setup BLOCKED.
+- Required Human E2E that is wholly or partly unexecuted, deferred, or blocked
+  solely by environment/setup does not itself block merge if every other
+  required merge gate passes and no unresolved product failure candidate or
+  confirmed product FAIL remains.
 - Use the ordinary protected merge. Do not bypass branch protection and do
   not create or rely on a CI-pending auto-merge reservation.
 
-If required CI is still pending, wait for its actual result. Notifications are
-evidence only; they never authorize automatic resume, rerun, repair, merge, or
-Issue updates. After a merge, read back authoritative main, the PR and merge
-commit, remaining acceptance, and Human E2E status. A required Human E2E
-remains Human-only; the existing explicit pre-merge exception and its failure
-blocking rule remain in force. Host setup or CI success is not an E2E PASS.
+If required CI is still pending, do not merge. Human E2E may proceed in
+parallel under the [Manual E2E eligibility and mode rules](./MANUAL-E2E.md#execution-eligibility-and-modes).
+Honor session-level and individual deferral without waiting for E2E or
+repeatedly asking the Human to confirm deferral. Notifications are evidence
+only; they never authorize automatic resume, rerun, repair, merge, or Issue
+updates. After a merge, read back authoritative main, the PR and merge
+commit, remaining acceptance, and Human E2E status. Re-audit the validity of
+any prior E2E results against the integrated revision under
+[MANUAL-E2E.md](./MANUAL-E2E.md#implementation-backed-reverse-map-re-audit).
+Required E2E remains Human-only and mandatory for Issue closure, not a
+blanket merge gate. Host setup or CI success is not an E2E PASS.
 
 A deferred Human E2E is not unfinished implementation and does not by itself
 prevent a later implementation. Preserve an actual live conflicting operation
@@ -224,7 +237,7 @@ Before execution, keep a current Issue plan with each required unit's ID,
 fixture and initial state, action, expected observable result, evidence
 needed, and `Judgment: Objective | Human`. Confirm the exact tested 40-digit
 SHA and map affected acceptance to the current production path under
-[MANUAL-E2E.md](./MANUAL-E2E.md#post-merge-implementation-backed-reverse-map-re-audit).
+[MANUAL-E2E.md](./MANUAL-E2E.md#implementation-backed-reverse-map-re-audit).
 Use the product skill's exact-SHA launcher and external fixture procedure;
 do not fall back to an older snapshot or a retired dev-context helper route.
 
@@ -232,9 +245,12 @@ For each unit, record the actual Human observation as `PASS`, `FAIL`,
 `BLOCKED`, or `unexecuted`, plus the tested SHA, snapshot identity, fixture,
 action, expected and observed result, and evidence pointer. Keep setup or
 environment failure distinct from product failure. A changed tested SHA
-requires affected-path and acceptance re-audit; preserve valid historical
-per-unit results at their original SHA rather than replacing them with an
-aggregate result.
+requires the affected-owner, dependency, production-path, and oracle
+comparison defined in [MANUAL-E2E.md](./MANUAL-E2E.md#implementation-backed-reverse-map-re-audit).
+Preserve the original tested SHA and evidence for each retained result and
+record why it remains valid; rerun affected or uncertain units. Do not
+replace per-unit results with an aggregate result or invalidate all results
+solely because the SHA changed.
 
 ### Multi-Issue campaign attribution
 
