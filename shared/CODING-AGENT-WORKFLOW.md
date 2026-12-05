@@ -126,6 +126,14 @@ required architecture、product、design decisionが未確定、またはcontrac
 
 Promptのlanguage / formatting / directnessは [`AGENT-PROMPT-STYLE.md`](./AGENT-PROMPT-STYLE.md) をauthorityとする。
 
+## Project-authorized local / CI allocation
+
+Projectの現行policyが移管を明示的に許可し、必要なactivation条件も満たす場合に限り、required verificationをpush前localとmerge前required CIに分けてよい。未許可・未activation、同等性を確認できないgate、またはよりstrictなTask / project contractでは、従来のlocal commandを維持する。このshared ruleをdev-context自身、他project、Manual E2E operatorに自動適用しない。
+
+Handoff前にChatGPTがcanonical Issue、repository policy、affected owner、実際に選択できるCIとそのcoverageから各required gateを確定する。適用理由、oracle、担当、実行phase、commandまたはCI step、選択条件と必要な証拠を明示する。focused tests、必要なBase RED / candidate GREENと独立oracle、反復lifecycle、明示local、host-specific / Human gates、Git safety、freshness、timestampおよびscope / stop条件を移管の理由で省略しない。
+
+単一のcopy/paste-executable blockには、assigned checkoutへの `cd`、順序とfail-fastを含め、Coding Agentがlocalで実行するexact commandsだけを入れる。CIに割り当てたgateは別のrequired verificationとして明記し、local blockに重複させない。CI未実行をPASSとしない。必要な追加gateや修正HEAD・統合後の再検証が判明したら、ChatGPTが現行contractとactual CI capabilityを照合し、適用されるlocal / CI gateを確定する。Coding Agentが無断で再配分しない。
+
 ## Project-opt-in prompt publication checking
 
 Implementation-agent promptのpublication checkerはuniversalな前提ではない。Project ownerがchecker、入力、`PROMPT PREFLIGHT PASS`等のsuccess evidenceを明示的にrouteした場合だけ、ChatGPTはそのproject-specific contractを実行し、失敗時はprompt publicationを止める。Projectがrouteしない場合、ChatGPTはsemantic completeness、scope、verification、Git safety、prompt styleを既存のownerに従って直接確認する。
@@ -184,11 +192,14 @@ Coding Agentはimplementation runの完了時に、applicableな次の事項を�
 - changed files
 - concise implementation summary
 - each required verificationとそのresult
+- 実行したlocal commands、actual results / exit status、tested contentとexact pushed HEAD
+- CIへ割り当てた各required gate、選択条件、実行済みならactual evidence、未実行ならpending
+- blocking fixや統合でHEADが変わる場合に必要なlocal verificationとrequired CI
 - 各acceptance criterionがどのようにcoveredされたか
 - scope deviation（なければnone、あればexactな内容）
 - remaining blockersまたはresidual risks（なければnone、あればexactな内容）
 
-normal successful completionでは、scope deviationがないこととremaining blockerがないことを明示する。
+normal successful completionでは、scope deviationがないこととremaining blockerがないことを明示する。Implementation完了 / push報告はWork完了やCI PASSを意味しない。独立reviewは別担当が行う。
 
 final successful completion reportとfinal `BLOCKED` / stopped reportは、`Coding Agent prompt/output timestamp boundary`に従う`Output time`を必ず含める。implementation開始前のpreflight等で停止する場合も、Humanへ返すfinal blocked/stopped outputにはこのtimestamp requirementを適用する。
 
