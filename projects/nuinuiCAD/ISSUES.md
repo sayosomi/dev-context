@@ -142,10 +142,14 @@ verification.
 
 Before merge:
 
-- Complete the Issue-specific local verification required by current product
-  AGENTS.md and the authorized Issue. Keep every existing local obligation
-  until #356's separate CI allocation and activation criteria are met; this
-  policy change does not activate them.
+- Complete the local verification required by current product AGENTS.md and the
+  authorized Issue. The split policy takes effect only when the product and
+  dev-context policy changes have merged and been verified on authoritative
+  main, and [dev-context #356](https://github.com/sayosomi/dev-context/issues/356)
+  records its explicit activation checkpoint. Neither this policy change nor
+  the product policy merge alone activates it. Until then keep all existing
+  local obligations; afterward keep explicit, local-only, and unproven gates
+  under their existing contracts.
 - Obtain an independent review of the exact pushed PR HEAD. Any later commit
   requires the applicable verification and a new exact-HEAD review.
 - Freshly verify the current Issue, PR head, base, authoritative main,
@@ -153,10 +157,29 @@ Before merge:
   tests must apply to the exact pushed revision and relevant base. If base
   drift invalidates reviewed or tested evidence, re-audit and obtain the
   required fresh proof.
-- Confirm that every required check and specific required CI step succeeded.
-  Aggregate green alone does not replace step-level evidence required by the
-  Issue or current AGENTS.md. Failure, cancellation, required skips, missing
-  evidence, or unknown status blocks merge.
+- At handoff, identify required coverage from the Issue and product AGENTS.md,
+  including gaps in automatic CI selection. CI must run on the PR targeting
+  `main`; a topic push is not evidence. For uncovered supported gates, specify
+  the smallest necessary non-empty subset of `full-node`, `parity`, and `rust`
+  in the exact PR HEAD Git trailer `CI-Verification:`. The trailer adds to
+  automatic selection; absence does not waive a required gate. Recheck the
+  coverage and trailer on every new HEAD. Do not force-push, touch unrelated
+  files, or add speculative empty commits to obtain coverage.
+- Verify the actual pull-request workflow run and attempt. Match the reviewed
+  pushed HEAD and event base to the classifier's head/base and tested synthetic
+  merge commit; verify its ordered parents and current PR merge ref, and the
+  automatic, requested, and effective flags against the independent coverage
+  requirements. The reviewed HEAD and tested merge commit are distinct
+  identities. A rerun or drift requires fresh applicable evidence when prior
+  proof no longer applies.
+- Confirm each required check and individual CI step ran and succeeded for
+  that revision. Step selection, self-reported results, or aggregate green
+  alone are not execution evidence. Required skips, missing or unknown
+  evidence, mismatched heads/bases/tested refs, ambiguous attempts, failure,
+  cancellation, or pending work block merge. Distinguish intentional skips
+  of inapplicable gates. Correct insufficient coverage through normal
+  authorized correction, applicable verification, and re-review; do not
+  blindly retry or bypass protection.
 - Block merge for any unresolved product failure candidate or confirmed
   product FAIL. Triage actual-host evidence, correct the product as needed,
   and obtain the applicable fresh verification and independent review before
