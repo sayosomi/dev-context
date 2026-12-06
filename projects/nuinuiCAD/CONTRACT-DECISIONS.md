@@ -137,7 +137,7 @@ Issue boundaryは「original feature全体の完成に必要か」だけでは�
 - semantic completion / verification oracleがcurrent Issueと不可分;
 - current Issueのimplementation sliceを分けるだけで十分で、Work scopeを移す理由がない。
 
-same Issue内のimplementation sliceは、同じtopic branch上で順次commit / pushし、各sliceのscoped local verificationとexact pushed HEADのindependent reviewを終えてから続ける。通常はfinal coherent boundaryまでPR / CI / mergeを挟まない。実際にmerged mainへの依存があるときだけintermediate integrationを使い、その理由をIssueへ記録する。PR、required CI、protected mergeのownerは[ISSUES.md](./ISSUES.md)。
+same Issue内のimplementation sliceは、同じtopic branch上で順次commit / pushし、各sliceのscoped local verificationとexact pushed HEADのindependent reviewを終えてから続ける。Draft PRの作成時期、同じPRへの積み上げ、最終CIとprotected mergeは[ISSUES.mdの逐次slice規則](./ISSUES.md#sequential-implementation-slices)に従う。実際にmerged mainへの依存があるときだけintermediate integrationを使い、その理由をIssueへ記録する。
 
 ### Extract a new / existing leaf Issue
 
@@ -166,12 +166,12 @@ original Issueを完了させた後でも延期可能な追加feature / cleanup 
       NO  -> same Issue
 
     same Issueでimplementation sliceを分けて進められる?
-      YES -> 同じtopic branchでscoped verification / commit / push / independent reviewを順次行い、final coherent boundaryでPR / required CI
-      NO  -> one coherent PR
+      YES -> 同じtopic branchで順次進め、PR / review / CIは上記のISSUES.md規則へ
+      NO  -> one coherent PR（PRの作成時期は同じ規則に従う）
 
     次のsliceにmerged mainが実際に必要?
       YES -> 依存理由を記録してintermediate integration
-      NO  -> 中間PR / CI / mergeを要求しない
+      NO  -> separate intermediate PR / CI wait / mergeを要求しない
 
     additional Workはoriginal completion後でも独立延期可能?
       YES -> new Issue
@@ -182,10 +182,10 @@ Implementation route:
       -> ordinary implementation in the existing primary checkout
       -> current verified origin/mainからtopic branch
       -> each bounded slice: scoped local verification -> commit / push
-         -> independent review of the exact pushed HEAD before continuing
-      -> continue on the same topic branch unless an actual merged-main dependency requires integration
-      -> final coherent boundary: PR -> exact pushed HEAD independent review
-         -> required CI -> protected merge -> authoritative read-back
+      -> first reviewable checkpoint: Draft PR per the Issue and merge policy
+      -> exact pushed HEAD independent review before continuing in the same PR
+      -> final coherent boundary: mark that PR ready -> final exact review / required CI
+         -> protected merge -> authoritative read-back
 
 Issue contractは[ISSUES.md](./ISSUES.md)、implementation rulesは[CODING-AGENT.md](./CODING-AGENT.md)、Git mechanicsは
 [shared Git workflow](../../shared/GIT-WORKFLOW.md)をownerとする。Human Manual E2Eは[MANUAL-E2E.md](./MANUAL-E2E.md)とproduct-owned skillへrouteする。

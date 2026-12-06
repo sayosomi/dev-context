@@ -118,20 +118,31 @@ because its PR merged.
 
 ### Sequential implementation slices
 
-Slices within one Work accumulate on the same topic branch. At each scoped
-checkpoint, complete its local verification, commit and push the changes, then
-obtain an independent review of that exact pushed HEAD before continuing. A
-later commit requires a new review of the new HEAD. Do not require an
-intermediate PR, CI run, or merge between slices unless the next slice has an
-actual dependency on merged `main`; record that dependency and why
-integration is needed.
+Slices within one Work accumulate on the same topic branch and one PR. At
+each scoped checkpoint, complete local verification, then commit and push.
+At the first reviewable checkpoint with a real pushed diff, open that PR as
+a Draft targeting `main` before requesting independent review. Do not open
+an empty PR. Request and record each independent review in the same PR's
+comments: exact pushed HEAD, PASS or FAIL, and blocking findings count and
+details. Obtain the applicable independent review before continuing to the
+next slice. A later commit requires review of the new HEAD, subject to the
+applicable re-review rules. If the approved contract explicitly requires
+a pre-PR checkpoint, keep the Issue as the review record and proactively
+check it for the exact verdict.
 
-Open one PR at the final coherent integration boundary, run its required CI,
-and obtain the blocking independent review of the exact pushed PR HEAD before
-the ordinary protected merge. After merge, read back authoritative `main` and
-record the merge and remaining acceptance. Use `Closes #N` only when the PR
-and completed verification satisfy the Issue's full acceptance; otherwise
-use `Refs #N`.
+Keep accumulating slices on that Draft PR. Do not require an intermediate
+CI wait, separate PR, or merge between slices. CI may run automatically;
+do not treat intermediate CI as a substitute for the applicable final CI.
+If the next slice has an actual dependency on merged `main`, record that
+dependency and why an integration boundary is needed.
+
+At the final coherent integration boundary, update the same PR and mark it
+ready for review. Before the ordinary protected merge, verify the blocking
+independent review and required CI for the exact final pushed HEAD under the
+rules below. After merge, read back authoritative `main` and record the
+merge and remaining acceptance. Use `Closes #N` only when the PR and
+completed verification satisfy the Issue's full acceptance; otherwise use
+`Refs #N`.
 
 ### Review, CI, and protected merge
 
