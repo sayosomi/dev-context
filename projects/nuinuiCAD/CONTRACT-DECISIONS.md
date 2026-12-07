@@ -137,7 +137,7 @@ Issue boundaryは「original feature全体の完成に必要か」だけでは�
 - semantic completion / verification oracleがcurrent Issueと不可分;
 - current Issueのimplementation sliceを分けるだけで十分で、Work scopeを移す理由がない。
 
-same Issue内のimplementation sliceは、同じtopic branch上で順次commit / pushし、各sliceのscoped local verificationとexact pushed HEADのindependent reviewを終えてから続ける。Draft PRの作成時期、同じPRへの積み上げ、最終CIとprotected mergeは[ISSUES.mdの逐次slice規則](./ISSUES.md#sequential-implementation-slices)に従う。実際にmerged mainへの依存があるときだけintermediate integrationを使い、その理由をIssueへ記録する。
+same Issue内のimplementation sliceは、適用されるscoped local verificationとcommit / pushの単位として同じtopic branch / Draft PRへ積む。独立レビュー待ち・マージは別の境界であり、各sliceの終了だけでは要求しない。Draft PR、途中停止と最終レビュー、最終CI、protected mergeは[ISSUES.mdの逐次slice規則](./ISSUES.md#sequential-implementation-slices)に従う。
 
 ### Extract a new / existing leaf Issue
 
@@ -166,12 +166,16 @@ original Issueを完了させた後でも延期可能な追加feature / cleanup 
       NO  -> same Issue
 
     same Issueでimplementation sliceを分けて進められる?
-      YES -> 同じtopic branchで順次進め、PR / review / CIは上記のISSUES.md規則へ
-      NO  -> one coherent PR（PRの作成時期は同じ規則に従う）
+      YES -> 同じtopic branch / Draft PRへ検証済みsliceを積む
+      NO  -> 同じ作成規則でone coherent PR
 
-    次のsliceにmerged mainが実際に必要?
-      YES -> 依存理由を記録してintermediate integration
-      NO  -> separate intermediate PR / CI wait / mergeを要求しない
+    独立判断が次の設計・着手可否・安全な継続を左右する?
+      YES -> Issue本文に理由・判断事項・PASS後の継続範囲・FAIL時の停止条件を明記して待つ
+      NO  -> 既存stop conditionを守って継続し、統合HEADで独立レビュー
+
+    次の作業がmerged mainに実際に依存し、先の変更を単独で安全に統合できる?
+      YES -> 根拠をIssueに記録し、通常のゲートでintermediate integration
+      NO  -> 同じPRの最終境界まで待つ。途中CIを待ちゲートにしない
 
     additional Workはoriginal completion後でも独立延期可能?
       YES -> new Issue
@@ -183,8 +187,8 @@ Implementation route:
       -> current verified origin/mainからtopic branch
       -> each bounded slice: scoped local verification -> commit / push
       -> first reviewable checkpoint: Draft PR per the Issue and merge policy
-      -> exact pushed HEAD independent review before continuing in the same PR
-      -> final coherent boundary: mark that PR ready -> final exact review / required CI
+      -> pause only at a Blocking Review Boundary established by the Issue policy
+      -> final coherent boundary: same PR ready as applicable -> final exact review / required CI
          -> protected merge -> authoritative read-back
 
 Issue contractは[ISSUES.md](./ISSUES.md)、implementation rulesは[CODING-AGENT.md](./CODING-AGENT.md)、Git mechanicsは
