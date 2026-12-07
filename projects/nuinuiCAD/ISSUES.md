@@ -118,31 +118,50 @@ because its PR merged.
 
 ### Sequential implementation slices
 
-Slices within one Work accumulate on the same topic branch and one PR. At
-each scoped checkpoint, complete local verification, then commit and push.
-At the first reviewable checkpoint with a real pushed diff, open that PR as
-a Draft targeting `main` before requesting independent review. Do not open
-an empty PR. Request and record each independent review in the same PR's
-comments: exact pushed HEAD, PASS or FAIL, and blocking findings count and
-details. Obtain the applicable independent review before continuing to the
-next slice. A later commit requires review of the new HEAD, subject to the
-applicable re-review rules. If the approved contract explicitly requires
-a pre-PR checkpoint, keep the Issue as the review record and proactively
-check it for the exact verdict.
+**Implementation Slice (work unit).** A slice is a bounded unit of
+implementation, applicable scoped local verification, and commit/push. Stack
+approved slices for the same Work on one topic branch and one Draft PR. Open
+the Draft targeting `main` at the first reviewable checkpoint with a real
+pushed diff, not before. Keep focused tests, diff checks, and explicit
+local-only verification at the applicable slices. A file, owner, assignee,
+session, or commit boundary does not by itself require an independent review.
 
-Keep accumulating slices on that Draft PR. Do not require an intermediate
-CI wait, separate PR, or merge between slices. CI may run automatically;
-do not treat intermediate CI as a substitute for the applicable final CI.
-If the next slice has an actual dependency on merged `main`, record that
-dependency and why an integration boundary is needed.
+**Blocking Review Boundary (pause for independent judgment).** By default,
+review the integrated pushed HEAD where the coherent behavior can be checked
+end to end. Pause earlier only if the independent result determines the next
+design or whether the next slice may start, or is needed to continue safely.
+In the Issue body record why that boundary is needed, the question and scope
+to review, what already-authorized work a PASS allows to continue, and when
+a FAIL requires stopping. Keep all existing scope, oracle, authority,
+conflict, and safety stop conditions. A PASS does not approve new scope or
+writable paths. Reviewers may divide their investigation, but the verdict must
+cover the full review target at the exact pushed HEAD.
 
-At the final coherent integration boundary, update the same PR and mark it
-ready for review. Before the ordinary protected merge, verify the blocking
-independent review and required CI for the exact final pushed HEAD under the
-rules below. After merge, read back authoritative `main` and record the
-merge and remaining acceptance. Use `Closes #N` only when the PR and
-completed verification satisfy the Issue's full acceptance; otherwise use
-`Refs #N`.
+Request and record each applicable independent review in the same PR
+conversation: exact pushed HEAD, PASS or FAIL, and blocking findings count and
+details. If the approved contract explicitly requires a pre-PR checkpoint,
+preserve that exception and use the Issue as the review record; proactively
+check it for the exact verdict. A checkpoint PASS does not pass a later HEAD.
+Follow the existing re-review rules without adding exemptions.
+
+**Integration Boundary (protected merge).** Normally integrate only the final
+coherent state of the same PR. Integrate earlier only if the next work
+actually depends on merged `main` and the earlier change is demonstrably safe
+to integrate independently. Record the dependency, the reason for the
+boundary, and its evidence in the Issue. Apply the normal integration gates
+to any permitted intermediate merge.
+
+Do not wait on automatic CI between slices, substitute it for required final
+CI, or ignore known failures. At the final coherent boundary, use the same PR
+and mark it ready for review as applicable. Before the ordinary protected
+merge, satisfy the exact-final-HEAD independent blocking review, applicable
+local verification, and required CI under the rules below. The final review
+covers the whole applicable contract, including non-goals, ownership and
+architecture, independent oracles, regressions and production paths; resolve
+blocking findings before integration. After merge, read back authoritative
+`main` and record the merge and remaining acceptance. Use `Closes #N` only
+when full acceptance is satisfied; use `Refs #N` otherwise. Existing Human
+Manual E2E and Issue closure requirements remain in force.
 
 ### Review, CI, and protected merge
 

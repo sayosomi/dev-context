@@ -22,23 +22,27 @@ stash, force-switch, force-push, or rebase as default recovery.
 
 A same-Task continuation uses its existing branch and preserves authorized
 dirty changes under the shared Git safety rules. Do not start a different Task
-on unresolved work. Implementation slices in one Work accumulate on the same topic branch and
-one Draft PR, following [the project Issue and merge policy](./ISSUES.md#sequential-implementation-slices).
-Verify, commit, and push the first real reviewable diff before opening the
-Draft PR targeting `main`. Use that PR's comments for the exact pushed HEAD
-review and record at each checkpoint. Obtain the applicable independent
-review before continuing. A later commit requires review of the new HEAD
-under the applicable re-review rules. Preserve Issue-based review when the
-approved contract explicitly requires a pre-PR checkpoint.
+on unresolved work. Use the [project Issue and merge policy](./ISSUES.md#sequential-implementation-slices)
+to distinguish the Implementation Slice, Blocking Review Boundary, and
+Integration Boundary. Complete applicable local verification, commit, and
+push at each slice. Open the Draft PR targeting `main` at the first real
+reviewable pushed diff, then stack approved slices on that branch and PR.
 
-Do not wait for intermediate automatic CI runs or create a separate PR or
-merge between slices. A real dependency on merged `main` is the only
-integration exception; record why it is needed. At the final coherent
-integration boundary, mark the same PR ready, obtain or verify exact-HEAD
-blocking independent review, satisfy required final CI, use the ordinary
-protected merge, read back authoritative main, and safely return the primary
-checkout to main with fast-forward-only Git. Do not create an auto-merge
-reservation or an integration watermark.
+Do not pause for independent review at every local checkpoint. Follow the
+Issue policy at any documented earlier blocking boundary and at the final
+integrated HEAD. Use the PR conversation for the exact pushed review result;
+preserve the Issue-based route when the approved contract explicitly requires
+a pre-PR checkpoint. A checkpoint PASS does not authorize new scope. Existing
+stop conditions and re-review rules still apply.
+
+Do not wait for intermediate automatic CI, ignore known failures, or treat
+intermediate CI as final proof. Use a separate integration boundary only under
+the documented actual dependency and safe integration exception in the Issue
+policy. At the final coherent boundary, mark the same PR ready as applicable,
+verify exact-HEAD blocking independent review and required final CI, use the
+ordinary protected merge, read back authoritative main, and safely return the
+primary checkout to main with fast-forward-only Git. Do not create an
+auto-merge reservation or an integration watermark.
 
 If a Human explicitly owns pushing for a particular project or Task, preserve
 that assignment.
