@@ -99,6 +99,18 @@ Open Work Issueには次の状態labelを**必ずちょうど1つ**付け、curr
 
 状態labelは上記の色に統一し、既存の`type:` labelの色は変更しない。
 
+#### 必須依存先の状態判定
+
+依存待ちのIssueは、先行Issueのopen/closedや状態labelではなく、current contractが必要とする修正のauthoritative mainへの統合状況と残る必須前提で判定する。
+
+- 必須依存先の修正が未統合なら `contract:blocked`。複数の必須依存先のうち1件でも必要な修正が未統合ならBlockedを優先する。自Issueの単なる実装順番待ちとは区別する。
+- 全必須修正が統合済みで、依存先の必要なHuman E2E、契約再監査または判断が残る場合は `contract:pending`。先行Issueがopenまたは`e2e:deferred`であることだけをBlockedの理由にしない。ただし別の必須prerequisiteやexternal capabilityが利用不能なら既存のBlocked規則を適用する。
+- 依存先のHuman E2E完了が実装前提でなく、その他の必須前提・contract・verification routeが確定していれば、fresh re-auditによりBlockedから直接Readyへ移行してよい。先行IssueのE2Eを一律の実装ゲートにしない。
+- 依存先のconfirmed product FAIL等によって必須の追加修正が必要になり、まだ統合されていない場合はBlockedへ戻す。未解決のproduct failure candidateは既存のtriageとsafety規則に従い、未検証のReadyを付けない。
+- 自Issue自身の実装・独立review・CI・mergeが完了し、残るacceptanceがRequired Human Manual E2Eのみなら`e2e:deferred`。依存先のE2E待ちとは区別する。
+
+依存先のmerge、E2E結果、failure triage、またはprerequisite resolutionのcheckpointでは、影響を受けるopen Issueを特定して個別に再監査する。実際のPR merge、authoritative main、current Issue body / material commentsとacceptance evidenceをfreshに確認し、依存条件と状態labelを同じcheckpointで整合させる。変更後のread-backとexactly-one state labelの確認は以下の既存規則に従う。根拠不足や更新不能は未完了として報告し、Issueを機械的に一括relabelしない。
+
 起票・contract確定・個別re-audit・implementation / review / CIのcheckpoint・merge前後のE2E待ち・開始・再開・中断・結果・E2Eからのimplementation復帰・completionで、担当者はcurrent stateを判定する。起票時は未確定ならPending、確定済みならReadyとし、必須prerequisiteがない場合はBlocked。merge前はE2Eの実施・保留・環境/setup BLOCKEDの有無にかかわらずcurrent contract state labelを維持し、契約が有効な限りReadyとする。merge後にRequired Human Manual E2Eだけが残る場合はIssueをopenのままcontract labelを外し、Deferredへ変更する。merge後のE2Eの開始・再開・中断・環境/setup BLOCKEDでは、他のacceptanceが残らない限りDeferredを維持する。複数Issueのcampaignでもsource Issueごとのacceptance・evidenceで判定し、campaign全体の進捗から一律に変更しない。product failure candidateはtriageし、confirmed product FAIL等で修正や契約再検討が必要になれば、現行のcontractに応じてReady / Pending / Blockedへ戻す。E2Eの分類・実施時期・保留モード・判定・closureは引き続き[`MANUAL-E2E.md`](./MANUAL-E2E.md)等の現行ownerに従う。
 
 各checkpointの完了前に、freshなIssue body / comments / labelsと関連evidenceを確認し、必要ならbodyと状態labelを同じcheckpointで更新する。古い状態labelは外し、無関係なlabelと履歴を保持する。write後はGitHubから再取得し、意図したstateと状態labelのexactly-one（対象外を除く）を確認する。更新不能・不一致なら未完了として報告し、根拠不十分なReady / Deferredを付けない。完了またはHuman判断による対応不要終了は既存のclose条件と理由に従う。Closed Issueの履歴labelの一括整理は要求しない。
