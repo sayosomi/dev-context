@@ -19,7 +19,7 @@ Do not keep an old contract:ready text or label solely because it already exists
 - need for Manual E2E, its oracle and fixture, and the Human executor;
 - the bounded implementation scope and ordinary Git/PR route.
 
-Keep decisions that remain consistent with current authority and make stale, contradictory, over-specified, or under-specified parts explicit. If current authority leaves multiple reasonable product choices, set contract:pending and return the decision to ChatGPT or the Human. If a required prerequisite is unavailable, set contract:blocked. If only Human E2E remains, use the state rule in [ISSUES.md](./ISSUES.md#github-native-issue-state-labels).
+Keep decisions that remain consistent with current authority and make stale, contradictory, over-specified, or under-specified parts explicit. If current authority leaves multiple reasonable product choices, return the decision to ChatGPT or the Human. Classify readiness, unavailable prerequisites, dependency merge / E2E / failure checkpoints, and remaining Human E2E using the canonical state and precedence rules in [ISSUES.md](./ISSUES.md#github-native-issue-state-labels).
 
 Existing metadata or an unclear historical owner is not a general implementation gate. Preserve actual unresolved work or live conflicting operations; do not infer ownership or clear state from an old record.
 
@@ -42,4 +42,4 @@ At the same checkpoint:
 5. Before closing, independently confirm latest repository main, Issue body/comments, required review and verification, all acceptance, and required Human Manual E2E. A merge alone does not close unfinished Work.
 6. Read back any Issue write and verify the state label.
 
-If re-audit is complete but a product decision remains open, keep contract:pending. If the Work is no longer needed, is duplicate, or moved to another scope, follow the Issue lifecycle rules; do not force it back to Ready.
+If re-audit is complete but a product decision remains open, apply the canonical state rule linked above (including Blocked precedence for unmet required prerequisites). If the Work is no longer needed, is duplicate, or moved to another scope, follow the Issue lifecycle rules; do not force it back to Ready.

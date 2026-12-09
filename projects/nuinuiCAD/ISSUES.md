@@ -85,10 +85,18 @@ GitHub Issueの `open` は未完了Work、`closed` はfull acceptanceを独立�
 
 Open Work Issueには次の状態labelを**必ずちょうど1つ**付け、current Issue body / evidenceと一致させる。常設Inbox（具体的な実装・調査Workではない受付用Issue）は対象外。`type:` labelは独立して維持する。`active`を作業状態labelとして使わない。
 
-- `contract:pending`: investigation、contract、acceptance、またはHumanが決めるべき選択が未完了。
+- `contract:pending`: investigation、contract、acceptance、またはHumanが決めるべき選択が未完了。必須依存先の修正がすべて統合済みでも、実装前に必要な依存先のHuman E2E・contract re-audit・判断が残る場合を含む。
 - `contract:ready`: current authority、scope、dependencies、verification routeを確認済みで、implementation前のfresh re-auditが可能。
-- `contract:blocked`: 必須prerequisiteまたはexternal capabilityがなく、executable contractを確定できない。単なる実装待ちはblockedではない。
+- `contract:blocked`: 必須prerequisiteまたはexternal capabilityがなく、executable contractを確定できない。必須依存先の必要な修正がauthoritative product `main`に未統合の場合を含む。自Issueの単なる実装順番待ちはblockedではない。
 - `e2e:deferred`: 必要な実装・独立review・CI・mergeが完了し、残るacceptanceがRequired Human Manual E2Eのみの状態。実施待ち、実施中、再開、途中停止、環境・実行上のBLOCKED、および必要なE2E closure checkpoint待ちを含む。追加実装や未確定contractが残る場合は付けない。このlabelはE2Eの実行中か否か、PASS/FAIL/BLOCKEDの判定、close許可を表さない。
+
+**必須依存先の状態判定。** 自Issueの実装契約に実際に必要な修正・前提を特定し、次の順序で判定する。既存の依存関係以外のPending / Blocked条件も維持する。
+
+- 複数の必須依存先がある場合も、必要な修正が1件でもauthoritative product `main`に未統合ならBlockedを優先する。依存先のPR mergeだけでなく、必要な修正が実際にmainに統合されていることを確認する。
+- 必須修正がすべて統合済みで、他のBlocked条件がなく、依存先の必要なHuman E2E・contract re-audit・判断が残る場合はPending。依存先がopenであることや `e2e:deferred` だけをBlockedの根拠にしない。
+- 依存先のE2Eが自Issueの実装前提ではなく、他の必須前提、scope、contract、verification routeが確定していれば、fresh individual re-auditによりBlockedまたはPendingからReadyへ直接移行できる。依存先のE2Eを一律の実装gateにしない。
+- 依存先のproduct FAILが確定し、自Issueに必須の追加修正が未統合ならBlockedに戻す。未確定のfailure candidateは既存の[Human results, stops, and reruns](./MANUAL-E2E.md#human-results-stops-and-reruns)と[merge safety](#review-ci-and-protected-merge)に従ってtriageする。候補を単なるE2E保留や解消済みの前提として扱わない。
+- `e2e:deferred` は自Issue自身の実装・独立review・CI・mergeが完了し、残るacceptanceがRequired Human Manual E2Eのみの場合に限る。依存先のE2E待ちにこのlabelを使わない。
 
 | 状態label | GitHub color |
 | --- | --- |
@@ -100,6 +108,8 @@ Open Work Issueには次の状態labelを**必ずちょうど1つ**付け、curr
 状態labelは上記の色に統一し、既存の`type:` labelの色は変更しない。
 
 起票・contract確定・個別re-audit・implementation / review / CIのcheckpoint・merge前後のE2E待ち・開始・再開・中断・結果・E2Eからのimplementation復帰・completionで、担当者はcurrent stateを判定する。起票時は未確定ならPending、確定済みならReadyとし、必須prerequisiteがない場合はBlocked。merge前はE2Eの実施・保留・環境/setup BLOCKEDの有無にかかわらずcurrent contract state labelを維持し、契約が有効な限りReadyとする。merge後にRequired Human Manual E2Eだけが残る場合はIssueをopenのままcontract labelを外し、Deferredへ変更する。merge後のE2Eの開始・再開・中断・環境/setup BLOCKEDでは、他のacceptanceが残らない限りDeferredを維持する。複数Issueのcampaignでもsource Issueごとのacceptance・evidenceで判定し、campaign全体の進捗から一律に変更しない。product failure candidateはtriageし、confirmed product FAIL等で修正や契約再検討が必要になれば、現行のcontractに応じてReady / Pending / Blockedへ戻す。E2Eの分類・実施時期・保留モード・判定・closureは引き続き[`MANUAL-E2E.md`](./MANUAL-E2E.md)等の現行ownerに従う。
+
+依存先のmerge / E2E / failure triage / prerequisite resolutionのcheckpointでは、影響を受けるopen Issueを[個別にre-audit](./CONTRACT-REAUDIT.md)し、上記の必須依存先の状態判定を適用する。実際の関連PRのmerge、authoritative product main、current Issue contract / commentsのevidenceを確認し、labelやopen/closedだけから依存前提の充足を推測しない。根拠不足の事項は未解決として記録し、一括置換しない。
 
 各checkpointの完了前に、freshなIssue body / comments / labelsと関連evidenceを確認し、必要ならbodyと状態labelを同じcheckpointで更新する。古い状態labelは外し、無関係なlabelと履歴を保持する。write後はGitHubから再取得し、意図したstateと状態labelのexactly-one（対象外を除く）を確認する。更新不能・不一致なら未完了として報告し、根拠不十分なReady / Deferredを付けない。完了またはHuman判断による対応不要終了は既存のclose条件と理由に従う。Closed Issueの履歴labelの一括整理は要求しない。
 
