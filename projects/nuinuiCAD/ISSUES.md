@@ -105,6 +105,16 @@ Open Work Issueには次の状態labelを**必ずちょうど1つ**付け、curr
 
 Issue bodyはcurrent meaningだけを持ち、obsoleteなcontract historyは積み重ねない。Close前にlatest remote repository / main、Issue bodyとcomments、required independent exact-head review、protected CI / verification、必要なHuman Manual E2Eをfreshに再確認する。Required Manual E2Eが残るIssueをcloseしない。
 
+#### GitHub native Issue Dependencies の登録・維持
+
+他Issueの未解決の必須prerequisiteを理由に `contract:blocked` とする場合、current Issue bodyに依存先と必要な成果を具体的に記載し、GitHub native Issue Dependenciesの **Blocked by** を必ず登録する。依存するIssueがBlocked by側、先行Issueがその逆向きのBlocking側となる。登録前に実際の既存関係を確認し、同一関係を重複登録しない。単なる関連・参照・実装順序・将来の条件付きsliceを必須依存に変換しない。独立して開始できるcurrent executable scopeを、後続sliceだけに必要な関係で一律にブロックしない。外部capability等、他Issueではない必須前提でBlockedとなる場合は具体的な理由を本文に明記し、架空の依存先を作らない。
+
+依存先を分割・移管する場合は、旧Issueのcloseを必要な成果のmain統合とみなさない。current contractが必要とする成果の実際の後継ownerを確認し、影響するopen Issueごとに本文とnative dependencyを移管する。必要な後継関係を登録し、置き換えられた旧関係を個別に整理する。解消済み・誤登録の関係もcurrent contractと統合証拠に基づいて個別に判断し、無関係な関係や有効な履歴は保持する。native dependencyのopen/closed表示自体は状態label判定のauthorityではない。必要な修正がmainに統合された後の状態は次節に従い、先行IssueのE2E保留だけを一律の実装ゲートにしない。
+
+起票、依存変更、分割・移管、状態更新の同一checkpointで、最新のIssue body / material comments、関連Issue / PR、authoritative main、native dependencyを照合し、必要な本文・関係・exactly-one state labelを整合させる。既存のfreshness / concurrent-write guardと権限を維持する。変更後はGitHubから本文、依存関係の向きと対象、状態labelを再取得して確認する。先行Issueのprotected merge / authoritative main read-back、E2E結果、failure triage、prerequisite resolutionでは、そのnative Blocking関係とcurrent Issue bodyを使って影響先を特定し、次節の個別再監査を行う。
+
+使用中のconnectorがnative dependencyの取得・更新に対応していない場合は、対象Issueと依存先を明示したGitHub CLI / REST API操作をHumanに提示し、実行結果とGitHub read-backを求める。操作不能・未実行・未確認・不一致の場合は該当関係とcheckpointの未完了を記録する。コマンドの提示や本文の記載だけを登録済み・検証済みと扱わない。依存関係を確認できないことから根拠なくReadyへ変更したり、既存の実装開始・review・CI・merge gateを緩和したりしない。
+
 #### 必須依存先の状態判定
 
 依存待ちのIssueは、先行Issueのopen/closedや状態labelではなく、current contractが必要とする修正のauthoritative mainへの統合状況と残る必須前提で判定する。
