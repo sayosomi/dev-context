@@ -230,13 +230,16 @@ Before merge:
   automatic selection; absence does not waive a required gate. Recheck the
   coverage and trailer on every new HEAD. Do not force-push, touch unrelated
   files, or add speculative empty commits to obtain coverage.
-- Verify the actual pull-request workflow run and attempt. Match the reviewed
-  pushed HEAD and event base to the classifier's head/base and tested synthetic
-  merge commit; verify its ordered parents and current PR merge ref, and the
-  automatic, requested, and effective flags against the independent coverage
-  requirements. The reviewed HEAD and tested merge commit are distinct
-  identities. A rerun or drift requires fresh applicable evidence when prior
-  proof no longer applies.
+- Verify the actual pull-request workflow run and attempt against the current
+  pushed PR HEAD and event Base. Match that pair to the classifier's head/base
+  and tested synthetic merge commit; verify its ordered parents and current
+  PR merge ref, and the automatic, requested, and effective flags against the
+  independent coverage requirements. The current pushed HEAD and tested merge
+  commit are distinct identities. Separately verify the actual review of the
+  current pushed HEAD or the active, recorded omission linked to the last
+  actually reviewed Base and HEAD. Neither the old reviewed HEAD nor its CI
+  can substitute for the current pair. A rerun or drift requires fresh
+  applicable evidence when prior proof no longer applies.
 - Confirm each required check and individual CI step ran and succeeded for
   that revision. Step selection, self-reported results, or aggregate green
   alone are not execution evidence. Required skips, missing or unknown

@@ -188,8 +188,11 @@ Implementation route:
       -> each bounded slice: scoped local verification -> commit / push
       -> first reviewable checkpoint: Draft PR per the Issue and merge policy
       -> pause only at a Blocking Review Boundary established by the Issue policy
-      -> final coherent boundary: same PR ready as applicable -> final exact review / required CI
+      -> final coherent boundary: same PR ready as applicable
+         -> independent review gate in ISSUES.md / required CI
          -> protected merge -> authoritative read-back
+
+The final review and required CI follow the [merge policy](./ISSUES.md#review-ci-and-protected-merge).
 
 Issue contractは[ISSUES.md](./ISSUES.md)、implementation rulesは[IMPLEMENTATION.md](./IMPLEMENTATION.md)、Git mechanicsは
 [shared Git workflow](../../shared/GIT-WORKFLOW.md)をownerとする。Human Manual E2Eは[MANUAL-E2E.md](./MANUAL-E2E.md)とproduct-owned skillへrouteする。
