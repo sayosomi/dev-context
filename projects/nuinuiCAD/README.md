@@ -6,7 +6,7 @@ This README is the concise project router. Current SHA, branch, Task progress, a
 
 ## Current routes
 
-- **Ordinary implementation:** The authorized product Issue and current [product AGENTS.md](https://github.com/sayosomi/nuinuiCAD/blob/main/AGENTS.md) define scope, writable paths, and required verification. [CODING-AGENT.md](./CODING-AGENT.md) owns implementation policy; [shared/GIT-WORKFLOW.md](../../shared/GIT-WORKFLOW.md) owns Git mechanics. Work proceeds one implementation at a time in the existing primary checkout.
+- **Ordinary implementation:** The authorized product Issue and current [product AGENTS.md](https://github.com/sayosomi/nuinuiCAD/blob/main/AGENTS.md) define scope, writable paths, and required verification. [IMPLEMENTATION.md](./IMPLEMENTATION.md) owns implementation policy; [shared/GIT-WORKFLOW.md](../../shared/GIT-WORKFLOW.md) owns Git mechanics. Dot normally implements one Issue at a time in its cloud worktree; use the Human's Mac checkout only with explicit authorization.
 - **Issue contract and decisions:** [ISSUES.md](./ISSUES.md), [CONTRACT-DECISIONS.md](./CONTRACT-DECISIONS.md), and [CONTRACT-REAUDIT.md](./CONTRACT-REAUDIT.md) own Issue authoring, current contract, decision boundaries, and targeted re-audit.
 - **Read-only evaluator audit:** [ASTRA-AUDIT.md](./ASTRA-AUDIT.md) owns bounded semantic scope, evidence, and finding handoff. An audit does not authorize product source edits or require a separate checkout.
 - **Human-only Manual E2E:** [MANUAL-E2E.md](./MANUAL-E2E.md) owns Human judgment and Issue evidence. Use the product-owned [nuinuiCAD E2E skill](https://github.com/sayosomi/nuinuiCAD/blob/main/.agents/skills/nuinuicad-e2e/SKILL.md) for exact-SHA dogfood build and isolated VS Code launch; [VS-CODE-E2E.md](./VS-CODE-E2E.md) is a short host router. Host readiness is not product PASS.
@@ -24,10 +24,10 @@ For development work, read the [shared development workflow](../../shared/DEVELO
 
 | Task / condition | Read only the relevant owner(s) |
 | --- | --- |
-| Ordinary implementation and safe same-Task continuation | [CODING-AGENT.md](./CODING-AGENT.md), [shared Git workflow](../../shared/GIT-WORKFLOW.md), current product AGENTS.md, and the authorized Issue |
+| Ordinary implementation and safe same-Task continuation | [IMPLEMENTATION.md](./IMPLEMENTATION.md), [shared Git workflow](../../shared/GIT-WORKFLOW.md), current product AGENTS.md, and the authorized Issue |
 | New Work, Issue readiness, contract or decision re-audit | [ISSUES.md](./ISSUES.md), [CONTRACT-DECISIONS.md](./CONTRACT-DECISIONS.md), and [CONTRACT-REAUDIT.md](./CONTRACT-REAUDIT.md) as applicable; current Issue and repository |
 | Fixed-revision read-only evaluator audit | [ASTRA-AUDIT.md](./ASTRA-AUDIT.md) and [ISSUES.md](./ISSUES.md) |
-| GitHub PR linking, independent review, CI, and merge | [ISSUES.md PR relationship and merge policy](./ISSUES.md#pr-relationship-and-merge-policy) |
+| GitHub PR linking, independent review, CI, and merge | [ISSUES.md PR relationship and merge policy](./ISSUES.md#pr-relationship-and-merge-policy), [product Verification policy](https://github.com/sayosomi/nuinuiCAD/blob/main/docs/development/VERIFICATION.md#independent-review) |
 | Human Manual E2E | [MANUAL-E2E.md](./MANUAL-E2E.md), [ISSUES.md](./ISSUES.md), and the product-owned [nuinuiCAD E2E skill](https://github.com/sayosomi/nuinuiCAD/blob/main/.agents/skills/nuinuicad-e2e/SKILL.md); use [VS-CODE-E2E-LOCALE.md](./VS-CODE-E2E-LOCALE.md) only for a Japanese-locale oracle |
 | VS Code pointer-input host issue | [VS-CODE-E2E-INPUT-TROUBLESHOOTING.md](./VS-CODE-E2E-INPUT-TROUBLESHOOTING.md) and the matching product-skill troubleshooting section |
 | User-facing command addition or change | [COMMAND-CONTRACTS.md](./COMMAND-CONTRACTS.md) |

@@ -60,12 +60,12 @@ A product implementation Issue defines a bounded semantic mission and
 observable acceptance, an independent oracle, relevant producing owners and
 interfaces, required verification, writable paths, exclusions, and safety
 limits. The current product [AGENTS.md](https://github.com/sayosomi/nuinuiCAD/blob/main/AGENTS.md)
-also applies. [CODING-AGENT.md](./CODING-AGENT.md) owns the implementation
+also applies. [IMPLEMENTATION.md](./IMPLEMENTATION.md) owns the implementation
 rules; do not use an agent's model choice to infer authority.
 
 Lower-tier implementation is the default and retains strict Issue-specific
 writable paths and owner boundaries. A Human may explicitly authorize an
-existing bounded upper-tier causal-repair scope; [CODING-AGENT.md](./CODING-AGENT.md)
+existing bounded upper-tier causal-repair scope; [IMPLEMENTATION.md](./IMPLEMENTATION.md)
 defines the first-owner correction boundary and its stop conditions. Never
 infer that authorization from a prompt, self-report, or Issue wording. An
 upper-tier choice does not authorize autonomous conformance discovery.
@@ -74,7 +74,7 @@ Autonomous conformance discovery and repair requires the exact Issue-body
 field **Autonomous conformance discovery and repair: authorized** plus the
 settled oracle, closed matrix, owners, numeric exploration ceiling,
 verification, guardrails, exclusions, and stop conditions defined in
-[CODING-AGENT.md](./CODING-AGENT.md). No other wording or linked read-only audit
+[IMPLEMENTATION.md](./IMPLEMENTATION.md). No other wording or linked read-only audit
 implies opt-in.
 
 ## Contract state and Work completion
@@ -103,7 +103,7 @@ Open Work Issueには次の状態labelを**必ずちょうど1つ**付け、curr
 
 各checkpointの完了前に、freshなIssue body / comments / labelsと関連evidenceを確認し、必要ならbodyと状態labelを同じcheckpointで更新する。古い状態labelは外し、無関係なlabelと履歴を保持する。write後はGitHubから再取得し、意図したstateと状態labelのexactly-one（対象外を除く）を確認する。更新不能・不一致なら未完了として報告し、根拠不十分なReady / Deferredを付けない。完了またはHuman判断による対応不要終了は既存のclose条件と理由に従う。Closed Issueの履歴labelの一括整理は要求しない。
 
-Issue bodyはcurrent meaningだけを持ち、obsoleteなcontract historyは積み重ねない。Close前にlatest remote repository / main、Issue bodyとcomments、required independent exact-head review、protected CI / verification、必要なHuman Manual E2Eをfreshに再確認する。Required Manual E2Eが残るIssueをcloseしない。
+Issue bodyはcurrent meaningだけを持ち、obsoleteなcontract historyは積み重ねない。Close前にlatest remote repository / main、Issue bodyとcomments、[review evidence required by the merge policy](#review-ci-and-protected-merge)、protected CI / verification、必要なHuman Manual E2Eをfreshに再確認する。Required Manual E2Eが残るIssueをcloseしない。
 
 #### GitHub native Issue Dependencies の登録・維持
 
@@ -164,7 +164,8 @@ conversation: exact pushed HEAD, PASS or FAIL, and blocking findings count and
 details. If the approved contract explicitly requires a pre-PR checkpoint,
 preserve that exception and use the Issue as the review record; proactively
 check it for the exact verdict. A checkpoint PASS does not pass a later HEAD.
-Follow the existing re-review rules without adding exemptions.
+Apply the independent review rules below, including their activation and
+evidence requirements.
 
 **Integration Boundary (protected merge).** Normally integrate only the final
 coherent state of the same PR. Integrate earlier only if the next work
@@ -176,8 +177,8 @@ to any permitted intermediate merge.
 Do not wait on automatic CI between slices, substitute it for required final
 CI, or ignore known failures. At the final coherent boundary, use the same PR
 and mark it ready for review as applicable. Before the ordinary protected
-merge, satisfy the exact-final-HEAD independent blocking review, applicable
-local verification, and required CI under the rules below. The final review
+merge, satisfy independent blocking review for the final HEAD under the rules
+below, applicable local verification, and required CI. The final review
 covers the whole applicable contract, including non-goals, ownership and
 architecture, independent oracles, regressions and production paths; resolve
 blocking findings before integration. After merge, read back authoritative
@@ -192,6 +193,16 @@ implementation, PR, protected merge, and completion path. It does not authorize
 a new product decision, destructive recovery, or bypass of required review or
 verification.
 
+Chat is the default independent reviewer and follows the latest project
+README loading rules, with CI and review allowed to run in parallel. Only
+when the Human explicitly selects Codex for review, wait for every required
+CI check to succeed on the final current HEAD before initial or repeat
+review, then send the request directly to the existing cloud review session.
+Use the repository-local [independent review skill](https://github.com/sayosomi/nuinuiCAD/blob/main/.agents/skills/nuinuicad-independent-review/SKILL.md)
+from a trusted revision, in the approved review scope. The reviewer records
+the exact revisions and verdict on the PR. The implementation owner is not
+the independent reviewer.
+
 Before merge:
 
 - Complete the local verification required by current product AGENTS.md and the
@@ -202,12 +213,14 @@ Before merge:
   the product policy merge alone activates it. Until then keep all existing
   local obligations; afterward keep explicit, local-only, and unproven gates
   under their existing contracts.
-- Obtain an independent review of the exact pushed PR HEAD. Any later commit
-  requires the applicable verification and a new exact-HEAD review.
+- Obtain an independent review of the exact pushed PR HEAD. A later commit
+  requires applicable verification and a new exact-HEAD review unless the
+  active, limited exception below is proven and recorded.
 - Freshly verify the current Issue, PR head, base, authoritative main,
-  mergeability, repository protection, and required CI evidence. Review and
-  tests must apply to the exact pushed revision and relevant base. If base
-  drift invalidates reviewed or tested evidence, re-audit and obtain the
+  mergeability, repository protection, and required CI evidence. Review (or the
+  active documented exception) and tests must apply to the exact pushed
+  revision and relevant base. If base drift invalidates reviewed or tested
+  evidence, re-audit and obtain the
   required fresh proof.
 - At handoff, identify required coverage from the Issue and product AGENTS.md,
   including gaps in automatic CI selection. CI must run on the PR targeting
@@ -261,6 +274,42 @@ and stop when it affects the requested work. Existing metadata alone is not a
 general implementation gate. Same-Task continuation uses its existing branch
 and preserves authorized changes under the shared Git safety rules.
 
+#### Limited independent re-review omission
+
+The [product Verification policy](https://github.com/sayosomi/nuinuiCAD/blob/main/docs/development/VERIFICATION.md#independent-review)
+defines the product-side guard. Until both corresponding policy changes are
+merged and read back on their authoritative main branches and the explicit
+[activation checkpoint](https://github.com/sayosomi/dev-context/issues/381)
+is verified, keep actual independent review on the exact HEAD. This policy
+PR itself uses actual exact-HEAD independent review; it cannot use the
+exception it introduces.
+
+Never omit the first independent review. After activation, omission is
+available only when the last **actual** independent review was PASS, no
+findings remain unresolved, the PR Base matches that reviewed Base, and
+the cumulative changes from that actually reviewed HEAD to the current
+pushed HEAD consist solely of one of these cases:
+
+1. Identical contents of all tracked files, with only an additive
+   `CI-Verification:` request for required CI. No CI configuration or condition
+   changes.
+2. Only explanatory comments or prose typo/presentation corrections that the
+   diff proves have no effect on specification, execution, or verification.
+
+Do not reset the comparison to an intermediate omitted HEAD. Review the
+current exact HEAD if Base, behavior, specification, dependencies, test
+verdicts or detection power, CI configuration or conditions change, or if
+the effect or evidence is unclear. Use the existing delta or full review
+procedure when re-review is required.
+
+Record the prior actual independent PASS's Base/HEAD and review record, the
+current pushed HEAD, and the inspected cumulative-diff rationale in the PR.
+Do not present an earlier PASS as an actual PASS of the current HEAD.
+Current-HEAD required CI, local verification, freshness, ordinary protected
+merge and existing Human E2E eligibility, judgment and closure requirements
+are unchanged. An omission never substitutes for actual exact-HEAD review
+when [Human Manual E2E](./MANUAL-E2E.md) requires that evidence.
+
 ## Freshness and concurrent-write protection
 
 Before Issue creation, contract update, readiness change, or completion, refresh
@@ -275,8 +324,9 @@ Human. Read the Issue back after each authorized write.
 
 contract:ready does not replace the implementation-start re-audit. Before
 implementation, verify the current product repository and AGENTS.md, the
-Issue's scope and dependencies, required verification, concluded prior work,
-clean checkout, and a fresh origin/main. Follow [CODING-AGENT.md](./CODING-AGENT.md)
+Issue's scope and dependencies, required verification, concluded or explicitly
+paused prior work with no active conflict, a clean Task checkout, and a fresh
+origin/main. Follow [IMPLEMENTATION.md](./IMPLEMENTATION.md)
 and [shared Git workflow](../../shared/GIT-WORKFLOW.md) for safe branch use.
 Do not require Human LOCAL CHECK PASS.
 Preserve work and stop if the current state is unsafe or conflicting; do not
@@ -290,7 +340,7 @@ repair it by reset, stash, force, or deletion.
 
 This document owns nuinuiCAD Issue authoring, current contracts, readiness,
 freshness, PR relationships, review, CI, merge, completion, and history
-preservation. Ordinary implementation policy is in [CODING-AGENT.md](./CODING-AGENT.md)
+preservation. Ordinary implementation policy is in [IMPLEMENTATION.md](./IMPLEMENTATION.md)
 and Git mechanics in the [shared Git workflow](../../shared/GIT-WORKFLOW.md).
 Human Manual E2E judgment and Issue evidence remain in [MANUAL-E2E.md](./MANUAL-E2E.md)
 and the product-owned [nuinuiCAD E2E skill](https://github.com/sayosomi/nuinuiCAD/blob/main/.agents/skills/nuinuicad-e2e/SKILL.md).

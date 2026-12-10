@@ -4,7 +4,7 @@
 
 This document defines targeted re-audits of individual GitHub Issue contracts against the latest product repository and current nuinuiCAD policy. Re-audit one Issue at a time; do not bulk relabel Issues.
 
-Current Issue body, comments, freshness, labels, and completion are owned by [ISSUES.md](./ISSUES.md). Product decisions and decomposition are owned by [CONTRACT-DECISIONS.md](./CONTRACT-DECISIONS.md). Implementation is owned by [CODING-AGENT.md](./CODING-AGENT.md) and uses Git mechanics from [shared Git workflow](../../shared/GIT-WORKFLOW.md). Native Human E2E remains under [MANUAL-E2E.md](./MANUAL-E2E.md) and its linked owners. Historical ownership ambiguity never authorizes mutation.
+Current Issue body, comments, freshness, labels, and completion are owned by [ISSUES.md](./ISSUES.md). Product decisions and decomposition are owned by [CONTRACT-DECISIONS.md](./CONTRACT-DECISIONS.md). Implementation is owned by [IMPLEMENTATION.md](./IMPLEMENTATION.md) and uses Git mechanics from [shared Git workflow](../../shared/GIT-WORKFLOW.md). Native Human E2E remains under [MANUAL-E2E.md](./MANUAL-E2E.md) and its linked owners. Historical ownership ambiguity never authorizes mutation.
 
 ## Individual re-audit
 
@@ -38,7 +38,7 @@ At the same checkpoint:
 1. Update the Issue body to the current valid contract and record necessary evidence or rationale in comments.
 2. Keep the state label consistent with current evidence under [ISSUES.md](./ISSUES.md#github-native-issue-state-labels).
 3. Reassess Manual E2E, dependencies, and Issue boundaries.
-4. If implementation remains, confirm its ordinary workflow in [CODING-AGENT.md](./CODING-AGENT.md) and [shared Git workflow](../../shared/GIT-WORKFLOW.md).
+4. If implementation remains, confirm its ordinary workflow in [IMPLEMENTATION.md](./IMPLEMENTATION.md) and [shared Git workflow](../../shared/GIT-WORKFLOW.md).
 5. Before closing, independently confirm latest repository main, Issue body/comments, required review and verification, all acceptance, and required Human Manual E2E. A merge alone does not close unfinished Work.
 6. Read back any Issue write and verify the state label.
 
