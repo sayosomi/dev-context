@@ -68,4 +68,4 @@ Do not mark the incident resolved because a local run passed. Record any platfor
 
 ## From diagnosis to fix
 
-Do not begin a product change from a detached diagnostic state. If a fix is needed, use an approved product Issue and the ordinary implementation workflow in [CODING-AGENT.md](./CODING-AGENT.md) and [shared Git workflow](../../shared/GIT-WORKFLOW.md). Keep CI workflow behavior unchanged unless a separately authorized Issue owns that change.
+Do not begin a product change from a detached diagnostic state. If a fix is needed, use an approved product Issue and the ordinary implementation workflow in [IMPLEMENTATION.md](./IMPLEMENTATION.md) and [shared Git workflow](../../shared/GIT-WORKFLOW.md). Keep CI workflow behavior unchanged unless a separately authorized Issue owns that change.

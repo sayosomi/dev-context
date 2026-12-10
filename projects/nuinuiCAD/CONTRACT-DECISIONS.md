@@ -6,7 +6,7 @@ implementation contractの策定時に、platform標準挙動やnuinuiCADの既�
 
 ChatGPTは既存authorityから決められる事項を自分でcontractへ落とし、ユーザー確認は実際にproduct / UX / future semanticsが分岐する判断へ絞る。
 
-この文書は、追加Work / scopeをsame Issueに残すかindependent Issueへ分けるかをownerする。Issue contractから実装へ進むrouteは[ISSUES.md](./ISSUES.md)、[CODING-AGENT.md](./CODING-AGENT.md)、[shared Git workflow](../../shared/GIT-WORKFLOW.md)に従う。
+この文書は、追加Work / scopeをsame Issueに残すかindependent Issueへ分けるかをownerする。Issue contractから実装へ進むrouteは[ISSUES.md](./ISSUES.md)、[IMPLEMENTATION.md](./IMPLEMENTATION.md)、[shared Git workflow](../../shared/GIT-WORKFLOW.md)に従う。
 
 ## Issue Authoring boundary
 
@@ -16,7 +16,7 @@ Issue Authoringはrepository implementationではない。
 
 - Issue authoringや調査を実装開始と取り違えない。
 - Ready contractだけではimplementationを開始しない。
-- 新しいimplementationは、prior workの結了とcleanなexisting primary checkoutを確認し、current origin/mainからordinary Gitでtopic branchを作る。
+- 新しいimplementationは、先行Workの結了または明示中断と競合なしを確認し、[IMPLEMENTATION.md](./IMPLEMENTATION.md)の作業領域でcurrent origin/mainからordinary Gitのtopic branchを作る。
 - 実際に残る既存operationが新しいWorkと競合する場合は保全して停止する。古いmetadataの存在だけを一般的なimplementation gateにしない。
 
 Issueを更新する前にcurrent body / material commentsを再取得し、Humanや別のauthorによるcurrent decisionを失わない。競合するproduct decisionをlast-write-winsで上書きしない。
@@ -183,15 +183,18 @@ original Issueを完了させた後でも延期可能な追加feature / cleanup 
 Implementation route:
 
     authorized Issue + current product AGENTS.md
-      -> ordinary implementation in the existing primary checkout
+      -> ordinary implementation in the authorized Task worktree
       -> current verified origin/mainからtopic branch
       -> each bounded slice: scoped local verification -> commit / push
       -> first reviewable checkpoint: Draft PR per the Issue and merge policy
       -> pause only at a Blocking Review Boundary established by the Issue policy
-      -> final coherent boundary: same PR ready as applicable -> final exact review / required CI
+      -> final coherent boundary: same PR ready as applicable
+         -> independent review gate in ISSUES.md / required CI
          -> protected merge -> authoritative read-back
 
-Issue contractは[ISSUES.md](./ISSUES.md)、implementation rulesは[CODING-AGENT.md](./CODING-AGENT.md)、Git mechanicsは
+The final review and required CI follow the [merge policy](./ISSUES.md#review-ci-and-protected-merge).
+
+Issue contractは[ISSUES.md](./ISSUES.md)、implementation rulesは[IMPLEMENTATION.md](./IMPLEMENTATION.md)、Git mechanicsは
 [shared Git workflow](../../shared/GIT-WORKFLOW.md)をownerとする。Human Manual E2Eは[MANUAL-E2E.md](./MANUAL-E2E.md)とproduct-owned skillへrouteする。
 
 ## Parent after decomposition
@@ -238,7 +241,7 @@ actual implementationを調べる質問と、normative behaviorを決める質�
 4. acceptance cluster / semantic ownerを見てreal Work boundaryがあるか確認する。
 5. platform標準または既存nuinuiCAD ruleから一意に決まる事項をcontractへ直接記録する。
 6. 一意に決まらないproduct decisionだけをユーザーへ確認する。
-7. implementation routeとGit safetyは[CODING-AGENT.md](./CODING-AGENT.md)および[shared Git workflow](../../shared/GIT-WORKFLOW.md)に従い、Human Manual E2Eは[MANUAL-E2E.md](./MANUAL-E2E.md)とproduct-owned skillへrouteする。
+7. implementation routeとGit safetyは[IMPLEMENTATION.md](./IMPLEMENTATION.md)および[shared Git workflow](../../shared/GIT-WORKFLOW.md)に従い、Human Manual E2Eは[MANUAL-E2E.md](./MANUAL-E2E.md)とproduct-owned skillへrouteする。
 8. GitHub Issue write直前にcurrent body / material commentsを再取得し、並行Authoringの変更を失わないことを確認する。
 9. 決定後、Issue body / commentsとreadiness語彙、Manual E2E plan、dependencyを整合させ、write後にread backする。
 

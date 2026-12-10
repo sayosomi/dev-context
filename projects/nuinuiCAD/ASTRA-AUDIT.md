@@ -34,7 +34,7 @@ Each family counts only after it meets the evidence threshold above. Stop earlie
 
 ## Findings and continuation
 
-Return retained findings and all residual dispositions to ChatGPT for triage. A finding never authorizes a fix: confirm it through evidence, then use a separate authorized Bug or repair Issue under [CODING-AGENT.md](./CODING-AGENT.md). After a repair, test the new exact revision as a new audit run; never combine evidence from different SHAs as if it came from one run. A subsequent run may continue in the same conversation when its context remains useful, but must use fresh revision-bound evidence.
+Return retained findings and all residual dispositions to ChatGPT for triage. A finding never authorizes a fix: confirm it through evidence, then use a separate authorized Bug or repair Issue under [IMPLEMENTATION.md](./IMPLEMENTATION.md). After a repair, test the new exact revision as a new audit run; never combine evidence from different SHAs as if it came from one run. A subsequent run may continue in the same conversation when its context remains useful, but must use fresh revision-bound evidence.
 
 ## Work shaping
 

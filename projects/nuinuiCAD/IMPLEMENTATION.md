@@ -1,22 +1,32 @@
-# nuinuiCAD Implementation Coding Agent Policy
+# nuinuiCAD Implementation Policy
 
 ## Ownership and ordinary implementation workflow
 
 The authorized product Issue and current product AGENTS.md define the scope,
 writable paths, required verification, and stop conditions. This document owns
-implementation-agent policy, bounded causal repair authority, direct-execution
+the implementation workflow, bounded causal repair authority, direct-execution
 exceptions, and the autonomous-conformance opt-in. Git mechanics belong to
 [shared Git workflow](../../shared/GIT-WORKFLOW.md). Current decisions and
 scope live in the Issue body/comments; implementation evidence lives in Git,
 PRs, and checks.
 
-Keep one active implementation per repository. For a new Task, use the
-existing primary checkout at `/Users/yosomi/Code/nuinuiCAD` only after the
-prior implementation has concluded.
-Verify origin points to sayosomi/nuinuiCAD, the working tree is clean, and no
-prior implementation work remains unresolved. Fetch origin and verify the
-current origin/main, switch to main, fast-forward only to that verified main,
-then create a topic branch from it. If a branch or checkout cannot be updated
+Dot normally owns implementation, using a dedicated worktree on its cloud
+computer and one topic branch for the authorized Issue. Keep one active
+implementation per repository. Before switching Tasks, confirm the prior
+implementation has concluded or has been explicitly paused, retain its work,
+and check for conflicting work. Do not touch the Human's Mac checkout,
+changes, or processes unless the Human explicitly authorizes that exception.
+Codex is not the ordinary implementation route; its use for independent
+review is limited to the Human's explicit selection and scope under
+[ISSUES.md](./ISSUES.md#review-ci-and-protected-merge).
+
+For a new Task, verify that origin points to sayosomi/nuinuiCAD, that the
+development worktree is clean and owned by the Task, and that no competing
+implementation is active. Fetch origin, verify the authoritative origin/main,
+and create the topic branch from that exact revision. Reuse a safe current
+Task worktree and branch rather than reconstructing them unnecessarily. When
+an authorized checkout needs a main update, use only a normal fast-forward
+against verified origin/main. If a branch or checkout cannot be updated
 safely, preserve its state and report the actual condition. Do not use reset,
 stash, force-switch, force-push, or rebase as default recovery.
 
@@ -39,10 +49,11 @@ Do not wait for intermediate automatic CI, ignore known failures, or treat
 intermediate CI as final proof. Use a separate integration boundary only under
 the documented actual dependency and safe integration exception in the Issue
 policy. At the final coherent boundary, mark the same PR ready as applicable,
-verify exact-HEAD blocking independent review and required final CI, use the
-ordinary protected merge, read back authoritative main, and safely return the
-primary checkout to main with fast-forward-only Git. Do not create an
-auto-merge reservation or an integration watermark.
+verify independent review under the current Issue policy (including any
+active, documented omission) and required final CI, use the ordinary protected
+merge, and read back authoritative main. Safely return the Task checkout to
+main with fast-forward-only Git where applicable; never alter an unrelated
+checkout. Do not create an auto-merge reservation or an integration watermark.
 
 If a Human explicitly owns pushing for a particular project or Task, preserve
 that assignment.
@@ -55,12 +66,12 @@ Preserve an actual live conflicting operation; old metadata alone is not a
 general gate for new implementation. Never clear a generation, process, or
 legacy record to make work appear idle.
 
-## Coding Agent role and bounded causal repair
+## Implementation responsibility and bounded causal repair
 
 Lower-tier implementation is the default. A Human may explicitly authorize
 an existing bounded upper-tier causal-repair scope for a particular Issue.
 No model, tier, prompt wording, or agent self-report expands authority. The
-assigned Coding Agent implements the approved scope, runs its required
+assigned implementer implements the approved scope, runs its required
 verification, commits and pushes, and reports the exact pushed SHA and
 results. It does not invent product decisions, add unrelated cleanup or
 dependencies, or redesign architecture. Human GUI execution and judgment for
@@ -115,7 +126,7 @@ from historical audit findings.
 - **Semantic owners and boundaries:** identify the primary compiler,
   evaluator, transport, or language-service owners in scope, plus any relevant
   reference and production paths. Do not delegate new owner or architecture
-  choices to the Coding Agent.
+  choices to the implementer.
 - **Bounded distinct exploration:** provide a numeric ceiling on distinct
   compiler-accepted exploratory programs, or an equally explicit countable
   exploration-unit ceiling appropriate to the closed matrix. A distinct new
@@ -150,7 +161,7 @@ from historical audit findings.
   are exhausted, required execution cannot progress safely, or a
   product/architecture decision is needed.
 
-One Human-selected implementation Coding Agent owns the complete in-scope
+One assigned implementer owns the complete in-scope
 loop for the Issue: generate discriminating compiler-valid cases and calculate
 expected results; run the applicable reference/production checks; independently
 reproduce and reduce each suspected defect with nearby passing controls; locate
@@ -170,7 +181,7 @@ separate Bug Issue for each family.
 
 Keep edits and tests within the Issue's authorized semantic mission,
 owners/interfaces and verification boundary. Only a Human-authorized upper-tier
-Coding Agent may also follow the first-owner and causally stale
+implementer may also follow the first-owner and causally stale
 regression path exception above; a newly discovered file/producer within the
 unchanged mission is not by itself a material scope expansion. Lower-tier
 agents retain strict Issue-specific writable boundaries. Do not change the
@@ -182,13 +193,13 @@ expected and actual result, exact candidate revision, completed and residual
 matrix cells, source changes, verification, and Git checkpoints in the existing
 Issue/PR surfaces.
 
-This mode follows the ordinary implementation workflow in the existing
-primary checkout, with the required local verification, independent
-pushed-HEAD review, protected PR/CI, and Human Manual E2E requirements. It does
-not use the read-only audit's fixed-SHA boundary, reservations, or final
-checkout proof. Manual E2E remains Human-only. Human chooses the actual
-implementation-agent product, model, and effort in the Codex UI outside the
-prompt. Do not name, prescribe, or verify those selections in the prompt.
+This mode follows the ordinary implementation workflow in the authorized
+Task worktree, with the required local verification, independent review,
+protected PR/CI, and Human Manual E2E requirements. It does not use the
+read-only audit's fixed-SHA boundary, reservations, or final checkout proof.
+Manual E2E remains Human-only. This mode does not authorize a different
+executor or the use of Codex; any exception to the normal executor requires
+the Human's explicit authorization.
 
 ## ChatGPT direct-execution exceptions
 
@@ -212,8 +223,8 @@ work directly only when all of these conditions hold:
   no source implementation test-debug loop is needed.
 - The work remains within the approved documentation/policy scope.
 
-Use ordinary Git, PR, independent exact-HEAD review, required CI, and protected
-merge. This exception does not waive those requirements. If source, tests,
+Use ordinary Git, PR, independent review under the current Issue policy,
+required CI, and protected merge. This exception does not waive those requirements. If source, tests,
 generated output, broad implementation debugging, or work beyond the approved
 plan becomes necessary, stop and return to the ordinary implementation route.
 Do not commit a new policy or product rule without explicit Human approval.
@@ -238,8 +249,8 @@ these conditions hold:
   ambiguous failure diagnosis.
 
 A typical case is adding one existing repository check to an existing CI job.
-Use ordinary Git, PR, independent exact-HEAD review, required CI, and protected
-merge. Check remote freshness and target-file freshness immediately before
+Use ordinary Git, PR, independent review under the current Issue policy,
+required CI, and protected merge. Check remote freshness and target-file freshness immediately before
 editing. If drift changes the intended scope or verification route, stop and
 reassess. If product source, broad debugging, conflict resolution, or excluded
 work becomes necessary, stop direct execution and return to the ordinary
@@ -248,8 +259,8 @@ execution model.
 
 ## Terminal operation and Human E2E
 
-The assigned agent runs routine terminal operations in the existing primary
-checkout. Human terminal assistance is limited to an approved, bounded command
+The assigned implementer runs routine terminal operations in the authorized
+Task worktree. Human terminal assistance is limited to an approved, bounded command
 when the agent lacks the required local capability; follow the shared Human
 terminal instructions. Human assistance does not transfer source ownership.
 Do not use Human exact-fix or integrate-clean operations as an implementation
@@ -258,7 +269,7 @@ route.
 Human alone launches and judges actual GUI Manual E2E under [MANUAL-E2E.md](./MANUAL-E2E.md).
 Do not edit product source from the test host or its isolated profile. A
 confirmed E2E product failure returns to an authorized Issue and ordinary
-implementation in the primary checkout; rerun affected units against the new
+implementation in the authorized Task worktree; rerun affected units against the new
 exact tested revision.
 
 ## Continuity

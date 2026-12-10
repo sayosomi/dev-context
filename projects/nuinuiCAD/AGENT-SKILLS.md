@@ -16,7 +16,7 @@ The shared [work-packet skill](../../shared/skills/work-packet/SKILL.md) owns pa
 
 - Read [`projects/nuinuiCAD/README.md`](./README.md) first as the project entrypoint.
 - Use the current GitHub Issue body for Work scope and contract, Issue comments for material evidence and decisions, and GitHub commits, PRs, and checks for execution facts.
-- Follow [CODING-AGENT.md](./CODING-AGENT.md) and the [shared Git workflow](../../shared/GIT-WORKFLOW.md) for implementation scope and ordinary Git operations.
+- Follow [IMPLEMENTATION.md](./IMPLEMENTATION.md) and the [shared Git workflow](../../shared/GIT-WORKFLOW.md) for implementation scope and ordinary Git operations.
 - For Human Manual E2E, use [MANUAL-E2E.md](./MANUAL-E2E.md), [ISSUES.md](./ISSUES.md), and the product-owned skill above. Keep fixture preparation and host launch with that product skill.
 - Do not place temporary branch, SHA, progress, or E2E session state in a work packet. Preserve unknown local state and stop on actual conflicting work.
 
