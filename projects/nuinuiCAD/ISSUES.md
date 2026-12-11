@@ -277,6 +277,53 @@ and stop when it affects the requested work. Existing metadata alone is not a
 general implementation gate. Same-Task continuation uses its existing branch
 and preserves authorized changes under the shared Git safety rules.
 
+#### In-flight Chat independent review and Dot coordination
+
+This procedure applies only to Chat independent review. It does not change
+the explicitly selected Codex route or the trusted pinned-review skill's
+OUTDATED handling.
+
+Chat verifies the current PR Base and HEAD at review start and pins the
+inspected evidence to those full commit SHAs. Immediately before posting a
+verdict, refresh the PR Base and HEAD and material contract decisions.
+
+- If only HEAD has changed before posting, do not post the superseded
+  pair's verdict. Continue in the same Chat: retrieve the current pair,
+  inspect all additional changes and directly affected paths, revisit prior
+  findings, and establish that the earlier inspection still applies.
+  If delta completeness, ancestry, contract consistency, or prior coverage
+  cannot be established, perform a full review of the current pair.
+- If Base has changed, perform a full review of the current Base/HEAD pair,
+  not just a HEAD delta. Reassess material contract changes and widen to a
+  full review whenever the earlier evidence is invalidated.
+- Repeat the review and immediately-before-posting freshness check until
+  the inspected pair and current PR pair match. If required evidence or
+  independent judgment cannot be established, report the specific BLOCKED
+  status instead of guessing PASS or FAIL.
+
+Post one normal PR conversation verdict for the actually reviewed pair,
+recording full Base and HEAD SHAs, PASS/FAIL, blocking count, and blocking
+findings as applicable. Read back the posted record. A change after the
+final freshness check, including during posting, makes that record
+historical rather than current; if drift is observed, identify the stale
+record explicitly. Never transfer its verdict to another pair.
+
+While a Chat review request is outstanding, Dot does not send a second
+request for the same PR because its Base or HEAD changes. The existing Chat
+owns the in-flight review. A terminal BLOCKED result, posting failure,
+unconfirmed result, or unavailable session requires explicit reconciliation
+of its status and recovery; do not assume a verdict or blindly duplicate
+a still-live request.
+
+After a result has been posted, Dot refreshes the PR Base and HEAD and
+compares them with the actual review record before relying on it. A later
+HEAD change is evaluated under the current exact-HEAD review requirement
+and the active, limited omission policy below; a later Base change requires
+a new independent review of the full current pair. An outstanding review
+is not an omission, and a prior PASS is not an actual review of a later
+HEAD. Do not merge without the existing independent review, verification,
+CI, freshness, and protected merge gates.
+
 #### Limited independent re-review omission
 
 The [product Verification policy](https://github.com/sayosomi/nuinuiCAD/blob/main/docs/development/VERIFICATION.md#independent-review)
