@@ -408,9 +408,11 @@ host launch is never a product PASS.
 
 ### Plan, tested build, and per-unit result
 
+At Issue authoring, implementation verification / independent review, and pre-execution re-audit (including existing `e2e:deferred` Issues), apply the [Manual E2E selection and action-minimization policy](./MANUAL-E2E.md#required-acceptance-and-per-unit-plan). Record the evidence-backed verification route of reclassified units in the current Issue contract and the rationale/evidence in comments. A remaining automation gap is not Human PASS or completed acceptance. If no Required Human Manual E2E remains after an individual re-audit, close only after all other completion requirements and replacement verification evidence are satisfied; reconcile the Issue body and state label under the existing state rules. Do not mass-reclassify or close deferred Issues without individual evidence.
+
 Before execution, keep a current Issue plan with each required unit's ID,
 fixture and initial state, action, expected observable result, evidence
-needed, and `Judgment: Objective | Human`. Confirm the exact tested 40-digit
+needed, and `Judgment: Objective | Human`. Map compatible units to the same action sequence within the Issue, and record why any repeated action or separate setup is necessary under [the Manual E2E plan policy](./MANUAL-E2E.md#minimize-human-actions-within-an-issue). Preserve separate per-unit observations and verdicts even when the action is shared. Confirm the exact tested 40-digit
 SHA and map affected acceptance to the current production path under
 [MANUAL-E2E.md](./MANUAL-E2E.md#implementation-backed-reverse-map-re-audit).
 Use the product skill's exact-SHA launcher and external fixture procedure;
