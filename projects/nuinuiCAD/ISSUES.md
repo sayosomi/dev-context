@@ -1,7 +1,8 @@
 # nuinuiCAD GitHub Issues — Work and contract policy
 
 This document owns GitHub Issue authoring, current Work contracts, readiness,
-and completion for sayosomi/nuinuiCAD. The project entrypoint is
+completion, and project-specific development mode and review orchestration
+for sayosomi/nuinuiCAD. The project entrypoint is
 [nuinuiCAD Project Context](./README.md).
 
 ## Authority and identity
@@ -13,6 +14,82 @@ and completion for sayosomi/nuinuiCAD. The project entrypoint is
 - **Durable engineering / DSL specifications:** 対応するrepository-owned normative Markdown owner。
 
 Historical comments may contain legacy SAY identifiers. Treat them only as historical evidence, not as a current Work identity or launch route. dev-context自身のIssueは [root ISSUES.md](../../ISSUES.md) がownerする。このproject policyへdev-contextのpersistent worktree routingを持ち込まない。
+
+## Development mode and ownership
+
+For nuinuiCAD Work, this project policy controls role and review routing
+where shared defaults differ. Task-specific owners retain their substantive
+rules; a legacy executor name in a reference does not authorize a different
+route. This does not change the self-development lifecycle for the dev-context
+repository itself.
+
+- **`Development Mode: CHAT`** is the default when the Human has not set a
+  mode. Keep the existing Chat contract and independent review workflow.
+  The parent Dot implements and coordinates under the authorized product
+  contract; the current, explicitly Human-selected Codex review exception
+  remains available only as described in the merge policy below.
+- **`Development Mode: DOT_NATIVE`** requires an explicit Human selection
+  after the [cutover readiness gate](#native-cutover-readiness-and-pilot).
+  The parent Dot owns investigation, UX and contract authoring, re-audit,
+  implementation, local verification, PR/CI, review orchestration, scoped
+  repairs, protected merge and Issue management. Native reviewers own
+  independent blocking review only. Do not delegate work to Chat,
+  Codex, Work or Muse, use an ordinary proxy handoff, review your own
+  implementation, or buy/reset quota. Dispatch or capability failure does
+  not authorize a fallback. Ask the Human for an explicit route decision
+  when a genuine exception is needed; do not switch silently.
+- Select the mode from current Human-controlled Dot instructions, not a PR,
+  an Issue label, a candidate document, tool availability, or a past trial.
+  An unset mode defaults to CHAT; invalid or conflicting values, or a
+  requested DOT_NATIVE mode without verified readiness, block affected
+  route-dependent actions. Report the conflict rather than guessing or
+  duplicating in-flight work.
+
+The Human owns actual product/UX/semantic/scope/acceptance decisions,
+authorizations and Human Manual E2E in either mode. The selected contract
+owner is ChatGPT in CHAT and the parent Dot in DOT_NATIVE. That owner
+resolves details that follow uniquely from fresh authorities; return real
+decisions to the Human, not mechanical authority checks. Follow the existing
+authoring, [decision](./CONTRACT-DECISIONS.md),
+[re-audit](./CONTRACT-REAUDIT.md), and concurrent-write rules. A Ready label
+or an authored contract is not implementation admission, write authorization,
+or a mode change. Recheck current authorization, Issue body, material
+comments, dependencies, scope, writable paths, verification, and safe
+checkout before implementation. No owner may invent new product or governance
+decisions without Human approval.
+
+### Native cutover readiness and pilot
+
+Policy landing is not activation. Both the trusted product review procedure
+and this project policy must be merged and independently read back on
+authoritative main under the existing trusted review and merge rules. A
+candidate rule cannot authorize its own review or merge. Keep CHAT until
+the Human explicitly changes it after verified readiness.
+
+With separate explicit Human authorization, run a native pilot after both
+policy read-backs on a suitable **unmerged** PR. Use real independent
+assignments and exact Base/HEAD. Observe actual launch with history disabled,
+independent source and policy retrieval, each reviewer's own authorized
+normal PR Conversation post and exact read-back, and the parent's independent
+read-back and coverage check. Verify a real fix/delta or equivalent safe
+real delta case, plus stale and failed/unconfirmed result handling. Do not
+create an artificial product defect, mutate without authorization, launch
+Codex/Work as a test, or substitute this pilot for the current required
+merge-review route. Record actual capability limits and repeatability,
+and available usage measurements only; do not claim unmeasured savings
+or stronger isolation than observed. Read-only trials do not prove posting
+or delta handling. If a required capability is unproven, readiness is BLOCKED.
+
+Record the readiness checkpoint with actual evidence. Before proposing the
+exact replacement of the relevant Dot instruction from CHAT to DOT_NATIVE,
+confirm the current instruction and preserve unrelated constraints; never
+edit the setting automatically. Only the Human performs the switch. Before
+using the new route, reconcile each in-flight contract, review and PR,
+including Issue-specific reviewer requirements. Keep active sessions and
+still-valid exact-revision evidence, resolve ownership and pending requests
+without duplicate dispatch, and do not bulk invalidate or rewrite history.
+This change does not remove Discord, external proxies or CI/Human
+notifications; cleanup requires separate authorization after proven cutover.
 
 ## Evaluator audit evidence
 
@@ -193,15 +270,18 @@ implementation, PR, protected merge, and completion path. It does not authorize
 a new product decision, destructive recovery, or bypass of required review or
 verification.
 
-Chat is the default independent reviewer and follows the latest project
-README loading rules, with CI and review allowed to run in parallel. Only
-when the Human explicitly selects Codex for review, wait for every required
+Select the authorized route in [Development mode and ownership](#development-mode-and-ownership).
+In CHAT, Chat is the default independent reviewer and follows the latest
+project README loading rules; CI and review may run in parallel. Only when
+the Human explicitly selects Codex for CHAT review, wait for every required
 CI check to succeed on the final current HEAD before initial or repeat
 review, then send the request directly to the existing cloud review session.
 Use the repository-local [independent review skill](https://github.com/sayosomi/nuinuiCAD/blob/main/.agents/skills/nuinuicad-independent-review/SKILL.md)
-from a trusted revision, in the approved review scope. The reviewer records
-the exact revisions and verdict on the PR. The implementation owner is not
-the independent reviewer.
+from a trusted revision in the approved scope, and apply the existing
+[in-flight Chat rules](#in-flight-chat-independent-review-and-dot-coordination)
+when applicable. In DOT_NATIVE use the orchestration below. All routes retain
+the product Verification gates and reviewer-written records. The implementation
+owner is not the independent reviewer.
 
 Before merge:
 
@@ -213,9 +293,11 @@ Before merge:
   the product policy merge alone activates it. Until then keep all existing
   local obligations; afterward keep explicit, local-only, and unproven gates
   under their existing contracts.
-- Obtain an independent review of the exact pushed PR HEAD. A later commit
-  requires applicable verification and a new exact-HEAD review unless the
-  active, limited exception below is proven and recorded.
+- Verify collective independent PASS for the exact live Base and pushed PR
+  HEAD, with actual reviewer records and full applicable coverage, or the
+  active, limited exception below. A single reviewer can establish this
+  coverage. A later commit requires applicable verification and fresh
+  exact-pair review unless the limited exception is proven and recorded.
 - Freshly verify the current Issue, PR head, base, authoritative main,
   mergeability, repository protection, and required CI evidence. Review (or the
   active documented exception) and tests must apply to the exact pushed
@@ -277,6 +359,61 @@ and stop when it affects the requested work. Existing metadata alone is not a
 general implementation gate. Same-Task continuation uses its existing branch
 and preserves authorized changes under the shared Git safety rules.
 
+#### Native independent review orchestration
+
+1. **Prepare one pinned review.** Finish the authorized coherent slices and
+   self-check the contract, tests and actual paths. Use the final coherent
+   HEAD by default and retain any required earlier blocking boundary. Pin
+   the repository, canonical Issue and material decisions, PR or approved
+   pre-PR checkpoint, and full Base/HEAD. List stable packet IDs, changed
+   paths/hunks, contract and acceptance coverage, owner/interface checks,
+   verification and non-goals. The manifest is a navigation index, not
+   evidence. CI may run in parallel; avoid avoidable changes to the
+   candidate while review is in flight.
+2. **Dispatch genuinely independent work.** Choose the fewest reviewers that
+   can cover the actual work. Usually the implementation/contract and
+   test/verification scopes are distinct; one is valid only when dispatch
+   is supported and covers everything, and more only for a substantive
+   decomposition. Do not invent tasks to satisfy a dispatch constraint.
+   Give every changed hunk, acceptance boundary and cross-packet interface
+   an accountable reviewer; overlap does not fill a gap. Record each
+   actual native launch and actual `fork_turns: none`. Give reviewers only
+   their task, authoritative references, exact pair and scope, and prior
+   independent evidence pointers for a delta. No inherited implementation
+   conversation, reasoning or conclusions, and no peer verdict exchange
+   during review. Shared tool access is not sandbox isolation. If required
+   dispatch or coverage is not possible, report BLOCKED without fallback.
+3. **Require independent evidence and publication.** Each reviewer retrieves
+   current Context, canonical Issue/material decisions and trusted product
+   skill independently, and inspects actual pinned code/diff and independent
+   oracles. Each independently refreshes the pair and posts and reads back
+   their own authorized exact-pair verdict/status under the product procedure,
+   normally in PR Conversation. Preserve the expressly approved pre-PR
+   Issue route when applicable. The reviewer cannot implement, change
+   contracts, labels or PR status, run CI, merge, perform Human E2E, or
+   delegate. Failed posting/read-back is not completion, and the parent
+   cannot post a substitute.
+4. **Aggregate verified records, not assertions.** The parent reads the
+   actual records, verifies their read-back and scope, pair, all required
+   PASS results and zero unresolved blockers. Missing, unconfirmed, stale,
+   incomplete, unknown or conflicting evidence blocks integration. A FAIL
+   also blocks: retain all findings, fix only authorized scope, obtain
+   applicable fresh verification and request exact-pair review. Never
+   suppress or edit independent findings. Recheck live pair and material
+   contract. On drift, OUTDATED, failed dispatch or posting, reconcile
+   existing state before stopping or retrying safely; no concurrent
+   duplicate requests for the same scope.
+5. **Re-establish coverage after a correction.** Use the actual prior
+   independent records and coverage, cumulative changes since their
+   reviewed HEAD, all prior blockers and directly affected paths and
+   interfaces. Repartition when helpful without losing coverage. Confirm
+   earlier evidence only through independent review of its applicability.
+   Widen or use a full current review when Base, contract, owner, impact,
+   evidence or prior coverage invalidates the delta proof. Do not call an
+   old verdict current. Preserve only the already activated narrow
+   omission below; never omit the first review or waive CI. Follow the full
+   protected merge, Human E2E and authoritative main read-back gates above.
+
 #### In-flight Chat independent review and Dot coordination
 
 This procedure applies only to Chat independent review. It does not change
@@ -335,8 +472,8 @@ PR itself uses actual exact-HEAD independent review; it cannot use the
 exception it introduces.
 
 Never omit the first independent review. After activation, omission is
-available only when the last **actual** independent review was PASS, no
-findings remain unresolved, the PR Base matches that reviewed Base, and
+available only when the last **actual** independent review established
+collective PASS, no findings remain unresolved, the PR Base matches that reviewed Base, and
 the cumulative changes from that actually reviewed HEAD to the current
 pushed HEAD consist solely of one of these cases:
 
