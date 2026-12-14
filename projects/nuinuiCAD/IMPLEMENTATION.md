@@ -16,9 +16,10 @@ implementation per repository. Before switching Tasks, confirm the prior
 implementation has concluded or has been explicitly paused, retain its work,
 and check for conflicting work. Do not touch the Human's Mac checkout,
 changes, or processes unless the Human explicitly authorizes that exception.
-Codex is not the ordinary implementation route; its use for independent
-review is limited to the Human's explicit selection and scope under
-[ISSUES.md](./ISSUES.md#review-ci-and-protected-merge).
+Resolve contract and review ownership through
+[development mode and ownership](./ISSUES.md#development-mode-and-ownership);
+implementation does not itself authorize a different executor or review
+route. In-flight reviews and prior evidence follow the current Issue policy.
 
 For a new Task, verify that origin points to sayosomi/nuinuiCAD, that the
 development worktree is clean and owned by the Task, and that no competing
@@ -172,7 +173,7 @@ matrix is complete or a real stop condition applies. Exhausting the distinct
 exploration ceiling stops *new exploratory inputs*, not required re-execution
 of already authorized cases or necessary regression and full-suite checks.
 If completing the matrix would require new exploration beyond that ceiling,
-preserve a safe pushed checkpoint and return the contract decision to ChatGPT.
+preserve a safe pushed checkpoint and return the contract decision to the selected contract owner.
 A defect-family count or accumulated compiler/Rust/test invocation count
 alone never stops verification. Do not report cells contaminated by a known
 defect as evidence; rerun affected cells on the corrected candidate.
@@ -188,7 +189,7 @@ agents retain strict Issue-specific writable boundaries. Do not change the
 product specification speculatively, redesign architecture, broaden the matrix,
 use external resources, or claim a Human-only GUI result. If the semantic
 mission/owner/interface contract materially changes, preserve a safe checkpoint
-and return the decision to ChatGPT. Record each distinct family, test seed,
+and return the decision to the selected contract owner. Record each distinct family, test seed,
 expected and actual result, exact candidate revision, completed and residual
 matrix cells, source changes, verification, and Git checkpoints in the existing
 Issue/PR surfaces.
@@ -198,10 +199,14 @@ Task worktree, with the required local verification, independent review,
 protected PR/CI, and Human Manual E2E requirements. It does not use the
 read-only audit's fixed-SHA boundary, reservations, or final checkout proof.
 Manual E2E remains Human-only. This mode does not authorize a different
-executor or the use of Codex; any exception to the normal executor requires
-the Human's explicit authorization.
+executor or review route. Apply the current mode and its exception boundaries;
+any separately permitted change of executor requires explicit Human
+authorization.
 
-## ChatGPT direct-execution exceptions
+## Existing CHAT direct-execution exceptions
+
+These limited provisions apply to the existing CHAT route only and do not
+authorize delegation or fallback in DOT_NATIVE.
 
 ### Documentation and policy
 

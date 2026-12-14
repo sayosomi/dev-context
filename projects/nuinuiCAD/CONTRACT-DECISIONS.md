@@ -4,7 +4,7 @@
 
 implementation contractの策定時に、platform標準挙動やnuinuiCADの既存設計原則から一意に決まる細部まで機械的にユーザー判断へ戻さない。
 
-ChatGPTは既存authorityから決められる事項を自分でcontractへ落とし、ユーザー確認は実際にproduct / UX / future semanticsが分岐する判断へ絞る。
+[現行モードで選ばれるcontract owner](./ISSUES.md#development-mode-and-ownership)は、既存authorityから一意に決まる事項をcontractへ落とす。Human確認は実際にproduct / UX / semantics / scope / acceptanceが分岐する判断へ絞る。
 
 この文書は、追加Work / scopeをsame Issueに残すかindependent Issueへ分けるかをownerする。Issue contractから実装へ進むrouteは[ISSUES.md](./ISSUES.md)、[IMPLEMENTATION.md](./IMPLEMENTATION.md)、[shared Git workflow](../../shared/GIT-WORKFLOW.md)に従う。
 
@@ -224,7 +224,7 @@ actual implementationを調べる質問と、normative behaviorを決める質�
 
 ## Guardrails
 
-このruleは、ChatGPTが新しいproduct policyを独断で作ることを許可するものではない。
+このruleは、contract ownerが新しいproduct / governance policyをHuman承認なしに決めることを許可しない。
 
 - platform標準とnuinuiCAD既存ruleが衝突する場合はユーザー判断へ戻す。
 - 既存rule同士が衝突する、authorityが不明、またはrepository stateから一意に導けない場合はユーザー判断へ戻す。

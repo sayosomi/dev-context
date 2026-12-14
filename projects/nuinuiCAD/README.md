@@ -6,6 +6,8 @@ This README is the concise project router. Current SHA, branch, Task progress, a
 
 ## Current routes
 
+- **Development mode and review:** [ISSUES.md](./ISSUES.md#development-mode-and-ownership) owns role routing, native review orchestration and cutover. Loading this Context does not activate a new mode.
+
 - **Ordinary implementation:** The authorized product Issue and current [product AGENTS.md](https://github.com/sayosomi/nuinuiCAD/blob/main/AGENTS.md) define scope, writable paths, and required verification. [IMPLEMENTATION.md](./IMPLEMENTATION.md) owns implementation policy; [shared/GIT-WORKFLOW.md](../../shared/GIT-WORKFLOW.md) owns Git mechanics. Dot normally implements one Issue at a time in its cloud worktree; use the Human's Mac checkout only with explicit authorization.
 - **Issue contract and decisions:** [ISSUES.md](./ISSUES.md), [CONTRACT-DECISIONS.md](./CONTRACT-DECISIONS.md), and [CONTRACT-REAUDIT.md](./CONTRACT-REAUDIT.md) own Issue authoring, current contract, decision boundaries, and targeted re-audit.
 - **Read-only evaluator audit:** [ASTRA-AUDIT.md](./ASTRA-AUDIT.md) owns bounded semantic scope, evidence, and finding handoff. An audit does not authorize product source edits or require a separate checkout.
@@ -32,7 +34,7 @@ For development work, read the [shared development workflow](../../shared/DEVELO
 | VS Code pointer-input host issue | [VS-CODE-E2E-INPUT-TROUBLESHOOTING.md](./VS-CODE-E2E-INPUT-TROUBLESHOOTING.md) and the matching product-skill troubleshooting section |
 | User-facing command addition or change | [COMMAND-CONTRACTS.md](./COMMAND-CONTRACTS.md) |
 | Generic Coding Agent skill discovery | Use the agent's native harness with the current task contract and repository instructions; this router does not prescribe implementation skills |
-| ChatGPT-owned procedures | [Shared Agent Skills](../../shared/AGENT-SKILLS.md) only when generating a work packet, performing a blocking review, or preparing Human terminal instructions; use the project-specific [work-packet overlay](./AGENT-SKILLS.md#work-packet-overlay) only when applicable |
+| Shared authoring and reviewer-reference procedures (as applicable to the authorized role) | [Shared Agent Skills](../../shared/AGENT-SKILLS.md) only when generating a work packet, performing a blocking review, or preparing Human terminal instructions; use the project-specific [work-packet overlay](./AGENT-SKILLS.md#work-packet-overlay) only when applicable |
 
 Shared [Agent Prompt Style](../../shared/AGENT-PROMPT-STYLE.md) controls prompt formatting; [shared Coding Agent Workflow](../../shared/CODING-AGENT-WORKFLOW.md) controls prompt completeness. Load relevant owners based on the actual phase rather than all rows in advance.
 

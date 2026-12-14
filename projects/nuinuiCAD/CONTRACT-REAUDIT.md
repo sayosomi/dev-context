@@ -19,7 +19,7 @@ Do not keep an old contract:ready text or label solely because it already exists
 - need for Manual E2E, its oracle and fixture, and the Human executor;
 - the bounded implementation scope and ordinary Git/PR route.
 
-Keep decisions that remain consistent with current authority and make stale, contradictory, over-specified, or under-specified parts explicit. If current authority leaves multiple reasonable product choices, set contract:pending and return the decision to ChatGPT or the Human. If a required prerequisite is unavailable, set contract:blocked. If only Human E2E remains, use the state rule in [ISSUES.md](./ISSUES.md#github-native-issue-state-labels).
+Keep decisions that remain consistent with current authority and make stale, contradictory, over-specified, or under-specified parts explicit. If current authority leaves multiple reasonable product choices, set contract:pending and route the re-audit through the [selected contract owner](./ISSUES.md#development-mode-and-ownership), who returns the actual decision to the Human. If a required prerequisite is unavailable, set contract:blocked. If only Human E2E remains, use the state rule in [ISSUES.md](./ISSUES.md#github-native-issue-state-labels).
 
 Existing metadata or an unclear historical owner is not a general implementation gate. Preserve actual unresolved work or live conflicting operations; do not infer ownership or clear state from an old record.
 
