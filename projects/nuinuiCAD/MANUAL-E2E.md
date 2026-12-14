@@ -10,7 +10,9 @@ A successful build, snapshot validation, host spawn, or host-ready message is se
 
 ## Required acceptance and per-unit plan
 
-Manual E2E is Required only when acceptance cannot be sufficiently verified by automated checks without a production host, or when acceptance intentionally depends on Human visual or UX judgment. A UI-related change alone does not make it Required.
+Manual E2E is Required only for acceptance that cannot be sufficiently verified by automated checks or intentionally requires Human visual, UX, design, or experiential judgment. A UI-related change alone does not make it Required. Prioritize appearance, legibility, interaction feel, usability, and perceived responsiveness where Human judgment adds evidence; objective production-host checks are exceptions when equivalent automation is insufficient. This does not make performance measurement or an otherwise optional check mandatory.
+
+At Issue authoring, implementation verification / independent review, and the pre-execution re-audit (including previously deferred Issues), classify each acceptance unit by the evidence it needs. Remove from Manual E2E any unit sufficiently covered by automation, identifying the actual test, relevant production path, independent oracle, conditions and applicable execution evidence. A passing CI summary, test name, or mocked-away owner is not sufficient evidence of equivalence. Plan coverage at authoring and verify actual coverage and results before treating acceptance as satisfied. Prefer adding or strengthening feasible automated checks over delegating missing deterministic coverage to the Human; for a remaining `Judgment: Objective` manual unit, record why automation cannot sufficiently establish its oracle. Keep genuinely distinct paths, conditions and acceptance criteria. Do not change the product oracle or mark a non-executed Human result PASS when reclassifying a unit; record the revised verification route and evidence.
 
 For each unit, the current Issue plan records:
 
@@ -20,6 +22,10 @@ For each unit, the current Issue plan records:
 - the exact tested full SHA and any applicable stabilization key/history.
 
 `Judgment` describes the oracle, not the executor. Both unit types remain Human-operated. Deterministic terminal or script checks do not become Manual E2E merely because they concern UI code.
+
+### Minimize Human actions within an Issue
+
+Keep Manual E2E ownership and results per Issue and per acceptance unit. Within that Issue, design the shortest valid sequence of actions that supplies the required observations: share fixtures, compatible initial states, and common action prefixes; observe multiple units during the same action or continuous scenario wherever their oracles remain valid. For example, one Reference Pick invocation, selection and confirmation can supply separate observations of visibility, ease of targeting, and interaction feel. Record the shared action once and map each unit to its observation and evidence; do not ask the Human to repeat an action merely to collect a separate verdict. Avoid unnecessary reloads, restarts, resets, and repeated normal/error/boundary combinations that automation adequately covers. If repeated actions, distinct cold/warm states or separate setups are necessary, document the specific distinct oracle, condition, invalidated state or stabilization requirement that makes them necessary. Preserve all required coverage and evidence; an unobserved unit remains unexecuted. Existing multi-Issue campaign attribution is unchanged.
 
 ## Execution eligibility and modes
 
