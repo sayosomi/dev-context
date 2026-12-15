@@ -17,7 +17,12 @@ Do not keep an old contract:ready text or label solely because it already exists
 - whether recently merged work made some scope complete, partial, duplicate, superseded, or unnecessary;
 - dependencies, blockers, parent/child links, and same-Issue decomposition;
 - need for Manual E2E, its oracle and fixture, and the Human executor;
-- the bounded implementation scope and ordinary Git/PR route.
+- the bounded implementation mission, approved specification and acceptance,
+  independent oracle, relevant responsibilities, explicit restrictions,
+  behavior to preserve, verification and ordinary Git/PR route; no exhaustive
+  anticipated path inventory is required.
+
+Apply the semantic-scope rule in [IMPLEMENTATION.md](./IMPLEMENTATION.md#implementation-responsibility-and-bounded-causal-repair) to new contracts and individual implementation-start re-audits. Distinguish an outdated anticipated path list from an intentional hard restriction. Only the authorized contract owner may refresh an existing Issue; retain Ready if the refresh uniquely preserves approved semantics, scope, acceptance and substantive restrictions. Do not silently remove an explicit restriction or reassign active work. Resolve material changes through [CONTRACT-DECISIONS.md](./CONTRACT-DECISIONS.md#ready-contract-refresh-vs-pending). Check that failure classification, necessary generation/type-check follow-through and pre-change Issue evidence for unexpected additional paths follow the implementation policy. Separate independent prerequisites and unrelated pre-existing defects; do not turn either a path list or an unrelated defect into an automatic stop gate. Do not bulk rewrite or relabel Issues.
 
 Keep decisions that remain consistent with current authority and make stale, contradictory, over-specified, or under-specified parts explicit. If current authority leaves multiple reasonable product choices, set contract:pending and route the re-audit through the [authorized contract owner](./ISSUES.md#development-mode-and-ownership), who returns the actual decision to the Human. If a required prerequisite is unavailable, set contract:blocked. If only Human E2E remains, use the state rule in [ISSUES.md](./ISSUES.md#github-native-issue-state-labels).
 

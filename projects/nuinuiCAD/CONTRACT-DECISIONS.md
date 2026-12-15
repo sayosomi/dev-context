@@ -96,7 +96,9 @@ production implementationやdurable specificationではない。
 
 ## Ready contract refresh vs Pending
 
-`contract:ready`は「current repositoryのfile名やimplementation pathが永久に固定された」という意味ではない。
+`contract:ready`は「current repositoryのfile名やimplementation pathが永久に固定された」という意味ではない。通常実装では想定file / symbolはguidanceであり、承認済み仕様・責務に直接必要なpathの発見やfile数の増加だけでは再契約・追加承認・Issue分割を要しない。[IMPLEMENTATION.md](./IMPLEMENTATION.md#implementation-responsibility-and-bounded-causal-repair)の権限・停止条件、想定外の追加pathと理由の事前Issue記録に従う。個別承認の追加gateにはしない。
+
+既存Issueの明示的なfile制限を実装担当が黙って無効にしてはならない。承認済みcontract ownerは個別再監査で、旧式の想定一覧と意図されたhard restrictionを区別する。承認済みsemantics / scope / acceptanceと実質的な制限を保ったまま一意に更新できる場合だけReadyを維持する。実質的な制限の変更や判断が必要なら通常のdecision ruleに従う。
 
 latest repositoryに合わせてcontractを更新するときは、次で判定する。
 
@@ -132,6 +134,8 @@ Issue boundaryは「original feature全体の完成に必要か」だけでは�
 次はsame Issueを優先する。
 
 - current acceptanceそのもののnarrow fix / adjustment;
+- 同じ承認済み仕様・責務の実現に直接必要な追従修正（テスト、fixture、サンプル、文書、正規生成物と必要最小限の生成・型検査修正を含む）で、単に対象file数が増えたもの;
+- 今回の回帰または受入に必要な最小修正で、独立した前提Workに当たらず、既存の明示制限と承認済み仕様・公開API・依存・品質gateを維持するもの;
 - 1つのfailure classを直すための実装で、独立したuser / engineering outcomeを持たない;
 - separate Issueにするとtemporary API、duplicate owner、人工的なdependency shellを作る;
 - semantic completion / verification oracleがcurrent Issueと不可分;
