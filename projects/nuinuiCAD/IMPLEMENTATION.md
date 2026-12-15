@@ -10,16 +10,13 @@ exceptions, and the autonomous-conformance opt-in. Git mechanics belong to
 scope live in the Issue body/comments; implementation evidence lives in Git,
 PRs, and checks.
 
-Dot normally owns implementation, using a dedicated worktree on its cloud
-computer and one topic branch for the authorized Issue. Keep one active
-implementation per repository. Before switching Tasks, confirm the prior
-implementation has concluded or has been explicitly paused, retain its work,
-and check for conflicting work. Do not touch the Human's Mac checkout,
-changes, or processes unless the Human explicitly authorizes that exception.
-Resolve contract and review ownership through
-[development mode and ownership](./ISSUES.md#development-mode-and-ownership);
-implementation does not itself authorize a different executor or review
-route. In-flight reviews and prior evidence follow the current Issue policy.
+Use a dedicated authorized worktree and one topic branch for the Issue.
+Keep one active implementation per repository. Before switching Tasks,
+confirm the prior implementation ended or is explicitly paused, preserve its
+work and check for conflict. Do not touch a person's unrelated checkout,
+changes or processes without authorization. Apply the
+[current authorized route](./ISSUES.md#development-mode-and-ownership); implementation does not assign a different route.
+Preserve live reviews and still-valid evidence under the Issue rules.
 
 For a new Task, verify that origin points to sayosomi/nuinuiCAD, that the
 development worktree is clean and owned by the Task, and that no competing
@@ -40,115 +37,70 @@ push at each slice. Open the Draft PR targeting `main` at the first real
 reviewable pushed diff, then stack approved slices on that branch and PR.
 
 Do not pause for independent review at every local checkpoint. Follow the
-Issue policy at any documented earlier blocking boundary and at the final
-integrated HEAD. Use the PR conversation for the exact pushed review result;
-preserve the Issue-based route when the approved contract explicitly requires
-a pre-PR checkpoint. A checkpoint PASS does not authorize new scope. Existing
-stop conditions and re-review rules still apply.
-
-Do not wait for intermediate automatic CI, ignore known failures, or treat
-intermediate CI as final proof. Use a separate integration boundary only under
-the documented actual dependency and safe integration exception in the Issue
-policy. At the final coherent boundary, mark the same PR ready as applicable,
-verify independent review under the current Issue policy (including any
-active, documented omission) and required final CI, use the ordinary protected
-merge, and read back authoritative main. Safely return the Task checkout to
-main with fast-forward-only Git where applicable; never alter an unrelated
-checkout. Do not create an auto-merge reservation or an integration watermark.
+Issue's authorized review and integration boundaries. Intermediate automatic
+CI is not the final candidate's evidence; do not ignore known failures.
+Apply [Verification](https://github.com/sayosomi/nuinuiCAD/blob/main/docs/development/VERIFICATION.md) for the required checks,
+review, integration and read-back. Safely restore a Task checkout with
+fast-forward-only Git where applicable; leave other checkouts untouched.
 
 If a Human explicitly owns pushing for a particular project or Task, preserve
 that assignment.
 
-Keep all existing Issue-specific local verification obligations until the
-separate #356 activation criteria are satisfied. This policy change does not
-activate CI allocation or change CI configuration. A deferred Human E2E is
+Use the local/CI allocation and activation evidence in
+[Verification](https://github.com/sayosomi/nuinuiCAD/blob/main/docs/development/VERIFICATION.md). This document neither changes
+that allocation nor changes CI. A deferred Human E2E is
 not unfinished implementation and does not by itself block a later Task.
 Preserve an actual live conflicting operation; old metadata alone is not a
 general gate for new implementation. Never clear a generation, process, or
 legacy record to make work appear idle.
 
-## Selective native implementation
+<a id="selective-native-implementation"></a>
 
-Follow the [separate implementation delegation gate](./ISSUES.md#optional-native-implementation-delegation).
-Neither this procedure nor available tools authorize an implementation,
-change the selected contract owner, or broaden the current bounded repair
-rule. Keep a well-scoped eligible Issue with the parent when its work is
-small, the transfer or verification cost outweighs the benefit, or causal
-investigation, authority, acceptance, or the writable scope is unresolved.
-Delegation is an option for a sizable, bounded, authorized `contract:ready`
-product Issue with independent oracles, not a remedy for an unclear contract.
+## Safe implementation handoff
+
+Use only a [separately authorized handoff](./ISSUES.md#optional-native-implementation-delegation).
+It is not a remedy for an unclear contract, acceptance, authority or writable
+scope. Keep one active implementation per repository and one writer for an
+assigned candidate. Do not transfer while a prior owner's status is unknown.
 
 ### Admission and exclusive assignment
 
-- Keep one active implementation per repository and at most one active
-  native implementation child. Confirm the actor and task state, that no
-  other executor is live, and that the child can use the authorized cloud
-  Task worktree and existing topic branch. Check actual environment access,
-  origin, branch, exact starting commit, authoritative main and the approved
-  Base, and the clean or explicitly authorized dirty state. Use ordinary
-  new-Task admission for initial branch creation, not a new checkout or
-  branch on each handoff. Shared tools do not prove checkout access or
-  isolation. Do not use the Human Mac without explicit permission.
-- Give the assigned implementer the live Issue and policy refs, full pinned
-  Base and starting SHA, environment/worktree/branch identity, bounded
-  writable paths and non-goals, known checkpoints, independent acceptance
-  oracles, verification and stop conditions. Implementation context may
-  be supplied; it is not stronger than GitHub and actual code. No external
-  or further agent delegation. Suspend parent edits, mutable-candidate
-  tests, branch changes and pushes against that checkout during assignment.
-- The implementer owns scoped edits, focused local verification and commit
-  and push only to the authorized topic branch. Return exact SHA, changed
-  paths, check commands and results (including failures and omissions),
-  checkout/branch state, and remaining blockers. Slices stay on the same
-  Draft PR. The child does not change the contract, Issue labels or
-  dependencies, policy, PR/CI orchestration, review verdicts, integration,
-  closure, or Human E2E. Contract/owner/allowlist drift or a material
-  choice requires preserving a safe checkpoint and returning to the parent
-  first. Only the parent reconciles fresh authority and obtains a Human
-  decision when it is genuinely required.
+- Verify actual access, repository and origin, branch ownership, exact Base
+  and starting SHA, authoritative main, and clean or specifically authorized
+  dirty state. Use the current Task worktree and branch. Shared tools are not
+  proof of access, isolation or exclusivity.
+- Give the implementer the live Issue, trusted policy, exact starting state,
+  bounded paths and exclusions, checkpoints, independent acceptance oracles,
+  checks and stop conditions. Other participants do not mutate that candidate,
+  run tests against its mutable checkout, or push on its assigned branch
+  during the handoff.
+- The implementer edits, verifies and pushes only the authorized change to
+  the assigned topic. Return exact SHA, paths, commands/results (including
+  failed or omitted checks), checkout/branch state and blockers. A limited
+  handoff does not assign contract or Issue changes, PR/CI, review, merge,
+  closure, or Human E2E. Stop at a safe checkpoint if authority, ownership,
+  scope or material decisions change.
 
 ### Handoff and safe recovery
 
-Before accepting handoff, independently confirm the actual pushed SHA,
-writable-path diff, test evidence, worktree/branch state and all unresolved
-changes. Unknown tests are not PASS. Stop if launch is unavailable,
-communication is lost, the prior executor is still active or unknown,
-the push is partial or unconfirmed, or ownership/worktree state conflicts.
-Preserve evidence, read back the exact remote branch and local state, and
-confirm the old executor stopped before transferring control. No duplicate
-execution, destructive reset, force/rewrite, stash as recovery default,
-guessed completion, or silent external fallback. Never invent a second task
-to satisfy launch restrictions. A parent may explicitly resume the same
-authorized work only after this reconciliation and a safe exclusive handoff.
+Independently verify the pushed SHA, actual diff, check evidence, branch and
+checkout state, and unresolved changes before accepting the handoff. If
+access, communication, push or checkout state is uncertain, preserve changes
+and evidence, read back remote and local state, and confirm the old assigned
+writer has stopped before transferring control. Do not duplicate or assume
+completion. No destructive reset, force/rewrite, or stash as default recovery.
+An authorized owner can resume only after a proven exclusive handoff.
 
-Keep independent reviewers distinct from implementers and parent self-checks.
-Use the current collective coverage and cumulative/delta/limited-omission
-rules, CI coverage and protected merge, not child reports as proof of
-independent review. For an in-scope blocker, send the fix back to the
-implementation role where safe under the same admission and ownership
-checks, preserving the history and the new exact-pair review requirement.
-Never self-review to recover from missing reviewer capability.
+For required review or correction use [Verification](https://github.com/sayosomi/nuinuiCAD/blob/main/docs/development/VERIFICATION.md#independent-review).
+An implementation handoff is not independent review evidence.
 
 ### Readiness pilot and evidence
 
-Once the policy is integrated under the existing trusted development route,
-obtain explicit Human approval for a real bounded authorized Ready Issue
-and its existing safe checkout. Actually launch one child, verify source
-retrieval, scoped edits, focused tests, commit/push and exact handoff, and
-reconcile the parent read-back. If single launch is unavailable, record
-BLOCKED; do not schedule artificial parallel work. Verify interruption or
-uncertain-transfer handling without breaking permissions or inducing a
-product failure. Demonstrate distinct native review only if separately
-authorized by its policy, and verify actual scoped fixes/delta review when
-available. A pilot cannot substitute for formal review or CI. Record
-failed/unconfirmed cases, which negative controls were simulated, and what
-remains untested; any required unproven capability keeps readiness gated.
-
-Where a fair comparison is possible, record parent context/log load,
-elapsed time, handoff effort, reviewer findings/rework, and available quota
-measurements against direct execution. Explicitly mark missing measurements.
-Do not guarantee savings, quality improvement, or access. Do not purchase
-quota, reset it, operate an external fallback, or change settings.
+Require representative evidence for source retrieval, scoped edits, focused
+verification, verified commit/push and safe hand-back, including failure or
+interruption handling. Preserve actual trials and distinguish simulated and
+untested cases. A passing trial does not activate the route or substitute for
+any independent review or CI. See [the recorded handoff work](https://github.com/sayosomi/dev-context/issues/390).
 
 ## Implementation responsibility and bounded causal repair
 
@@ -286,16 +238,19 @@ executor or review route. Apply the current mode and its exception boundaries;
 any separately permitted change of executor requires explicit Human
 authorization.
 
-## Existing CHAT direct-execution exceptions
+<a id="existing-chat-direct-execution-exceptions"></a>
 
-These limited provisions apply to the existing CHAT route only and do not
-authorize delegation or fallback in DOT_NATIVE.
+## Limited direct-execution eligibility
+
+These scope checks apply only to assignments already permitted by the
+current authorized route. They do not assign an executor or authorize a
+route change, delegation, or fallback.
 
 ### Documentation and policy
 
 Repository-owned documentation, specification, and policy work is a separate
-execution class from product source implementation. ChatGPT may perform the
-work directly only when all of these conditions hold:
+execution class from product source implementation. An authorized direct
+assignment is eligible only when all of these conditions hold:
 
 - The target is limited to repository-owned documentation or policy, such as
   docs, AGENTS.md, README.md, ARCHITECTURE.md, or CHANGELOG files.
@@ -320,8 +275,8 @@ Do not commit a new policy or product rule without explicit Human approval.
 ### Narrow CI and repository-tooling work
 
 A narrow, uniquely determined CI/tooling-only change that is independent of
-product implementation may also be performed directly by ChatGPT when all of
-these conditions hold:
+product implementation is eligible for a direct assignment only when all
+of these conditions hold:
 
 - The target is limited to a CI workflow/configuration, repository-only
   automation/tooling, or narrow wiring of an existing repository check.
@@ -342,8 +297,7 @@ required CI, and protected merge. Check remote freshness and target-file freshne
 editing. If drift changes the intended scope or verification route, stop and
 reassess. If product source, broad debugging, conflict resolution, or excluded
 work becomes necessary, stop direct execution and return to the ordinary
-implementation route. This exception does not restore the old only_chatgpt
-execution model.
+implementation route. Eligibility does not authorize a different executor.
 
 ## Terminal operation and Human E2E
 
@@ -368,8 +322,8 @@ the existing branch and preserves authorized work. Reconstruct current facts
 from GitHub and the repository; no chat role or handoff record changes Work
 status, branch, SHA, or E2E state.
 
-Canonical owners: [ISSUES.md](./ISSUES.md) (Issue contract, review, CI, and
-merge), [shared Git workflow](../../shared/GIT-WORKFLOW.md) (Git mechanics),
+Canonical owners: [ISSUES.md](./ISSUES.md) (Issue contract and Work lifecycle),
+[Verification](https://github.com/sayosomi/nuinuiCAD/blob/main/docs/development/VERIFICATION.md) (quality gates), [shared Git workflow](../../shared/GIT-WORKFLOW.md) (Git mechanics),
 the current product [AGENTS.md](https://github.com/sayosomi/nuinuiCAD/blob/main/AGENTS.md),
 [ASTRA-AUDIT.md](./ASTRA-AUDIT.md) (read-only evaluator audit),
 [AGENT-SKILLS.md](./AGENT-SKILLS.md) (project skill overlay),
