@@ -4,7 +4,7 @@
 
 implementation contractの策定時に、platform標準挙動やnuinuiCADの既存設計原則から一意に決まる細部まで機械的にユーザー判断へ戻さない。
 
-[現行モードで選ばれるcontract owner](./ISSUES.md#development-mode-and-ownership)は、既存authorityから一意に決まる事項をcontractへ落とす。Human確認は実際にproduct / UX / semantics / scope / acceptanceが分岐する判断へ絞る。
+[承認済みのcontract owner](./ISSUES.md#development-mode-and-ownership)は、既存authorityから一意に決まる事項をcontractへ落とす。Human確認は実際にproduct / UX / semantics / scope / acceptanceが分岐する判断へ絞る。
 
 この文書は、追加Work / scopeをsame Issueに残すかindependent Issueへ分けるかをownerする。Issue contractから実装へ進むrouteは[ISSUES.md](./ISSUES.md)、[IMPLEMENTATION.md](./IMPLEMENTATION.md)、[shared Git workflow](../../shared/GIT-WORKFLOW.md)に従う。
 

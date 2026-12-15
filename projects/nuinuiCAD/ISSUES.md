@@ -15,115 +15,49 @@ for sayosomi/nuinuiCAD. The project entrypoint is
 
 Historical comments may contain legacy SAY identifiers. Treat them only as historical evidence, not as a current Work identity or launch route. dev-context自身のIssueは [root ISSUES.md](../../ISSUES.md) がownerする。このproject policyへdev-contextのpersistent worktree routingを持ち込まない。
 
-## Development mode and ownership
+<a id="development-mode-and-ownership"></a>
 
-For nuinuiCAD Work, this project policy controls role and review routing
-where shared defaults differ. Task-specific owners retain their substantive
-rules; a legacy executor name in a reference does not authorize a different
-route. This does not change the self-development lifecycle for the dev-context
-repository itself.
+## Assignment and decision authority
 
-- **`Development Mode: CHAT`** is the default when the Human has not set a
-  mode. Keep the existing Chat contract and independent review workflow.
-  The parent Dot implements and coordinates under the authorized product
-  contract; the current, explicitly Human-selected Codex review exception
-  remains available only as described in the merge policy below.
-- **`Development Mode: DOT_NATIVE`** requires an explicit Human selection
-  after the [cutover readiness gate](#native-cutover-readiness-and-pilot).
-  The parent Dot owns investigation, UX and contract authoring, re-audit,
-  implementation responsibility, PR/CI, review orchestration, protected merge
-  and Issue management. Direct implementation is the default; optional
-  delegation requires the [separate implementation delegation gate](#optional-native-implementation-delegation).
-  Native reviewers own independent blocking review only. Do not delegate work to Chat,
-  Codex, Work or Muse, use an ordinary proxy handoff, review your own
-  implementation, or buy/reset quota. Dispatch or capability failure does
-  not authorize a fallback. Ask the Human for an explicit route decision
-  when a genuine exception is needed; do not switch silently.
-- Select the mode from current Human-controlled Dot instructions, not a PR,
-  an Issue label, a candidate document, tool availability, or a past trial.
-  An unset mode defaults to CHAT; invalid or conflicting values, or a
-  requested DOT_NATIVE mode without verified readiness, block affected
-  route-dependent actions. Report the conflict rather than guessing or
-  duplicating in-flight work.
+Work uses its current explicitly authorized execution and review assignments.
+This Context defines requirements, not executor selection. Loading it,
+finding a tool, a Ready label, or a past pilot does not change who owns an
+active assignment or authorize a fallback. Keep the established route and
+any expressly approved exception while they apply. Reconcile unavailable or
+conflicting assignments before proceeding; no duplicate execution.
 
-The Human owns actual product/UX/semantic/scope/acceptance decisions,
-authorizations and Human Manual E2E in either mode. The selected contract
-owner is ChatGPT in CHAT and the parent Dot in DOT_NATIVE. That owner
-resolves details that follow uniquely from fresh authorities; return real
-decisions to the Human, not mechanical authority checks. Follow the existing
-authoring, [decision](./CONTRACT-DECISIONS.md),
-[re-audit](./CONTRACT-REAUDIT.md), and concurrent-write rules. A Ready label
-or an authored contract is not implementation admission, write authorization,
-or a mode change. Recheck current authorization, Issue body, material
-comments, dependencies, scope, writable paths, verification, and safe
-checkout before implementation. No owner may invent new product or governance
-decisions without Human approval.
+The Human owns product, UX, semantic, scope and acceptance choices,
+authorizations and Manual E2E. The assigned contract owner resolves what
+follows uniquely from fresh authority and returns only real decisions to the
+Human. Follow [contract decisions](./CONTRACT-DECISIONS.md),
+[re-audit](./CONTRACT-REAUDIT.md) and concurrent-write rules. Before
+implementation, confirm authorization, Issue body and material comments,
+dependencies, writable scope, verification and safe checkout. Ready is not
+permission to start or to broaden scope.
 
-### Native cutover readiness and pilot
+<a id="native-cutover-readiness-and-pilot"></a>
 
-Policy landing is not activation. Both the trusted product review procedure
-and this project policy must be merged and independently read back on
-authoritative main under the existing trusted review and merge rules. A
-candidate rule cannot authorize its own review or merge. Keep CHAT until
-the Human explicitly changes it after verified readiness.
+### Evidence before changing an execution route
 
-With separate explicit Human authorization, run a native pilot after both
-policy read-backs on a suitable **unmerged** PR. Use real independent
-assignments and exact Base/HEAD. Observe actual launch with history disabled,
-independent source and policy retrieval, each reviewer's own authorized
-normal PR Conversation post and exact read-back, and the parent's independent
-read-back and coverage check. Verify a real fix/delta or equivalent safe
-real delta case, plus stale and failed/unconfirmed result handling. Do not
-create an artificial product defect, mutate without authorization, launch
-Codex/Work as a test, or substitute this pilot for the current required
-merge-review route. Record actual capability limits and repeatability,
-and available usage measurements only; do not claim unmeasured savings
-or stronger isolation than observed. Read-only trials do not prove posting
-or delta handling. If a required capability is unproven, readiness is BLOCKED.
+A proposed policy cannot authorize its own integration or activation.
+Require trusted policy integration and read-back, representative actual
+evidence for the capabilities the new route requires, and explicit Human
+approval before changing the route. A trial does not itself grant authority
+or count as the required independent review under a different route.
+Preserve pilot records and distinguish observed, simulated, and untested
+cases. Keep active assignments and still-valid evidence; reconcile individual
+Issue requirements before requesting replacement work. Do not invalidate
+history, switch settings, or remove existing follow-up channels by inference.
+See [review-route evidence](https://github.com/sayosomi/dev-context/issues/388).
 
-Record the readiness checkpoint with actual evidence. Before proposing the
-exact replacement of the relevant Dot instruction from CHAT to DOT_NATIVE,
-confirm the current instruction and preserve unrelated constraints; never
-edit the setting automatically. Only the Human performs the switch. Before
-using the new route, reconcile each in-flight contract, review and PR,
-including Issue-specific reviewer requirements. Keep active sessions and
-still-valid exact-revision evidence, resolve ownership and pending requests
-without duplicate dispatch, and do not bulk invalidate or rewrite history.
-This change does not remove Discord, external proxies or CI/Human
-notifications; cleanup requires separate authorization after proven cutover.
+<a id="optional-native-implementation-delegation"></a>
 
-### Optional native implementation delegation
+### Authorization to hand off implementation
 
-Default to direct parent implementation. After DOT_NATIVE has been separately
-activated, the Human may also explicitly activate selective native
-implementation delegation, only after the delegation policy is integrated
-and read back and its own readiness pilot is complete. Either activation
-alone is insufficient for normal delegated implementation. The parent
-selects between direct work and eligible native implementation under
-[selective native implementation](./IMPLEMENTATION.md#selective-native-implementation),
-not by defaulting every task to delegation.
-
-The parent keeps investigation, contract decisions and re-audit, Issue
-writes, orchestration, PR/CI, independent review coordination, protected merge
-and closure. A native implementer owns only the authorized implementation
-and handoff, never its independent blocking review. Native reviewers remain
-distinct, start with `fork_turns: none`, retrieve their own authority, and post
-and read back their own exact-pair verdicts under the current independent
-review policy. Select the number by actual coverage, not by implementation
-assignment. Do not replace a missing verdict with the implementer's check or
-parent aggregation. The current CI, protected-merge, and Human E2E gates
-remain unchanged.
-
-This opt-in is not part of the native review cutover readiness gate above.
-It does not alter CHAT, its explicit review exceptions, the formal route
-during a pilot, or the dev-context self-development lifecycle. A separately
-Human-authorized pilot may test this implementation lane after policy
-integration while CHAT remains formal; neither the pilot nor a candidate
-rule activates the lane. Record measured results and unresolved capability
-in the governing Issue. Keep normal delegation disabled if the required
-evidence is incomplete. Only the Human activates the optional lane after
-verified readiness; suggest only a targeted change to the current user-edited
-instruction, keeping unrelated settings untouched.
+An implementation handoff needs separate authorization and readiness
+evidence for the assigned route. Neither an authorized review route nor an
+implementation trial grants it. See [safe implementation handoff](./IMPLEMENTATION.md#selective-native-implementation)
+and [implementation-handoff evidence](https://github.com/sayosomi/dev-context/issues/390).
 
 ## Evaluator audit evidence
 
@@ -299,237 +233,48 @@ Manual E2E and Issue closure requirements remain in force.
 
 ### Review, CI, and protected merge
 
-A Human instruction to begin or continue the Work authorizes the ordinary safe
-implementation, PR, protected merge, and completion path. It does not authorize
-a new product decision, destructive recovery, or bypass of required review or
-verification.
+Authorization to begin or continue Work includes the ordinary scoped
+implementation, PR, protected integration and completion path; it is not
+authorization for new product choices, destructive recovery or a gate waiver.
+Use the current authorized assignments and follow the product
+[Verification](https://github.com/sayosomi/nuinuiCAD/blob/main/docs/development/VERIFICATION.md) for all local, review, CI,
+integration and authoritative main read-back gates. Apply the
+[Human E2E acceptance procedure](./MANUAL-E2E.md#execution-eligibility-and-modes)
+to the relevant units and remaining Issue acceptance.
 
-Select the authorized route in [Development mode and ownership](#development-mode-and-ownership).
-In CHAT, Chat is the default independent reviewer and follows the latest
-project README loading rules; CI and review may run in parallel. Only when
-the Human explicitly selects Codex for CHAT review, wait for every required
-CI check to succeed on the final current HEAD before initial or repeat
-review, then send the request directly to the existing cloud review session.
-Use the repository-local [independent review skill](https://github.com/sayosomi/nuinuiCAD/blob/main/.agents/skills/nuinuicad-independent-review/SKILL.md)
-from a trusted revision in the approved scope, and apply the existing
-[in-flight Chat rules](#in-flight-chat-independent-review-and-dot-coordination)
-when applicable. In DOT_NATIVE use the orchestration below. All routes retain
-the product Verification gates and reviewer-written records. The implementation
-owner is not the independent reviewer.
+A deferred Human E2E is not unfinished implementation and does not alone
+prevent a later Task. Preserve an actual live conflicting operation. Old
+metadata alone is not proof of a conflict. Keep same-Task work on its
+existing branch under the shared Git safety rules.
 
-Before merge:
+<a id="native-independent-review-orchestration"></a>
 
-- Complete the local verification required by current product AGENTS.md and the
-  authorized Issue. The split policy takes effect only when the product and
-  dev-context policy changes have merged and been verified on authoritative
-  main, and [dev-context #356](https://github.com/sayosomi/dev-context/issues/356)
-  records its explicit activation checkpoint. Neither this policy change nor
-  the product policy merge alone activates it. Until then keep all existing
-  local obligations; afterward keep explicit, local-only, and unproven gates
-  under their existing contracts.
-- Verify collective independent PASS for the exact live Base and pushed PR
-  HEAD, with actual reviewer records and full applicable coverage, or the
-  active, limited exception below. A single reviewer can establish this
-  coverage. A later commit requires applicable verification and fresh
-  exact-pair review unless the limited exception is proven and recorded.
-- Freshly verify the current Issue, PR head, base, authoritative main,
-  mergeability, repository protection, and required CI evidence. Review (or the
-  active documented exception) and tests must apply to the exact pushed
-  revision and relevant base. If base drift invalidates reviewed or tested
-  evidence, re-audit and obtain the
-  required fresh proof.
-- At handoff, identify required coverage from the Issue and product AGENTS.md,
-  including gaps in automatic CI selection. CI must run on the PR targeting
-  `main`; a topic push is not evidence. For uncovered supported gates, specify
-  the smallest necessary non-empty subset of `full-node`, `parity`, and `rust`
-  in the exact PR HEAD Git trailer `CI-Verification:`. The trailer adds to
-  automatic selection; absence does not waive a required gate. Recheck the
-  coverage and trailer on every new HEAD. Do not force-push, touch unrelated
-  files, or add speculative empty commits to obtain coverage.
-- Verify the actual pull-request workflow run and attempt against the current
-  pushed PR HEAD and event Base. Match that pair to the classifier's head/base
-  and tested synthetic merge commit; verify its ordered parents and current
-  PR merge ref, and the automatic, requested, and effective flags against the
-  independent coverage requirements. The current pushed HEAD and tested merge
-  commit are distinct identities. Separately verify the actual review of the
-  current pushed HEAD or the active, recorded omission linked to the last
-  actually reviewed Base and HEAD. Neither the old reviewed HEAD nor its CI
-  can substitute for the current pair. A rerun or drift requires fresh
-  applicable evidence when prior proof no longer applies.
-- Confirm each required check and individual CI step ran and succeeded for
-  that revision. Step selection, self-reported results, or aggregate green
-  alone are not execution evidence. Required skips, missing or unknown
-  evidence, mismatched heads/bases/tested refs, ambiguous attempts, failure,
-  cancellation, or pending work block merge. Distinguish intentional skips
-  of inapplicable gates. Correct insufficient coverage through normal
-  authorized correction, applicable verification, and re-review; do not
-  blindly retry or bypass protection.
-- Block merge for any unresolved product failure candidate or confirmed
-  product FAIL. Triage actual-host evidence, correct the product as needed,
-  and obtain the applicable fresh verification and independent review before
-  merging. Do not treat a product failure as mere deferral or setup BLOCKED.
-- Required Human E2E that is wholly or partly unexecuted, deferred, or blocked
-  solely by environment/setup does not itself block merge if every other
-  required merge gate passes and no unresolved product failure candidate or
-  confirmed product FAIL remains.
-- Use the ordinary protected merge. Do not bypass branch protection and do
-  not create or rely on a CI-pending auto-merge reservation.
+#### Coordinating independent evidence
 
-If required CI is still pending, do not merge. Human E2E may proceed in
-parallel under the [Manual E2E eligibility and mode rules](./MANUAL-E2E.md#execution-eligibility-and-modes).
-Honor session-level and individual deferral without waiting for E2E or
-repeatedly asking the Human to confirm deferral. Notifications are evidence
-only; they never authorize automatic resume, rerun, repair, merge, or Issue
-updates. After a merge, read back authoritative main, the PR and merge
-commit, remaining acceptance, and Human E2E status. Re-audit the validity of
-any prior E2E results against the integrated revision under
-[MANUAL-E2E.md](./MANUAL-E2E.md#implementation-backed-reverse-map-re-audit).
-Required E2E remains Human-only and mandatory for Issue closure, not a
-blanket merge gate. Host setup or CI success is not an E2E PASS.
+Prepare one review target covering the authorized integration boundary.
+Hand off the canonical Issue, contract decisions, exact revisions, actual
+changed paths and assigned boundaries. Use
+[Verification](https://github.com/sayosomi/nuinuiCAD/blob/main/docs/development/VERIFICATION.md#independent-review) and its linked reviewer procedure for
+what qualifies as evidence. The assigned reviewer owns their verdict; a
+handoff note or coordination summary does not replace it.
 
-A deferred Human E2E is not unfinished implementation and does not by itself
-prevent a later implementation. Preserve an actual live conflicting operation
-and stop when it affects the requested work. Existing metadata alone is not a
-general implementation gate. Same-Task continuation uses its existing branch
-and preserves authorized changes under the shared Git safety rules.
+<a id="in-flight-chat-independent-review-and-dot-coordination"></a>
 
-#### Native independent review orchestration
+#### In-flight review and drift
 
-1. **Prepare one pinned review.** Finish the authorized coherent slices and
-   self-check the contract, tests and actual paths. Use the final coherent
-   HEAD by default and retain any required earlier blocking boundary. Pin
-   the repository, canonical Issue and material decisions, PR or approved
-   pre-PR checkpoint, and full Base/HEAD. List stable packet IDs, changed
-   paths/hunks, contract and acceptance coverage, owner/interface checks,
-   verification and non-goals. The manifest is a navigation index, not
-   evidence. CI may run in parallel; avoid avoidable changes to the
-   candidate while review is in flight.
-2. **Dispatch genuinely independent work.** Choose the fewest reviewers that
-   can cover the actual work. Usually the implementation/contract and
-   test/verification scopes are distinct; one is valid only when dispatch
-   is supported and covers everything, and more only for a substantive
-   decomposition. Do not invent tasks to satisfy a dispatch constraint.
-   Give every changed hunk, acceptance boundary and cross-packet interface
-   an accountable reviewer; overlap does not fill a gap. Record each
-   actual native launch and actual `fork_turns: none`. Give reviewers only
-   their task, authoritative references, exact pair and scope, and prior
-   independent evidence pointers for a delta. No inherited implementation
-   conversation, reasoning or conclusions, and no peer verdict exchange
-   during review. Shared tool access is not sandbox isolation. If required
-   dispatch or coverage is not possible, report BLOCKED without fallback.
-3. **Require independent evidence and publication.** Each reviewer retrieves
-   current Context, canonical Issue/material decisions and trusted product
-   skill independently, and inspects actual pinned code/diff and independent
-   oracles. Each independently refreshes the pair and posts and reads back
-   their own authorized exact-pair verdict/status under the product procedure,
-   normally in PR Conversation. Preserve the expressly approved pre-PR
-   Issue route when applicable. The reviewer cannot implement, change
-   contracts, labels or PR status, run CI, merge, perform Human E2E, or
-   delegate. Failed posting/read-back is not completion, and the parent
-   cannot post a substitute.
-4. **Aggregate verified records, not assertions.** The parent reads the
-   actual records, verifies their read-back and scope, pair, all required
-   PASS results and zero unresolved blockers. Missing, unconfirmed, stale,
-   incomplete, unknown or conflicting evidence blocks integration. A FAIL
-   also blocks: retain all findings, fix only authorized scope, obtain
-   applicable fresh verification and request exact-pair review. Never
-   suppress or edit independent findings. Recheck live pair and material
-   contract. On drift, OUTDATED, failed dispatch or posting, reconcile
-   existing state before stopping or retrying safely; no concurrent
-   duplicate requests for the same scope.
-5. **Re-establish coverage after a correction.** Use the actual prior
-   independent records and coverage, cumulative changes since their
-   reviewed HEAD, all prior blockers and directly affected paths and
-   interfaces. Repartition when helpful without losing coverage. Confirm
-   earlier evidence only through independent review of its applicability.
-   Widen or use a full current review when Base, contract, owner, impact,
-   evidence or prior coverage invalidates the delta proof. Do not call an
-   old verdict current. Preserve only the already activated narrow
-   omission below; never omit the first review or waive CI. Follow the full
-   protected merge, Human E2E and authoritative main read-back gates above.
-
-#### In-flight Chat independent review and Dot coordination
-
-This procedure applies only to Chat independent review. It does not change
-the explicitly selected Codex route or the trusted pinned-review skill's
-OUTDATED handling.
-
-Chat verifies the current PR Base and HEAD at review start and pins the
-inspected evidence to those full commit SHAs. Immediately before posting a
-verdict, refresh the PR Base and HEAD and material contract decisions.
-
-- If only HEAD has changed before posting, do not post the superseded
-  pair's verdict. Continue in the same Chat: retrieve the current pair,
-  inspect all additional changes and directly affected paths, revisit prior
-  findings, and establish that the earlier inspection still applies.
-  If delta completeness, ancestry, contract consistency, or prior coverage
-  cannot be established, perform a full review of the current pair.
-- If Base has changed, perform a full review of the current Base/HEAD pair,
-  not just a HEAD delta. Reassess material contract changes and widen to a
-  full review whenever the earlier evidence is invalidated.
-- Repeat the review and immediately-before-posting freshness check until
-  the inspected pair and current PR pair match. If required evidence or
-  independent judgment cannot be established, report the specific BLOCKED
-  status instead of guessing PASS or FAIL.
-
-Post one normal PR conversation verdict for the actually reviewed pair,
-recording full Base and HEAD SHAs, PASS/FAIL, blocking count, and blocking
-findings as applicable. Read back the posted record. A change after the
-final freshness check, including during posting, makes that record
-historical rather than current; if drift is observed, identify the stale
-record explicitly. Never transfer its verdict to another pair.
-
-While a Chat review request is outstanding, Dot does not send a second
-request for the same PR because its Base or HEAD changes. The existing Chat
-owns the in-flight review. A terminal BLOCKED result, posting failure,
-unconfirmed result, or unavailable session requires explicit reconciliation
-of its status and recovery; do not assume a verdict or blindly duplicate
-a still-live request.
-
-After a result has been posted, Dot refreshes the PR Base and HEAD and
-compares them with the actual review record before relying on it. A later
-HEAD change is evaluated under the current exact-HEAD review requirement
-and the active, limited omission policy below; a later Base change requires
-a new independent review of the full current pair. An outstanding review
-is not an omission, and a prior PASS is not an actual review of a later
-HEAD. Do not merge without the existing independent review, verification,
-CI, freshness, and protected merge gates.
+Keep an active assignment with its current owner. A new commit or Base
+change is not permission for a second concurrent request on the same PR
+scope. Reconcile active, stale, blocked or unconfirmed work before a safe
+retry or reassignment. Apply the exact-pair, delta and full-review rules
+in [Verification](https://github.com/sayosomi/nuinuiCAD/blob/main/docs/development/VERIFICATION.md#independent-review); preserve prior records as history.
 
 #### Limited independent re-review omission
 
-The [product Verification policy](https://github.com/sayosomi/nuinuiCAD/blob/main/docs/development/VERIFICATION.md#independent-review)
-defines the product-side guard. Until both corresponding policy changes are
-merged and read back on their authoritative main branches and the explicit
-[activation checkpoint](https://github.com/sayosomi/dev-context/issues/381)
-is verified, keep actual independent review on the exact HEAD. This policy
-PR itself uses actual exact-HEAD independent review; it cannot use the
-exception it introduces.
-
-Never omit the first independent review. After activation, omission is
-available only when the last **actual** independent review established
-collective PASS, no findings remain unresolved, the PR Base matches that reviewed Base, and
-the cumulative changes from that actually reviewed HEAD to the current
-pushed HEAD consist solely of one of these cases:
-
-1. Identical contents of all tracked files, with only an additive
-   `CI-Verification:` request for required CI. No CI configuration or condition
-   changes.
-2. Only explanatory comments or prose typo/presentation corrections that the
-   diff proves have no effect on specification, execution, or verification.
-
-Do not reset the comparison to an intermediate omitted HEAD. Review the
-current exact HEAD if Base, behavior, specification, dependencies, test
-verdicts or detection power, CI configuration or conditions change, or if
-the effect or evidence is unclear. Use the existing delta or full review
-procedure when re-review is required.
-
-Record the prior actual independent PASS's Base/HEAD and review record, the
-current pushed HEAD, and the inspected cumulative-diff rationale in the PR.
-Do not present an earlier PASS as an actual PASS of the current HEAD.
-Current-HEAD required CI, local verification, freshness, ordinary protected
-merge and existing Human E2E eligibility, judgment and closure requirements
-are unchanged. An omission never substitutes for actual exact-HEAD review
-when [Human Manual E2E](./MANUAL-E2E.md) requires that evidence.
+The [limited omission in Verification](https://github.com/sayosomi/nuinuiCAD/blob/main/docs/development/VERIFICATION.md#independent-review) is the sole product
+rule. [Its activation record](https://github.com/sayosomi/dev-context/issues/381#issuecomment-7596165054)
+does not activate any execution route. Follow the
+[Manual E2E procedure](./MANUAL-E2E.md#execution-eligibility-and-modes)
+for starting Human checks.
 
 ## Freshness and concurrent-write protection
 
