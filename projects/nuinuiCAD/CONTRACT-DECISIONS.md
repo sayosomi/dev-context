@@ -15,7 +15,10 @@ Issue作成、Bug調査、仕様相談、contract策定、acceptance整理、dep
 Issue Authoringはrepository implementationではない。
 
 - Issue authoringや調査を実装開始と取り違えない。
-- Ready contractだけではimplementationを開始しない。
+- Issue AuthoringやReadyは開始・担当の承認ではない。開始時は
+  [有効な個別またはcampaign承認](./ISSUES.md#individual-or-campaign-start-authorization)
+  とfreshなadmissionを確認する。既に承認対象なら、重複する開始指示を求める
+  定型文を足さない。意図された個別保留や後続sliceの制限は維持する。
 - 新しいimplementationは、先行Workの結了または明示中断と競合なしを確認し、[IMPLEMENTATION.md](./IMPLEMENTATION.md)の作業領域でcurrent origin/mainからordinary Gitのtopic branchを作る。
 - 実際に残る既存operationが新しいWorkと競合する場合は保全して停止する。古いmetadataの存在だけを一般的なimplementation gateにしない。
 
