@@ -35,7 +35,29 @@ Human. Follow [contract decisions](./CONTRACT-DECISIONS.md),
 [re-audit](./CONTRACT-REAUDIT.md) and concurrent-write rules. Before
 implementation, confirm authorization, Issue body and material comments,
 dependencies, semantic scope and explicit restrictions, verification and safe
-checkout. Ready is not permission to start or to broaden scope.
+checkout. Ready alone is not permission to start or to broaden scope.
+
+### Individual or campaign start authorization
+
+Use explicit current Human authorization for the individual Work or for a
+bounded ongoing autonomous campaign that covers it. Campaign authorization in
+the controlling external instructions can cover eligible current and future
+Ready Issues; confirm that it still applies within its declared executor,
+scope, duration, and restrictions. For an eligible Ready Issue with fresh,
+safe admission and exclusive ownership, that authorization is sufficient:
+do not request another routine individual start instruction. A Ready label,
+Context loading, authorship, review authority, an earlier trial, or an
+inferred campaign is not start authorization. Do not use a revoked, expired,
+or out-of-scope campaign.
+
+Honor real Issue-specific holds, unresolved Human decisions or prerequisites,
+restricted or unapproved later slices, and genuine safety/access or ownership
+conflicts. A limited Ready investigation/test slice is not authority for
+later product edits. Stop and record the specific blocker for that Issue;
+consider other independently eligible Work only if the same controlling
+authorization and safe ownership permit it. No duplicate execution,
+automatic reassignment, fallback, or changes to review, verification,
+integration, Manual E2E or completion gates.
 
 <a id="native-cutover-readiness-and-pilot"></a>
 
@@ -87,6 +109,14 @@ Issue when a repair is needed.
 新しいWorkはGitHubの `sayosomi/nuinuiCAD#N` をcanonical IDとしてauthorする。Issue bodyにはcurrent problem、scope、required direction、dependencies、executable acceptance / verification、non-goalsを記録する。Materialな調査evidence、decision rationale、PR / audit checkpointはcommentsへ残す。
 
 Issue作成・変更前にlatest product repository、関連するrepository owner / specification、target Issueとmaterial comments、関連Issue / PRをfreshに読む。作成・変更が明示的に承認されたscopeに限る。
+
+開始条件は[既存の開始承認規則](#individual-or-campaign-start-authorization)へ
+routeし、既にその権限で開始できる場合に別のHuman開始指示を求める定型文を
+追加しない。実際の個別保留・承認境界は具体的に記録する。既存Issueは、承認済み
+contract ownerがmaterially affectedなopen Issueだけを個別に再監査する。
+本文・material comments・関連PR/assignment・依存・最新mainを照合し、重複
+開始条件だけを修正してIssueごとの判定とread-backを残す。曖昧な制限、既存
+履歴、acceptance、後続slice、状態labelを一括で変更しない。
 
 ### GitHub-native Issue type labels
 
