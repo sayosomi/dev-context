@@ -55,6 +55,30 @@ Preserve an actual live conflicting operation; old metadata alone is not a
 general gate for new implementation. Never clear a generation, process, or
 legacy record to make work appear idle.
 
+## Evidence-driven continuation
+
+Within the approved responsibilities, exclusions and oracle, the assigned
+implementer performs the contract's bounded investigation and verification,
+chooses ordinary implementation details, and checks the
+[pre-agreed continuation conditions](./CONTRACT-DECISIONS.md#conditional-authorization-within-a-settled-contract).
+Use the actual production path; record the exact input/revision, expected and
+observed evidence, unresolved boundary, and next authorized step in the
+existing Issue/PR checkpoint. When the agreed positive condition is satisfied
+and fresh state allows it, continue the already-authorized work in the
+same Task and keep Ready for remaining valid scope. Do not ask the contract
+owner to re-run normal technical investigation or seek another Human
+instruction solely at a local checkpoint or session/slice boundary.
+
+If evidence is negative, missing, mismatched or unknown, do not weaken the
+oracle or bypass production to treat it as PASS. Stop or isolate that path;
+stop also if current authority, conflict, prerequisite, safety, or a material
+contract boundary is not satisfied. Preserve evidence and continue only work
+that is independently authorized and non-conflicting. Do not override an
+explicit existing checkpoint, expand the approved exploration or assignment,
+or substitute local verification for required independent review and CI.
+Use the [Issue boundary rules](./ISSUES.md#sequential-implementation-slices)
+and the [material re-audit policy](./CONTRACT-REAUDIT.md#freshness-check-vs-material-contract-re-audit).
+
 <a id="selective-native-implementation"></a>
 
 ## Safe implementation handoff

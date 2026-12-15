@@ -6,6 +6,31 @@ This document defines targeted re-audits of individual GitHub Issue contracts ag
 
 Current Issue body, comments, freshness, labels, and completion are owned by [ISSUES.md](./ISSUES.md). Product decisions and decomposition are owned by [CONTRACT-DECISIONS.md](./CONTRACT-DECISIONS.md). Implementation is owned by [IMPLEMENTATION.md](./IMPLEMENTATION.md) and uses Git mechanics from [shared Git workflow](../../shared/GIT-WORKFLOW.md). Native Human E2E remains under [MANUAL-E2E.md](./MANUAL-E2E.md) and its linked owners. Historical ownership ambiguity never authorizes mutation.
 
+## Freshness check vs material contract re-audit
+
+At a normal start or continuation, refresh the current Issue and applicable
+ownership, repository/branch/PR state, safety, and required prerequisites.
+Check that the approved contract still applies and that the agreed evidence
+permits the next already-authorized step. Record material findings at the
+normal Issue/PR checkpoint; completing a slice, changing sessions, confirming
+expected technical evidence, or discovering in-scope details is not itself
+a reason to repeat the full audit or move to Pending.
+
+Use an individual contract re-audit when the
+[material decision rule](./CONTRACT-DECISIONS.md#conditional-authorization-within-a-settled-contract)
+requires one, an existing explicit checkpoint calls for it, or needed
+authority and conditions cannot be confirmed. Keep written restrictions
+until the authorized contract owner reconciles them. If a contract deliberately
+requires an intermediate material re-audit, record the decision/risk and
+why local verification plus final integrated review cannot suffice, what the
+decision permits on PASS, and what FAIL must stop. An independent review has
+its own exact-candidate requirement under
+[ISSUES.md](./ISSUES.md#sequential-implementation-slices); it does not stand
+in for a contract decision. Stop an affected path on unresolved technical
+prerequisite/proof, safety, conflict or authority issues; preserve other
+independently authorized work. This distinction does not relax the initial
+freshness, concurrent-write or completion checks below.
+
 ## Individual re-audit
 
 Do not keep an old contract:ready text or label solely because it already exists. Read the target Issue and fresh current authorities; check the relevant items:

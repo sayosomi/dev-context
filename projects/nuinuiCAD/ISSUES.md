@@ -199,23 +199,38 @@ because its PR merged.
 
 ### Sequential implementation slices
 
+**Executable contract (authorization unit).** Prefer one contract for the
+whole bounded Work, or the largest genuinely settled acceptance cluster.
+Use the [conditional authorization rule](./CONTRACT-DECISIONS.md#conditional-authorization-within-a-settled-contract)
+to cover a bounded investigation, implementation, and verification when
+they can be authorized together. The Issue body identifies which paths are
+currently executable, which later steps are already conditionally authorized,
+and which remain outside the current contract. Ready follows still-valid
+executable scope; it does not certify acceptance or change assignment.
+
 **Implementation Slice (work unit).** A slice is a bounded unit of
 implementation, applicable scoped local verification, and commit/push. Stack
 approved slices for the same Work on one topic branch and one Draft PR. Open
 the Draft targeting `main` at the first reviewable checkpoint with a real
 pushed diff, not before. Keep focused tests, diff checks, and explicit
 local-only verification at the applicable slices. A file, owner, assignee,
-session, or commit boundary does not by itself require an independent review.
+session, successful admission checkpoint, or commit boundary does not by
+itself require contract re-audit, a new Human instruction, Pending, or an
+independent review. Preserve scoped tests and record the evidence and next
+authorized step in the Issue/PR; a passed admission test is not completed
+product acceptance.
 
 **Blocking Review Boundary (pause for independent judgment).** By default,
 review the integrated pushed HEAD where the coherent behavior can be checked
-end to end. Pause earlier only if the independent result determines the next
-design or whether the next slice may start, or is needed to continue safely.
-In the Issue body record why that boundary is needed, the question and scope
-to review, what already-authorized work a PASS allows to continue, and when
-a FAIL requires stopping. Keep all existing scope, oracle, authority,
-conflict, and safety stop conditions. A PASS does not expand authority or
-waive explicit restrictions. Reviewers may divide their investigation, but
+end to end. An earlier blocking review is exceptional: the independent
+result must settle a material question or risk that scoped local evidence
+and a final integrated review cannot safely cover. In the Issue body record
+the decision/risk, why these normal checks cannot suffice, the exact question
+and scope to review, what already-authorized work PASS permits, and what
+FAIL must stop or send back. A review boundary is not itself a contract
+re-audit, Pending transition, or Human checkpoint. Keep all existing scope,
+oracle, authority, conflict, and safety stop conditions. A PASS does not
+expand authority or waive explicit restrictions. Reviewers may divide their investigation, but
 the verdict must cover the full review target at the exact pushed HEAD.
 Judge the actual diff against the authorized mission, responsibilities,
 exclusions, explicit restrictions, and independent oracle, not merely an
