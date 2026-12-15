@@ -2,10 +2,11 @@
 
 ## Ownership and ordinary implementation workflow
 
-The authorized product Issue and current product AGENTS.md define the scope,
-writable paths, required verification, and stop conditions. This document owns
-the implementation workflow, bounded causal repair authority, direct-execution
-exceptions, and the autonomous-conformance opt-in. Git mechanics belong to
+The authorized product Issue and current product AGENTS.md define the semantic
+scope, explicit restrictions, required verification, and stop conditions.
+This document owns the implementation workflow, bounded semantic-scope and
+causal repair authority, direct-execution exceptions, and the
+autonomous-conformance opt-in. Git mechanics belong to
 [shared Git workflow](../../shared/GIT-WORKFLOW.md). Current decisions and
 scope live in the Issue body/comments; implementation evidence lives in Git,
 PRs, and checks.
@@ -58,8 +59,10 @@ legacy record to make work appear idle.
 
 ## Safe implementation handoff
 
-Use only a [separately authorized handoff](./ISSUES.md#optional-native-implementation-delegation).
-It is not a remedy for an unclear contract, acceptance, authority or writable
+Use a handoff within the [current authorized assignment policy](./ISSUES.md#optional-native-implementation-delegation).
+No separate per-handoff approval or agent-specific activation is required
+inside that policy. Do not infer authorization from review assignments.
+It is not a remedy for an unclear contract, acceptance, authority or semantic
 scope. Keep one active implementation per repository and one writer for an
 assigned candidate. Do not transfer while a prior owner's status is unknown.
 
@@ -70,9 +73,10 @@ assigned candidate. Do not transfer while a prior owner's status is unknown.
   dirty state. Use the current Task worktree and branch. Shared tools are not
   proof of access, isolation or exclusivity.
 - Give the implementer the live Issue, trusted policy, exact starting state,
-  bounded paths and exclusions, checkpoints, independent acceptance oracles,
-  checks and stop conditions. Other participants do not mutate that candidate,
-  run tests against its mutable checkout, or push on its assigned branch
+  bounded semantic scope, explicit restrictions and exclusions, checkpoints,
+  independent acceptance oracles, checks and stop conditions. Other participants
+  do not mutate that candidate, run tests against its mutable checkout, or
+  push on its assigned branch
   during the handoff.
 - The implementer edits, verifies and pushes only the authorized change to
   the assigned topic. Return exact SHA, paths, commands/results (including
@@ -94,56 +98,105 @@ An authorized owner can resume only after a proven exclusive handoff.
 For required review or correction use [Verification](https://github.com/sayosomi/nuinuiCAD/blob/main/docs/development/VERIFICATION.md#independent-review).
 An implementation handoff is not independent review evidence.
 
-### Readiness pilot and evidence
+<a id="readiness-pilot-and-evidence"></a>
 
-Require representative evidence for source retrieval, scoped edits, focused
-verification, verified commit/push and safe hand-back, including failure or
-interruption handling. Preserve actual trials and distinguish simulated and
-untested cases. A passing trial does not activate the route or substitute for
-any independent review or CI. See [the recorded handoff work](https://github.com/sayosomi/dev-context/issues/390).
+### Task-specific capability and evidence
+
+Establish actual access and the capability to carry out the authorized Task's
+required edits, verification, commit/push and safe hand-back. Verify the
+required capabilities when applicable, including safe handling of failure or
+interruption; do not assume unobserved capabilities. Preserve observed,
+simulated and untested distinctions. If the necessary access, capability or
+exclusive ownership cannot be verified, stop safely. Historical trials are
+not proof of current capability, and a separate agent-specific pilot or
+activation is not an additional gate within an authorized assignment policy.
+Neither handoff evidence nor an implementation self-check replaces independent
+review or required CI. The reviewer must be independent of the implementer.
 
 ## Implementation responsibility and bounded causal repair
 
-Lower-tier implementation is the default. A Human may explicitly authorize
-an existing bounded upper-tier causal-repair scope for a particular Issue.
-No model, tier, prompt wording, or agent self-report expands authority. The
-assigned implementer implements the approved scope, runs its required
+The assigned implementer implements the approved scope, runs its required
 verification, commits and pushes, and reports the exact pushed SHA and
-results. It does not invent product decisions, add unrelated cleanup or
-dependencies, or redesign architecture. Human GUI execution and judgment for
-Manual E2E remain Human-only.
+results. The same bounded semantic-scope rule applies to every authorized
+implementer; model, tier, prompt wording, or self-report does not expand
+assignment or authority. Do not invent product decisions, add unrelated
+cleanup or dependencies, or redesign architecture. Human GUI execution and
+judgment for Manual E2E remain Human-only.
 
-An explicitly authorized upper-tier causal scope still requires a bounded
-semantic mission and observable acceptance, an independent semantic oracle,
-relevant producing owners and interfaces, required verification, exclusions,
-and safety limits. Anticipated file and symbol paths are guidance rather than
-an exhaustive mutation allowlist only for that expressly authorized scope.
-After independently reproducing a failure against the authorized Base and
-identifying its earliest incorrect producing owner, the agent may make the
-smallest causally necessary first-owner correction and directly affected
-source, tests, fixtures, and expected values across newly reached paths
-without another per-file approval. Report the new paths, owners, and causal
-reason. Keep exact Base FAIL, neighboring controls, corrected PASS, and
-required contract-preserving regression, parity, and full-suite verification.
+The Issue defines the approved change, bounded semantic mission, observable
+acceptance, independent semantic oracle, relevant owners and interfaces,
+required verification, behavior to preserve, exclusions, and safety limits.
+Anticipated file and symbol paths are guidance, not an exhaustive mutation
+allowlist. Respect explicit hard path restrictions. The implementer may edit
+source, tests, fixtures, snapshots and expected values, official samples,
+documentation, and generated artifacts directly necessary for the approved
+change, including newly reached paths and processing layers. Change normative
+specifications only to reflect the approved specification; use existing
+generation procedures for generated artifacts. Required outputs of an existing
+authorized generation command and the minimum supporting code changes needed
+to generate or type-check those outputs may cross anticipated paths, subject
+to the approved specification, public API, dependency, quality-gate and
+explicit restriction boundaries. No additional per-file approval is required
+within this authority.
 
-An unrelated historical test path qualifies only when the authorized repair
-itself made an existing assertion or fixture stale and the corrected
-expectation is independently established from the semantic oracle. Never
-skip, relax, waive, or weaken a check, or add a production bypass to make a
-failure disappear.
+For a Bug, independently reproduce the failure against the authorized Base,
+identify its earliest incorrect producing owner, and make the smallest
+causally necessary first-owner correction and directly affected regression
+changes. Preserve exact Base FAIL, neighboring controls, corrected PASS,
+and required contract-preserving regression, parity, and full-suite
+verification. For an approved feature or specification change, establish the
+new expected behavior independently from the approved specification and use
+it to justify the necessary implementation and follow-through changes. A
+historical assertion or fixture may change only where the approved change
+makes it stale and the new expectation follows from that independent oracle.
+Never skip, relax, waive, or weaken a check, delete coverage to manufacture
+PASS, or add a production bypass to make a failure disappear.
 
-A new feature or mission, unresolved oracle or product decision, material
-owner/interface/API/architecture/dependency redesign, Human-only GUI proof,
-unsafe or unowned checkout, unexpected drift, exceeding an authorized closed
-exploration ceiling, or actual process/resource risk requires a safe
-checkpoint and BLOCKED. Crossing an anticipated path boundary inside the same
-authorized semantic mission is not by itself a stop condition for the
-expressly authorized upper-tier scope. The lower-tier default retains strict
-Issue-specific writable-path and owner limits.
+Crossing an anticipated path boundary or increasing the file count is not
+itself a stop condition or a reason to divide the Issue. For an unexpected
+additional change, briefly record the newly reached paths and rationale in
+the current Issue before proceeding; this is evidence, not a per-file approval
+request. Record actual changes in ordinary PR evidence. Do not require an
+exhaustive advance or retrospective per-file ledger or a new quality gate.
+
+For a newly discovered failure, compare fresh authoritative main with the
+work candidate, recording the exact revisions and evidence. Distinguish:
+
+- A regression introduced by the current work: establish the earliest
+  incorrect producing owner and causal evidence, make the smallest in-scope
+  repair and add applicable regression verification and nearby controls.
+- A failure whose minimum repair is necessary for approved acceptance:
+  establish the causal evidence and first incorrect owner; repair it within
+  the approved specification, public API, dependency, quality-gate and
+  explicit restriction boundaries, with applicable regression verification
+  and controls. If it is an independent necessary prerequisite, separate it
+  into its own Issue and handle it under an eligible authorized contract.
+- An unrelated pre-existing defect that does not impede acceptance: check for
+  duplicates, record it in a separate Issue under applicable Issue-authoring
+  authority, and continue the original work. Do not fix it in the candidate.
+
+For the first two cases, record unexpected additional paths and reasons in
+the Issue before proceeding. No individual Human approval is required for
+these bounded corrections. Preserve the approved specification, public API,
+dependencies, quality gates and explicit restrictions. Reverify the repaired
+candidate using the independent oracle. If classification or an independent
+oracle cannot be established, preserve evidence and return the unresolved
+contract decision rather than guessing.
+
+A new feature or mission outside the approved scope, unresolved oracle or
+product decision, unapproved UX/compatibility/acceptance change, material
+owner/interface/API/architecture/dependency redesign, violation of an explicit
+hard restriction, Human-only GUI proof, unsafe or unowned checkout, unexpected
+drift, conflicting authority, exceeding an authorized closed exploration
+ceiling, or actual process/resource risk requires a safe checkpoint and
+BLOCKED. Return material choices to the authorized contract owner. Existing
+explicit Issue restrictions remain binding until that owner reconciles them
+under the contract decision and re-audit rules. This ordinary authority does
+not authorize autonomous conformance discovery.
 
 ## Autonomous conformance discovery and repair — explicit Issue-body opt-in
 
-Autonomous conformance is a separately authorized **implementation** mode, not a read-only evaluator audit or a separate checkout/metadata mechanism. An upper-tier agent can be selected without invoking this mode. The following settled oracle, matrix, budgets and stop conditions remain authoritative.
+Autonomous conformance is a separately authorized **implementation** mode, not a read-only evaluator audit or a separate checkout/metadata mechanism. Ordinary implementation authority does not invoke this mode. The following settled oracle, matrix, budgets and stop conditions remain authoritative.
 
 
 The current implementation Issue body must contain the explicit field
@@ -216,12 +269,12 @@ One Issue may cover multiple in-scope defects; do not automatically create a
 separate Bug Issue for each family.
 
 Keep edits and tests within the Issue's authorized semantic mission,
-owners/interfaces and verification boundary. Only a Human-authorized upper-tier
-implementer may also follow the first-owner and causally stale
-regression path exception above; a newly discovered file/producer within the
-unchanged mission is not by itself a material scope expansion. Lower-tier
-agents retain strict Issue-specific writable boundaries. Do not change the
-product specification speculatively, redesign architecture, broaden the matrix,
+owners/interfaces, explicit restrictions, and verification boundary. Apply
+the ordinary bounded semantic-scope and first-owner repair rules above;
+a newly discovered necessary file or producer within the unchanged mission
+is not by itself a material scope expansion. The explicit exploration matrix,
+limits, and exclusions still apply. Do not change the product specification
+speculatively, redesign architecture, broaden the matrix,
 use external resources, or claim a Human-only GUI result. If the semantic
 mission/owner/interface contract materially changes, preserve a safe checkpoint
 and return the decision to the selected contract owner. Record each distinct family, test seed,
@@ -234,9 +287,8 @@ Task worktree, with the required local verification, independent review,
 protected PR/CI, and Human Manual E2E requirements. It does not use the
 read-only audit's fixed-SHA boundary, reservations, or final checkout proof.
 Manual E2E remains Human-only. This mode does not authorize a different
-executor or review route. Apply the current mode and its exception boundaries;
-any separately permitted change of executor requires explicit Human
-authorization.
+executor or review assignment. Follow the current authorized assignment and
+its boundaries; do not infer new authority from this mode.
 
 <a id="existing-chat-direct-execution-exceptions"></a>
 

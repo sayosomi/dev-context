@@ -19,12 +19,14 @@ Historical comments may contain legacy SAY identifiers. Treat them only as histo
 
 ## Assignment and decision authority
 
-Work uses its current explicitly authorized execution and review assignments.
-This Context defines requirements, not executor selection. Loading it,
-finding a tool, a Ready label, or a past pilot does not change who owns an
-active assignment or authorize a fallback. Keep the established route and
-any expressly approved exception while they apply. Reconcile unavailable or
-conflicting assignments before proceeding; no duplicate execution.
+Work follows the currently authorized execution and independent review
+assignments. This Context defines executor-neutral requirements, not executor
+selection or agent-specific operating settings. Keep agent-specific modes,
+delegation settings, launch parameters, environment preferences, usage limits,
+and autonomous progression in the controlling external instructions rather
+than duplicating them here. Loading Context, tool discovery, a Ready label,
+or past trials do not authorize a new assignment or fallback. Reconcile live
+or uncertain assignments before proceeding; no duplicate execution.
 
 The Human owns product, UX, semantic, scope and acceptance choices,
 authorizations and Manual E2E. The assigned contract owner resolves what
@@ -32,32 +34,36 @@ follows uniquely from fresh authority and returns only real decisions to the
 Human. Follow [contract decisions](./CONTRACT-DECISIONS.md),
 [re-audit](./CONTRACT-REAUDIT.md) and concurrent-write rules. Before
 implementation, confirm authorization, Issue body and material comments,
-dependencies, writable scope, verification and safe checkout. Ready is not
-permission to start or to broaden scope.
+dependencies, semantic scope and explicit restrictions, verification and safe
+checkout. Ready is not permission to start or to broaden scope.
 
 <a id="native-cutover-readiness-and-pilot"></a>
 
-### Evidence before changing an execution route
+<a id="evidence-before-changing-an-execution-route"></a>
 
-A proposed policy cannot authorize its own integration or activation.
-Require trusted policy integration and read-back, representative actual
-evidence for the capabilities the new route requires, and explicit Human
-approval before changing the route. A trial does not itself grant authority
-or count as the required independent review under a different route.
-Preserve pilot records and distinguish observed, simulated, and untested
-cases. Keep active assignments and still-valid evidence; reconcile individual
-Issue requirements before requesting replacement work. Do not invalidate
-history, switch settings, or remove existing follow-up channels by inference.
-See [review-route evidence](https://github.com/sayosomi/dev-context/issues/388).
+### Evidence and assignment changes
+
+A proposed policy cannot authorize its own integration or activation. Follow
+trusted current authority, including explicit Human approval for a material
+change to the authorized assignment policy. Verify actual Task-specific
+capabilities and access; do not infer capability or authority from a
+historical trial, a simulation, or a tool name. Preserve existing assignments
+and still-valid independent evidence; reconcile Issue-specific requirements
+before replacing an assignment. Do not change settings or infer a fallback.
+Within an already authorized assignment policy, do not impose a separate
+agent-specific pilot or activation gate. Preserve historical trial and
+activation records, distinguishing observed, simulated and untested cases.
 
 <a id="optional-native-implementation-delegation"></a>
 
 ### Authorization to hand off implementation
 
-An implementation handoff needs separate authorization and readiness
-evidence for the assigned route. Neither an authorized review route nor an
-implementation trial grants it. See [safe implementation handoff](./IMPLEMENTATION.md#selective-native-implementation)
-and [implementation-handoff evidence](https://github.com/sayosomi/dev-context/issues/390).
+An implementation handoff must fall within the current authorized assignment
+and delegation policy. No additional per-handoff Human approval or
+agent-specific pilot is required within that authority. Review authority alone
+is not implementation authority. Verify actual Task-specific capability,
+access and exclusive ownership under [safe implementation handoff](./IMPLEMENTATION.md#selective-native-implementation);
+stop if these cannot be established.
 
 ## Evaluator audit evidence
 
@@ -101,19 +107,27 @@ Open Work Issueには、内容を表す `type:` ラベルを**原則ちょうど
 
 ### Bounded implementation Issue scope
 
-A product implementation Issue defines a bounded semantic mission and
-observable acceptance, an independent oracle, relevant producing owners and
-interfaces, required verification, writable paths, exclusions, and safety
-limits. The current product [AGENTS.md](https://github.com/sayosomi/nuinuiCAD/blob/main/AGENTS.md)
+A product implementation Issue defines a bounded semantic mission, the
+approved specification or behavior change, observable acceptance, an
+independent oracle, relevant producing owners and interfaces, required
+verification, behavior to preserve, exclusions, and safety limits. The current
+product [AGENTS.md](https://github.com/sayosomi/nuinuiCAD/blob/main/AGENTS.md)
 also applies. [IMPLEMENTATION.md](./IMPLEMENTATION.md) owns the implementation
-rules; do not use an agent's model choice to infer authority.
+rules and stop conditions.
 
-Lower-tier implementation is the default and retains strict Issue-specific
-writable paths and owner boundaries. A Human may explicitly authorize an
-existing bounded upper-tier causal-repair scope; [IMPLEMENTATION.md](./IMPLEMENTATION.md)
-defines the first-owner correction boundary and its stop conditions. Never
-infer that authorization from a prompt, self-report, or Issue wording. An
-upper-tier choice does not authorize autonomous conformance discovery.
+Anticipated files and symbols are guidance, not an exhaustive mutation
+allowlist. Specify a hard path restriction only where the Issue needs one.
+Authority follows the approved mission and responsibilities, not the
+implementer's model, tier, or the number of affected files. Necessary
+implementation and verification follow-through within the approved mission
+does not require per-file approval or a new Issue. Apply the generation,
+type-check, newly discovered failure classification, and prior Issue-recording
+rules in [IMPLEMENTATION.md](./IMPLEMENTATION.md#implementation-responsibility-and-bounded-causal-repair).
+This does not authorize new semantics, new responsibilities, or autonomous
+conformance discovery. Existing explicit restrictions remain binding until
+reconciled by the [authorized contract owner](#development-mode-and-ownership)
+under [contract decisions](./CONTRACT-DECISIONS.md) and
+[re-audit](./CONTRACT-REAUDIT.md).
 
 Autonomous conformance discovery and repair requires the exact Issue-body
 field **Autonomous conformance discovery and repair: authorized** plus the
@@ -200,17 +214,21 @@ design or whether the next slice may start, or is needed to continue safely.
 In the Issue body record why that boundary is needed, the question and scope
 to review, what already-authorized work a PASS allows to continue, and when
 a FAIL requires stopping. Keep all existing scope, oracle, authority,
-conflict, and safety stop conditions. A PASS does not approve new scope or
-writable paths. Reviewers may divide their investigation, but the verdict must
-cover the full review target at the exact pushed HEAD.
+conflict, and safety stop conditions. A PASS does not expand authority or
+waive explicit restrictions. Reviewers may divide their investigation, but
+the verdict must cover the full review target at the exact pushed HEAD.
+Judge the actual diff against the authorized mission, responsibilities,
+exclusions, explicit restrictions, and independent oracle, not merely an
+anticipated path list. Confirm that changed expectations follow the approved
+contract and that unaffected behavior and required verification are preserved.
 
 Request and record each applicable independent review in the same PR
 conversation: exact pushed HEAD, PASS or FAIL, and blocking findings count and
 details. If the approved contract explicitly requires a pre-PR checkpoint,
 preserve that exception and use the Issue as the review record; proactively
 check it for the exact verdict. A checkpoint PASS does not pass a later HEAD.
-Apply the independent review rules below, including their activation and
-evidence requirements.
+Apply the independent review and evidence requirements below, including
+applicable product-owned quality-gate conditions.
 
 **Integration Boundary (protected merge).** Normally integrate only the final
 coherent state of the same PR. Integrate earlier only if the next work
