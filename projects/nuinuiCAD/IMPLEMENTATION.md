@@ -67,6 +67,89 @@ Preserve an actual live conflicting operation; old metadata alone is not a
 general gate for new implementation. Never clear a generation, process, or
 legacy record to make work appear idle.
 
+## Selective native implementation
+
+Follow the [separate implementation delegation gate](./ISSUES.md#optional-native-implementation-delegation).
+Neither this procedure nor available tools authorize an implementation,
+change the selected contract owner, or broaden the current bounded repair
+rule. Keep a well-scoped eligible Issue with the parent when its work is
+small, the transfer or verification cost outweighs the benefit, or causal
+investigation, authority, acceptance, or the writable scope is unresolved.
+Delegation is an option for a sizable, bounded, authorized `contract:ready`
+product Issue with independent oracles, not a remedy for an unclear contract.
+
+### Admission and exclusive assignment
+
+- Keep one active implementation per repository and at most one active
+  native implementation child. Confirm the actor and task state, that no
+  other executor is live, and that the child can use the authorized cloud
+  Task worktree and existing topic branch. Check actual environment access,
+  origin, branch, exact starting commit, authoritative main and the approved
+  Base, and the clean or explicitly authorized dirty state. Use ordinary
+  new-Task admission for initial branch creation, not a new checkout or
+  branch on each handoff. Shared tools do not prove checkout access or
+  isolation. Do not use the Human Mac without explicit permission.
+- Give the assigned implementer the live Issue and policy refs, full pinned
+  Base and starting SHA, environment/worktree/branch identity, bounded
+  writable paths and non-goals, known checkpoints, independent acceptance
+  oracles, verification and stop conditions. Implementation context may
+  be supplied; it is not stronger than GitHub and actual code. No external
+  or further agent delegation. Suspend parent edits, mutable-candidate
+  tests, branch changes and pushes against that checkout during assignment.
+- The implementer owns scoped edits, focused local verification and commit
+  and push only to the authorized topic branch. Return exact SHA, changed
+  paths, check commands and results (including failures and omissions),
+  checkout/branch state, and remaining blockers. Slices stay on the same
+  Draft PR. The child does not change the contract, Issue labels or
+  dependencies, policy, PR/CI orchestration, review verdicts, integration,
+  closure, or Human E2E. Contract/owner/allowlist drift or a material
+  choice requires preserving a safe checkpoint and returning to the parent
+  first. Only the parent reconciles fresh authority and obtains a Human
+  decision when it is genuinely required.
+
+### Handoff and safe recovery
+
+Before accepting handoff, independently confirm the actual pushed SHA,
+writable-path diff, test evidence, worktree/branch state and all unresolved
+changes. Unknown tests are not PASS. Stop if launch is unavailable,
+communication is lost, the prior executor is still active or unknown,
+the push is partial or unconfirmed, or ownership/worktree state conflicts.
+Preserve evidence, read back the exact remote branch and local state, and
+confirm the old executor stopped before transferring control. No duplicate
+execution, destructive reset, force/rewrite, stash as recovery default,
+guessed completion, or silent external fallback. Never invent a second task
+to satisfy launch restrictions. A parent may explicitly resume the same
+authorized work only after this reconciliation and a safe exclusive handoff.
+
+Keep independent reviewers distinct from implementers and parent self-checks.
+Use the current collective coverage and cumulative/delta/limited-omission
+rules, CI coverage and protected merge, not child reports as proof of
+independent review. For an in-scope blocker, send the fix back to the
+implementation role where safe under the same admission and ownership
+checks, preserving the history and the new exact-pair review requirement.
+Never self-review to recover from missing reviewer capability.
+
+### Readiness pilot and evidence
+
+Once the policy is integrated under the existing trusted development route,
+obtain explicit Human approval for a real bounded authorized Ready Issue
+and its existing safe checkout. Actually launch one child, verify source
+retrieval, scoped edits, focused tests, commit/push and exact handoff, and
+reconcile the parent read-back. If single launch is unavailable, record
+BLOCKED; do not schedule artificial parallel work. Verify interruption or
+uncertain-transfer handling without breaking permissions or inducing a
+product failure. Demonstrate distinct native review only if separately
+authorized by its policy, and verify actual scoped fixes/delta review when
+available. A pilot cannot substitute for formal review or CI. Record
+failed/unconfirmed cases, which negative controls were simulated, and what
+remains untested; any required unproven capability keeps readiness gated.
+
+Where a fair comparison is possible, record parent context/log load,
+elapsed time, handoff effort, reviewer findings/rework, and available quota
+measurements against direct execution. Explicitly mark missing measurements.
+Do not guarantee savings, quality improvement, or access. Do not purchase
+quota, reset it, operate an external fallback, or change settings.
+
 ## Implementation responsibility and bounded causal repair
 
 Lower-tier implementation is the default. A Human may explicitly authorize

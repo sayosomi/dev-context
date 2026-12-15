@@ -31,9 +31,10 @@ repository itself.
 - **`Development Mode: DOT_NATIVE`** requires an explicit Human selection
   after the [cutover readiness gate](#native-cutover-readiness-and-pilot).
   The parent Dot owns investigation, UX and contract authoring, re-audit,
-  implementation, local verification, PR/CI, review orchestration, scoped
-  repairs, protected merge and Issue management. Native reviewers own
-  independent blocking review only. Do not delegate work to Chat,
+  implementation responsibility, PR/CI, review orchestration, protected merge
+  and Issue management. Direct implementation is the default; optional
+  delegation requires the [separate implementation delegation gate](#optional-native-implementation-delegation).
+  Native reviewers own independent blocking review only. Do not delegate work to Chat,
   Codex, Work or Muse, use an ordinary proxy handoff, review your own
   implementation, or buy/reset quota. Dispatch or capability failure does
   not authorize a fallback. Ask the Human for an explicit route decision
@@ -90,6 +91,39 @@ still-valid exact-revision evidence, resolve ownership and pending requests
 without duplicate dispatch, and do not bulk invalidate or rewrite history.
 This change does not remove Discord, external proxies or CI/Human
 notifications; cleanup requires separate authorization after proven cutover.
+
+### Optional native implementation delegation
+
+Default to direct parent implementation. After DOT_NATIVE has been separately
+activated, the Human may also explicitly activate selective native
+implementation delegation, only after the delegation policy is integrated
+and read back and its own readiness pilot is complete. Either activation
+alone is insufficient for normal delegated implementation. The parent
+selects between direct work and eligible native implementation under
+[selective native implementation](./IMPLEMENTATION.md#selective-native-implementation),
+not by defaulting every task to delegation.
+
+The parent keeps investigation, contract decisions and re-audit, Issue
+writes, orchestration, PR/CI, independent review coordination, protected merge
+and closure. A native implementer owns only the authorized implementation
+and handoff, never its independent blocking review. Native reviewers remain
+distinct, start with `fork_turns: none`, retrieve their own authority, and post
+and read back their own exact-pair verdicts under the current independent
+review policy. Select the number by actual coverage, not by implementation
+assignment. Do not replace a missing verdict with the implementer's check or
+parent aggregation. The current CI, protected-merge, and Human E2E gates
+remain unchanged.
+
+This opt-in is not part of the native review cutover readiness gate above.
+It does not alter CHAT, its explicit review exceptions, the formal route
+during a pilot, or the dev-context self-development lifecycle. A separately
+Human-authorized pilot may test this implementation lane after policy
+integration while CHAT remains formal; neither the pilot nor a candidate
+rule activates the lane. Record measured results and unresolved capability
+in the governing Issue. Keep normal delegation disabled if the required
+evidence is incomplete. Only the Human activates the optional lane after
+verified readiness; suggest only a targeted change to the current user-edited
+instruction, keeping unrelated settings untouched.
 
 ## Evaluator audit evidence
 
