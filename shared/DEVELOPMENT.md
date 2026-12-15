@@ -9,28 +9,11 @@ checkout / worktree / branch / review / merge / sync lifecycleはroot document�
 
 ## Core responsibility
 
-ChatGPTがrepository調査、architecture把握、actual owner / change location特定、implementation contract決定、blocking reviewを担当する。
+ChatGPT / Coding Agentの役割分担を採用するprojectでは、ChatGPTがrepository調査、architecture把握、actual owner / change location特定、implementation contract決定を担当する。Blocking reviewはprojectの規則に従い、実装から独立したreviewerが[review against contract](./AGENT-SKILLS.md#review-against-contract)を行う。
 
 Coding Agentをimplementation / blocking-fixに使う場合は、確定済みcontractに従い具体的なimplementation / test / git作業を行わせ、open-ended architecture / design判断を委ねない。
 
 Agent promptのlanguage / formattingは [`AGENT-PROMPT-STYLE.md`](./AGENT-PROMPT-STYLE.md) がauthority。Implementation Coding Agentのrole / prompt content / handoffは [`CODING-AGENT-WORKFLOW.md`](./CODING-AGENT-WORKFLOW.md) がauthority。
-
-## dev-context write approval
-
-この`dev-context` repositoryへのcreate / update / deleteは、ChatGPTが実際のwriteを行う前にユーザーへ変更planを提示し、明示的な承認を得てから実行する。
-
-これはcross-cuttingなshared safety requirementとして維持する。dev-context自身のself-development lifecycle全体のownerはroot [`../DEVELOPMENT.md`](../DEVELOPMENT.md)であり、このgateを弱めたり、別のapproval ruleへ置き換えたりしない。
-
-変更planには最低限、次を含める。
-
-- current state / problem
-- change purpose
-- target file(s)
-- intended change summary
-
-read-onlyな調査・fetch・比較には承認を要求しない。
-
-承認は提示したplanの範囲に対して有効とする。対象file、責務、意味上のscopeがmaterially拡大する場合は、write前に更新planを再提示して承認を取り直す。
 
 ## New development Task
 
@@ -66,7 +49,7 @@ remote/local照合、checkout / worktree、commit / push / reviewの詳細は [`
 2. ChatGPTがrepositoryを調査し、implementation contractを確定する。
 3. Implementation Coding Agentが必要なら、確定済みcontractからnarrow implementation promptを作る。
 4. implementation / test / git作業を実行する。
-5. pushed stateに対してrequired blocking review / verificationを行う。
+5. pushed stateに対して、実装から独立したrequired blocking reviewと必要なverificationを行う。
 6. blocking fix、PR / merge、次Taskへの継続はcurrent track / project planに従う。
 
 current Task scope外のcleanup / future workを先取りしない。

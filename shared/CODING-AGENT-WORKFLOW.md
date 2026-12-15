@@ -17,7 +17,6 @@ ChatGPTが担当する。
 - actual owner / change locationの特定
 - implementation contract決定
 - implementation prompt completenessの判定
-- blocking review
 - ChatGPTで実行できる調査・設計・管理作業
 
 ChatGPTで実行できる調査・設計・管理作業をimplementation Coding Agentへ回さない。
@@ -178,7 +177,7 @@ existing IssueがあるTaskはそのIssueを再利用するが、management upda
 - settled scopeをsilently broadenしてはならない。current contractに明示的に含まれないunrelated refactoring、cleanup、dependency addition / change、architecture change、product / design change、future-work implementationを行わない。これらはcurrent contractが明示的にauthorizeした場合に限り許可される。
 - 実行中に、settled contractが許可していないmaterialなdesign choice、architecture change、dependency change、またはscope expansionが必要になった場合は、Coding Agentは独自判断せず`BLOCKED`として報告する。
 - settled contractを満たすために必要なnarrowなimplementation-side diagnosisとfixはCoding Agentのworkに含まれ、これを禁止事項と解釈しない。
-- implementation後はChatGPTがrequired blocking review / verificationを行う。
+- implementation後は実装と独立したreviewerが[required blocking review](./AGENT-SKILLS.md#review-against-contract)を行う。実際のpushed stateと必要なverificationを確認し、適用されるproject-specific要件を維持する。
 - blocking issueのfixはcurrent planに従う。Coding Agentへproduct redesignを委ねない。
 - commit / push / branch / review ruleは [`GIT-WORKFLOW.md`](./GIT-WORKFLOW.md) を参照する。
 

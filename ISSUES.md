@@ -51,18 +51,12 @@ dev-context documentが`/Users/yosomi/Code/nuinuiCAD`などexternal repository�
 
 すべてのrepository documentを毎回読む必要はない。owner documentのloading ruleとcurrent Taskの責務に必要な範囲を読む。
 
-## Issue creation approval
+## Issue creation
 
-ChatGPTが新しいdev-context GitHub Issueを作成する前に、HumanへIssue plan / draftを提示し、明示的な承認を得る。plan / draftには最低限、次を含める。
-
-- problem / motivation
-- proposed scope
-- intended contract direction
-- related or overlapping Issues
-- proposed priority
-- unresolved Human decisions
-
-read-only investigationには承認を要しない。調査でfollow-up Workの候補を見つけても、それだけではIssue作成をauthorizeしない。Humanの「起票して」など、提示したscopeに対する明示的な指示がある場合に限り、そのscopeで作成する。
+Within authorized task scope, create the Issue when a distinct Work needs
+tracking. Record its problem, scope and direction, overlap with existing
+Issues, priority, and unresolved decisions. Do not use authoring or a
+candidate follow-up to authorize unrelated work or repository changes.
 
 ## Issue Authoring boundary
 
@@ -71,12 +65,10 @@ Issue Authoringはrepository implementationではない。Authoring中は次を�
 - `/Users/yosomi/Code/dev-context-dev` でimplementationを開始しない
 - implementation topic branchを開始しない
 - repository fileを変更しない
-- contractが`contract:ready`になっただけでimplementationを開始しない
+- Authoringからimplementationへ移る前に、下記のfresh-start確認を行う（Readyだけで権限や安全を推定しない）
 - implementation PRを作成しない
 
-Issue Authoringではread-onlyなrepository / GitHub investigationだけを行ってよい。
-
-`/Users/yosomi/Code/dev-context-dev` はimplementationに使う既存checkoutである。Issue Authoringのためにcheckoutを切り替えず、implementation開始時は [root `DEVELOPMENT.md`](./DEVELOPMENT.md) の通常のGit branch workflowに従う。
+Issue Authoringではrepositoryに対してread-onlyで調査し、関係するIssue本文とevidenceを管理する。実装へ移る場合だけ [root `DEVELOPMENT.md`](./DEVELOPMENT.md) の通常のGit branch workflowを適用する。
 
 ## Contract state labels
 
@@ -120,7 +112,7 @@ required prerequisite、external capability、またはupstream decisionが利�
 
 ## Ask Human only for real decision branches
 
-current authorityから一意に決まるdetailは、mechanicalなA/B質問にせず、ChatGPTがcurrent contractへ反映する。
+current authorityから一意に決まるdetailは、mechanicalなA/B質問にせず、current contractへ反映する。
 
 Humanへ判断を求めるのは、authorityをfreshに確認しても複数の合理的な選択肢が残り、その選択が次のいずれかをmaterially変える場合に限る。
 
@@ -198,7 +190,7 @@ labelとIssue本文の意味を食い違わせない。
 
 ## Implementation-start re-audit
 
-`contract:ready`はimplementation開始の十分条件ではない。implementation開始直前に、freshなcurrent stateで次を再確認する。
+`contract:ready`は実行可能な契約を表す。authorized Taskに含まれる実装は、開始直前に次のfreshな確認を済ませて進める。別の定型承認は要求しない。
 
 - latest remote authority
 - current semantic owner
@@ -206,11 +198,11 @@ labelとIssue本文の意味を食い違わせない。
 - related merged PRs
 - dependencies
 - acceptance oracle
-- intended implementation route
+- authorized task scope and safe, non-conflicting execution state
 
 fact driftがscope、semantics、acceptanceを一意に保つ場合はReadyのままrefreshしてよい。新しいmaterialなcontract choiceが生じたらimplementationを開始せず`contract:pending`へ戻す。executable contractを妨げるprerequisiteが失われたら`contract:blocked`へ戻す。
 
-dev-contextのimplementation startとは、[root `DEVELOPMENT.md`](./DEVELOPMENT.md) に従って既存の `/Users/yosomi/Code/dev-context-dev` checkoutのclean stateとremoteを確認し、freshに検証した `origin/main` から通常のtopic branchを作成することを指す。
+実装は [root `DEVELOPMENT.md`](./DEVELOPMENT.md) のcheckout保護とGit safetyに従い、freshに検証したremote mainから通常のtopic branchで行う。
 
 Issue Authoringからimplementationを開始する場合も、Authoringのread-only boundaryを越える前にこのre-auditを完了する。
 
@@ -224,7 +216,7 @@ dev-context自身のgovernanceを変えるIssueは、自分のcontract assumptio
 - loading rules
 - source-of-truth hierarchy
 - owner / responsibility routing
-- approval / review / PR lifecycle
+- task authorization, independent review and PR lifecycle
 - Issue contract semantics
 - checkout reuse / worktree governance
 
@@ -235,7 +227,7 @@ merge前に、次を比較する。
 3. original Issue contract
 4. materially affected related Issues
 
-「implementation now says so」だけでoriginal contractを黙って置き換えない。新しいgovernanceを適用するとmaterialなcontract decisionが発生し、それがoriginal Issueで承認されていなかった場合は、merge前にHumanへ戻す。
+変更自身をそのreview・統合の権限にせず、信頼できる変更前の規範で判断する。original contractを黙って置き換えず、元のTask範囲を超えるmaterialなdecisionが必要ならHumanへ戻す。
 
 governance、loading、authorityの変更がmergeされた後は、新しいruleにmaterially影響される既存open Issueだけをtargeted auditする。すべてのIssueを機械的にrewriteしない。
 
@@ -267,7 +259,7 @@ Issueをcloseする前に、fresh stateで次を確認する。
 - required self-modification re-auditが完了している
 - unresolved blockerまたは誤って残ったfollow-up scopeがない
 
-独立したfollow-up Workは、通常のIssue creation approval ruleに従ってnew Issueへ切り出してよい。closed Issueにfinal contract labelをhistoryとして残すことは許容する。
+独立したfollow-up Workは、authorized scope内で[Issue creation](#issue-creation)に従って切り出してよい。closed Issueにfinal contract labelをhistoryとして残すことは許容する。
 
 ## Priority
 
@@ -297,6 +289,6 @@ nuinuiCAD-specificなcheckout / audit routingやHuman Manual E2E classification�
 
 ## Maintenance boundary
 
-この documentはGitHub Issueのauthoring、contract、re-audit、PR relationship、completionだけをownerする。既存checkoutの再利用、standard clone boundary、merge/read-back/sync lifecycle、Human repository-file write approval gateの詳細は [root `DEVELOPMENT.md`](./DEVELOPMENT.md) とshared ownerに残す。
+この documentはGitHub Issueのauthoring、contract、re-audit、PR relationship、completionだけをownerする。既存checkoutの再利用、standard clone boundary、merge/read-back/sync lifecycleの詳細は [root `DEVELOPMENT.md`](./DEVELOPMENT.md) とshared ownerに残す。
 
 current TaskのSHA、branch、progress、temporary implementation planをこのdurable documentへ書き込まない。
