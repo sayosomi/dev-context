@@ -15,7 +15,7 @@ ChatGPTが一時的なhandoff / checkpoint packetをgenerate、refresh、また�
 `review-against-contract`
 
 実装後の blocking review 用 skill。
-ChatGPTはimplementation後およびblocking fix後に、required blocking reviewをこのprocedureに従って行う。
+実装に関与していないreviewerがimplementation後およびblocking fix後のrequired blocking reviewをこのprocedureに従って行う。実際にpushした状態を確認し、project固有のreview要件を維持する。
 
 source of truth:
 

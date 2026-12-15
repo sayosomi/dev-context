@@ -12,7 +12,6 @@ sayosomi/dev-context 自身が変更対象のrepositoryである場合、この 
 再利用可能なshared mechanicsは既存のownerへrouteする。
 
 - remote / local verification、Git safety、commit、push、pushed-state reviewの詳細: [shared/GIT-WORKFLOW.md](./shared/GIT-WORKFLOW.md)
-- cross-cuttingなHuman write approval gate: [shared/DEVELOPMENT.md](./shared/DEVELOPMENT.md) とこの document のself-development適用
 - project-specific policy: [`projects/<project>/README.md`](./projects/nuinuiCAD/README.md) とそこからrouteされるowner document
 
 root READMEはoverview / routerであり、詳細なself-development workflowのownerではない。
@@ -59,58 +58,15 @@ durable policy documentへcurrent taskのSHA、branch、checkpoint、progress、
 
 dev-context documentがsayosomi/nuinuiCADなどexternal repositoryのimplemented factを扱う場合、その事実は対象external repositoryでfreshに確認する。dev-contextをexternal repositoryのimplementation authorityとして扱わない。
 
-## Human write approval gate
-
-既存のdev-context write gateをself-development lifecycleへ適用する。[shared/DEVELOPMENT.md](./shared/DEVELOPMENT.md) のgateはcross-cuttingなshared safety requirementであり、別の弱いgateや競合するapproval ruleを作らない。
-
-ChatGPTがdev-context repository fileのcreate / update / deleteを行う前に、Human-approved planを得る。そのplanには最低限、次を含める。
-
-- current state / problem
-- change purpose
-- target files
-- intended change summary
-
-read-only investigationはapproval不要である。approvalは提示したscopeにだけ適用される。target file、responsibility、またはsemantic scopeをmaterially拡大する場合は、write前に更新planを提示して再承認を得る。
-
-## Self-development execution routing
-
-dev-context self-developmentでは、ChatGPTがrepository mutation前のinitial investigationとcomplexity assessmentをownerする。ChatGPTはproposed change scopeとexecution routeをHumanへrecommendし、Humanにtechnical complexityの判断を単独で委ねない。assessmentには少なくとも次を含める。
-
-- affected filesとsemantic owner
-- semantic scope
-- cross-document consistency requirements
-- executable-behavior impact
-- validation requirements
-- edit sizeとdependency surface
-- omissionまたはincorrect direct editingのrisk
-
-Humanはrecommendationを明示的にoverrideできる。override後も選択したroute固有のsafety gate、Human write-approval gate、freshness、review、merge、fail-closed ruleは維持する。
-
-### Luna route
-
-source code、shell helper、test、generated executable behavior、またはその他のprogram behaviorを変更する場合はLunaをdefaultにする。non-code documentation / policy changeでも、multi-owner / multi-file consistency、broad lifecycle change、またはsubstantial omission riskがあり、direct GitHub editingにmeaningful riskがある場合はLunaをrecommendする。dev-context self-developmentではLunaがdefault implementation Coding Agentである。
-
-Luna implementation runは、implementationに必要なterminal work、validation、Git operationsを自らownerする。terminal commandであることだけを理由に、そのworkをHumanへbounceしない。
-
-### Human terminal route
-
-repository file editが不要で、terminal commandを実行して結果を返すだけで完了するtaskはHumanへrouteする。standaloneなread-only audit、context audit / sync / transition operation、その他のlocal command-only taskが含まれる。このruleはactiveなLuna implementation runに必要なterminal workのownerをHumanへ移さない。
-
-### ChatGPT GitHub direct-edit route
-
-ChatGPTがscope narrow、remote repository stateだけで安全に実行・検証可能、local build / test / runtime validation不要、かつconsistency / omission riskがlowとassessmentしたlightweight non-coding repository changeは、ChatGPTがGitHub toolsで直接実行してよい。typo / wording correction、obvious link / routing correction、broader semanticsを変更しないsmall Markdown clarificationなどが例である。
-
-このrouteはdirect `main` editを許可しない。Human write-approval gateを維持し、approval後も `fresh authoritative remote state -> fresh topic branch -> GitHub-tool edit / commit -> pushed-state review -> PR -> required verification -> merge -> authoritative GitHub read-back` の順序を使う。GitHub-direct routeのedit自体は `/Users/yosomi/Code/dev-context-dev` を使わず、standard cloneでも行わない。
-
 ## Checkout and worktree boundary
 
 `/Users/yosomi/Code/dev-context` はproduction / cache / toolbox cloneであり、tracked-file editsには使わない。read-only referenceと、merge後に `main` をfast-forward syncする用途で維持する。
 
-`/Users/yosomi/Code/dev-context-dev` は既存のdev-context development checkoutであり、local implementationに再利用する。新しいTaskごとのcloneやworktreeを作らず、既存checkoutを物理削除しない。
+Macの既存local環境で実装する場合は、development checkout `/Users/yosomi/Code/dev-context-dev` を再利用し、Taskごとにclone/worktreeを作ったり既存checkoutを削除したりしない。このMac checkoutを使わない実行方法にも、同じremote/branch・差分・安全確認を適用するが、このパスの存在を前提にしない。
 
 各repositoryでは一度に一つのimplementationを進める。新しいTaskを開始する前に、先行Taskの実装とPRが完了し、merge後のauthoritative `main` をread back済みであることを通常のGit / GitHub状態から確認する。Humanが明示的に中止したTaskの変更やbranchは保持する。未完了の先行Taskがあれば新しいTaskを開始しない。同一Taskの継続は既存branch上でshared Git safetyに従う。
 
-新しいTaskでは通常のGitで実際のrepository、`origin`、current branch、working-tree statusを確認する。`git rev-parse --show-toplevel` と `git remote get-url origin` でcheckoutが `/Users/yosomi/Code/dev-context-dev`、remoteが `sayosomi/dev-context` であることを確かめ、`git status --short` がcleanであることを確認する。`git branch --show-current` で実際のbranchを把握したうえで `git fetch origin --prune` を実行し、`origin/main` がfresh remote `main` を指すこと、target topic branchがlocal / remoteに既に存在しないことを確認する。条件が合えば、次のように `origin/main` からbranchを作る。
+上記Mac checkoutで新しいTaskを実行する場合は、通常のGitで実際のrepository、`origin`、current branch、working-tree statusを確認する。`git rev-parse --show-toplevel` と `git remote get-url origin` でcheckoutが `/Users/yosomi/Code/dev-context-dev`、remoteが `sayosomi/dev-context` であることを確かめ、`git status --short` がcleanであることを確認する。`git branch --show-current` で実際のbranchを把握したうえで `git fetch origin --prune` を実行し、`origin/main` がfresh remote `main` を指すこと、target topic branchがlocal / remoteに既に存在しないことを確認する。条件が合えば、次のように `origin/main` からbranchを作る。
 
 ```text
 git switch -c <topic-branch> origin/main
@@ -120,30 +76,29 @@ git switch -c <topic-branch> origin/main
 
 ## Development lifecycle
 
-dev-context self-developmentのnormal lifecycleは、まずfresh remote mainとapproved task contractを確認し、ChatGPTがinitial investigation / complexity assessmentを行ってrouteをrecommendする。その後Human write approvalと、必要ならHumanのexplicit overrideを受け、選択したrouteでexecutionする。
+Confirm the fresh authoritative remote state, a settled Issue contract, task
+scope, required verification, and the ability to do the work safely. Use a
+topic branch from verified remote main, preserve unrelated changes, make and
+verify only the scoped change, then commit and push it. Direct edits to main
+are not part of this lifecycle. Follow the existing Git safety rules rather
+than recovering by reset, overwrite or forced updates.
 
-```text
-fresh remote main
-  -> ChatGPT scope / complexity assessment
-  -> route recommendation to Human
-  -> approved task contract and optional explicit override
-  -> selected route
-       Luna/local:
-         existing dev-context development checkout
-           -> inspect clean state and origin -> fetch and verify origin/main
-           -> create topic branch from origin/main -> edit -> validation
-           -> commit -> push
-           -> pushed-state blocking review -> PR -> required verification
-           -> merge -> authoritative GitHub read-back
-       Human terminal:
-         terminal-only operation -> return results
-       ChatGPT GitHub direct-edit:
-         fresh authoritative remote state -> fresh topic branch
-           -> GitHub-tool edit / commit -> pushed-state review -> PR
-           -> required verification -> merge -> authoritative GitHub read-back
-```
+An independent reviewer who did not implement the change performs the
+[blocking review against contract](./shared/AGENT-SKILLS.md#review-against-contract)
+on the exact pushed candidate. Resolve blocking findings before opening the
+ordinary PR. Run applicable required verification, including PR checks, and
+merge only after those checks and independent review of the final pushed
+candidate pass. Then read back authoritative main and perform applicable
+standard-clone sync. Do not bypass
+repository protections or substitute implementer self-review for the
+independent verdict. Governance changes use trusted pre-change authority and
+the [self-modification audit](./ISSUES.md#self-modification-re-audit).
 
-source-code / executable changesはLuna routeをdefaultとし、complexなdocumentation / policy changeもassessmentに応じてLunaへrouteする。Markdown-onlyであることだけを理由にlocal safety lifecycleを省略しない。GitHub-direct routeはlightweight non-coding changeの明示的例外だが、direct `main` editをnormal pathにしない。このtaskではemergency bypassを定義しない。
+Ordinary actions within the authorized Task and settled scope do not need
+separate approval steps. Stop the affected work for unsafe state, conflicting
+authority, a material decision that cannot be resolved from current authority,
+or a change outside the authorized scope. These rules do not change separate
+project or environment safety requirements.
 
 ## Validation
 
@@ -158,7 +113,7 @@ validationは変更したresponsibilityに合わせる。universalなsingle suit
 
 merge後は、最初にauthoritative GitHub `main`をread backし、意図した変更が含まれることを確認する。その後にだけstandard local cloneを同期する。
 
-After independent review, required CI, and merge, first read back authoritative GitHub `main` and verify it contains the intended change. Then update the standard clone `/Users/yosomi/Code/dev-context` with ordinary Git. The executor checks that it is the expected repository, clean, and on local `main`; fetches with `git fetch origin --prune`; verifies fetched `origin/main` matches the verified remote `main` and local `main` is an ancestor; and runs `git merge --ff-only origin/main`. Finally verify `HEAD` equals `origin/main` and the checkout is clean. On divergence, dirty state, or any mismatch, stop and preserve the checkout. Human terminal execution is a fallback only when the executor lacks local access; sync is not a blanket Human task.
+After independent review, required CI, and merge, first read back authoritative GitHub `main` and verify it contains the intended change. Then update the standard clone `/Users/yosomi/Code/dev-context` with ordinary Git. The executor checks that it is the expected repository, clean, and on local `main`; fetches with `git fetch origin --prune`; verifies fetched `origin/main` matches the verified remote `main` and local `main` is an ancestor; and runs `git merge --ff-only origin/main`. Finally verify `HEAD` equals `origin/main` and the checkout is clean. On divergence, dirty state, or any mismatch, stop and preserve the checkout. If this clone is not accessible, report the pending sync; absence of local access does not invalidate authoritative remote read-back or authorize a different person’s checkout.
 
 ## Ownership boundaries
 
