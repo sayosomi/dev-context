@@ -85,10 +85,11 @@ than recovering by reset, overwrite or forced updates.
 
 An independent reviewer who did not implement the change performs the
 [blocking review against contract](./shared/AGENT-SKILLS.md#review-against-contract)
-on the exact pushed candidate. Resolve blocking findings and obtain applicable
-review evidence for the final candidate. Use the ordinary PR and merge flow
-only once the required review and verification have passed; then read back
-authoritative main and perform applicable standard-clone sync. Do not bypass
+on the exact pushed candidate. Resolve blocking findings before opening the
+ordinary PR. Run applicable required verification, including PR checks, and
+merge only after those checks and independent review of the final pushed
+candidate pass. Then read back authoritative main and perform applicable
+standard-clone sync. Do not bypass
 repository protections or substitute implementer self-review for the
 independent verdict. Governance changes use trusted pre-change authority and
 the [self-modification audit](./ISSUES.md#self-modification-re-audit).
