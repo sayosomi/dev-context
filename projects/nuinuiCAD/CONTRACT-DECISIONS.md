@@ -94,6 +94,33 @@ architecture、host lifecycle、production transport、compatibility、migration
 Readyにしない。Issue authoring用mockはproduction codeから分離した比較用artifactであり、
 production implementationやdurable specificationではない。
 
+## Conditional authorization within a settled contract
+
+仕様・実行責務・受入が確定していれば、最初のtechnical investigationや
+admission testと、結果に応じた後続production implementation / verificationを
+同じbounded contractで承認してよい。全ての内部mechanismを開始前に選定する
+必要はない。contractには承認済みsemantics / UX、scope、producing owners /
+interfaces、独立oracle、非対象・明示制限、必要なverification、material stopを
+記録する。次の条件を実行前に定める。
+
+- **Positive:** 何を実際に観測・検証するか、どの期待値・identity・authorityと
+  一致すべきか、その成立がどの既承認の後続作業を解放するか。admission PASSは
+  製品受入PASSでも、未承認の責務・作業への許可でもない。
+- **Negative / unknown:** 失敗・不足・未観測のどれかと期待値との差を記録し、
+  該当経路を停止または隔離する。未確認をPASSにせず、既証拠を保存する。
+  独立して承認済み・実行可能な経路は妨げない。
+
+通常の実装上の発見や既定条件の成立は、責務・oracle・検証条件を変えない限り、
+新たなHuman判断またはcontract ownerによる同じ調査の再実施を要しない。
+反対に、semantics / UX / scope / acceptance、実質的な責務・公開API・
+architecture・dependency、明示制限、独立oracleまたは必須verificationを
+変える必要があれば、該当経路を止めて承認済みcontract ownerに返す。
+既存の明示的なcheckpointは、承認済みcontract ownerが個別再監査で
+整合させるまで有効。新契約と対象を絞った既存契約のrefreshに適用し、
+実装担当が一律に既存条件やlabelを変更してはならない。
+実行時の手順は[IMPLEMENTATION.md](./IMPLEMENTATION.md#evidence-driven-continuation)、
+再監査の境界は[CONTRACT-REAUDIT.md](./CONTRACT-REAUDIT.md#freshness-check-vs-material-contract-re-audit)に従う。
+
 ## Ready contract refresh vs Pending
 
 `contract:ready`は「current repositoryのfile名やimplementation pathが永久に固定された」という意味ではない。通常実装では想定file / symbolはguidanceであり、承認済み仕様・責務に直接必要なpathの発見やfile数の増加だけでは再契約・追加承認・Issue分割を要しない。[IMPLEMENTATION.md](./IMPLEMENTATION.md#implementation-responsibility-and-bounded-causal-repair)の権限・停止条件、想定外の追加pathと理由の事前Issue記録に従う。個別承認の追加gateにはしない。
