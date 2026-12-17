@@ -5,9 +5,9 @@ description: Generate copy/paste-ready terminal commands and shell scripts for a
 
 # Human Terminal Instructions
 
-Use this skill whenever ChatGPT generates terminal commands or shell scripts for a Human to copy/paste and execute.
+Use this skill when the current task authorizes your role to prepare terminal commands or shell scripts for a Human to copy/paste and execute.
 
-This skill governs command presentation and execution safety. It does not override project-specific repository, worktree, branch, task, or mutation policy.
+This skill governs command presentation and execution safety. It does not override project-specific repository, worktree, branch, task, or mutation policy. It does not authorize starting work, delegating work, or waiving a quality gate.
 
 ## Default Human environment
 
@@ -81,7 +81,7 @@ For a meaningful failure boundary:
 - state the concrete reason before terminating the child execution boundary or skipping mutation;
 - when there is an expected and actual value, print both;
 - when useful, state what mutation was not performed because the command stopped;
-- make the message actionable enough that the Human can report the exact blocker back to ChatGPT.
+- make the message actionable enough that the Human can report the exact blocker to the authorized role coordinating the task.
 
 Avoid bare forms such as:
 

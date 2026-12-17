@@ -1,14 +1,14 @@
 # Shared Agent Skills
 
-この文書は、ChatGPT-owned proceduresのactivation routeとshared blocking-review procedureをownerする。Coding Agentのgeneric skill discovery / selectionはnative harnessとcurrent task / repository instructionsに従う。この文書はimplementation skill registryではない。
+この文書は、現在のtaskで承認されている担当が、実際の作業に応じて利用する共通手順のactivation routeとshared blocking-review procedureをownerする。Coding Agentのgeneric skill discovery / selectionはnative harnessとcurrent task / repository instructionsに従う。この文書はimplementation skill registryではない。
 
-Skill instructionsはparent task、project固有の`AGENTS.md`、task contract、repository固有のplan / instructionsを上書きしない。
+Skill instructionsはparent task、project固有の`AGENTS.md`、task contract、repository固有のplan / instructionsを上書きしない。スキルは着手・委任・品質ゲート免除を承認しない。
 
 ## Work Packet
 
 `work-packet`（[`skills/work-packet/SKILL.md`](./skills/work-packet/SKILL.md)）
 
-ChatGPTが一時的なhandoff / checkpoint packetをgenerate、refresh、またはvalidateするときに使用する。共通semanticsとpacket内容はlinked skillがownerし、project固有のauthority / state modelは各project ownerへrouteする。
+現在のtaskで承認済みの担当が、一時的なhandoff / checkpoint packetをgenerate、refresh、またはvalidateするときに使用する。共通semanticsとpacket内容はlinked skillがownerし、project固有のauthority / state modelは各project ownerへrouteする。
 
 ## Review Against Contract
 
@@ -54,4 +54,4 @@ blocking issue 修正後はその修正と直接影響範囲を確認し、「�
 
 ## Human terminal instructions
 
-ChatGPTがHumanにcopy/pasteして実行してもらうterminal command / shell scriptを生成するときは、[`human-terminal-instructions`](./skills/human-terminal-instructions/SKILL.md)を読み、適用する。
+現在のtaskで承認済みの担当が、Humanにcopy/pasteして実行してもらうterminal command / shell scriptを生成するときは、[`human-terminal-instructions`](./skills/human-terminal-instructions/SKILL.md)を読み、適用する。
