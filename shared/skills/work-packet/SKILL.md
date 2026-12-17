@@ -1,13 +1,13 @@
 ---
 name: work-packet
-description: Generate, refresh, or validate authority-safe temporary handoff packets for ChatGPT/coordinator-style recipients, Coding Agents/implementation recipients, and Humans while preserving verified facts, explicit unknowns, and safe stop points.
+description: Generate, refresh, or validate authority-safe temporary handoff packets for authorized coordination or implementation recipients, or Humans while preserving verified facts, explicit unknowns, and safe stop points.
 ---
 
 # Work packet
 
 ## Purpose and boundary
 
-Use this skill only to **generate**, **refresh**, or **validate** a work packet. A packet is a temporary context carrier, not a source of truth. It references current authority and carries the smallest useful current handoff; it does not replace the authority it cites.
+Use this skill only when the current task authorizes your role and you are **generating**, **refreshing**, or **validating** a work packet. A packet is a temporary context carrier, not a source of truth. It references current authority and carries the smallest useful current handoff; it does not replace the authority it cites or authorize starting work, delegating work, or waiving a quality gate.
 
 The shared skill owns only project-independent packet semantics. It must remain read-only with respect to the external state it describes and must not use mutation to make a packet complete.
 
@@ -83,7 +83,7 @@ The `Next atomic operation` field names exactly one operation. Do not combine al
 
 ## Recipient-specific behavior
 
-### Coding Agent / implementation recipient
+### Implementation recipient
 
 - Optimize context efficiency by replacing repeated policy prose with current authority references.
 - Center the settled executable contract, exact applicable state, scope and non-goals, evidence, blocker, next operation, and stop condition.
@@ -92,7 +92,7 @@ The `Next atomic operation` field names exactly one operation. Do not combine al
 
 The `>=40%` reduction requirement belongs only to the generic forward-evaluation fixture in `references/evals.md`.
 
-### ChatGPT / coordinator-style recipient
+### Coordination recipient
 
 - Remove repeated history while preserving judgment-relevant background, authority, ambiguity, routing facts, and the next decision boundary.
 - Do not guess the next owner when current authority does not establish it.
@@ -125,4 +125,4 @@ For `validate`, check:
 - absence of work selection, send/resume, implementation, merge, PR creation, or external-write instructions;
 - safe, authorized, and applicable Human actions when present.
 
-Use the fixtures and measurement in `references/evals.md`. Stop immediately on stale or conflicting evidence, missing authority, ambiguous ownership, an unsafe or unauthorized operation, or a request outside `generate`, `refresh`, and `validate`. Return the packet and the unresolved issue; do not repair external state.
+Use the fixtures and measurement in `references/evals.md`. Stop immediately on stale or conflicting evidence, missing authority, ambiguous ownership, an unsafe or unauthorized operation, or a request outside `generate`, `refresh`, and `validate`. Return the packet and the unresolved issue to the caller; do not repair external state.
