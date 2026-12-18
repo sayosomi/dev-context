@@ -202,7 +202,7 @@ Issue bodyはcurrent meaningだけを持ち、obsoleteなcontract historyは積�
 
 起票、依存変更、分割・移管、状態更新の同一checkpointで、最新のIssue body / material comments、関連Issue / PR、authoritative main、native dependencyを照合し、必要な本文・関係・exactly-one state labelを整合させる。既存のfreshness / concurrent-write guardと権限を維持する。変更後はGitHubから本文、依存関係の向きと対象、状態labelを再取得して確認する。先行Issueのprotected merge / authoritative main read-back、E2E結果、failure triage、prerequisite resolutionでは、そのnative Blocking関係とcurrent Issue bodyを使って影響先を特定し、次節の個別再監査を行う。
 
-使用中のconnectorがnative dependencyの取得・更新に対応していない場合は、対象Issueと依存先を明示したGitHub CLI / REST API操作をHumanに提示し、実行結果とGitHub read-backを求める。操作不能・未実行・未確認・不一致の場合は該当関係とcheckpointの未完了を記録する。コマンドの提示や本文の記載だけを登録済み・検証済みと扱わない。依存関係を確認できないことから根拠なくReadyへ変更したり、既存の実装開始・review・CI・merge gateを緩和したりしない。
+native dependencyの取得・更新は、操作をサポートするconnectorを優先する。connectorに必要な機能がない場合は、既に認証され、対象repositoryで必要な権限と現在の作業承認を持つ担当Dotが、標準のGitHub CLI / REST APIで取得・更新してよい。操作前に対象repository、依存するIssueと先行Issueそれぞれの一意なID、Blocked byの向き、current contract上の必須性と既存関係、追加・削除の承認範囲を照合し、操作後はGitHubで関係・向き・本文・状態labelを再取得して確認する。認証・権限が不明、操作が拒否・失敗、read-backが不能・不一致の場合は別のcredentialや経路で拒否を迂回せず停止し、該当関係とcheckpointの未完了を記録する。必要な場合だけ、対象Issueと依存先を明示したCLI / REST API操作をHumanに提示し、実行結果とGitHub read-backを求める。コマンドの提示や本文の記載だけを登録済み・検証済みと扱わず、未確認を根拠にReadyへ変更したり、既存の実装開始・review・CI・merge gateを緩和したりしない。
 
 #### 必須依存先の状態判定
 
