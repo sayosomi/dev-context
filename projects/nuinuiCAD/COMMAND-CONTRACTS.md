@@ -71,4 +71,4 @@ menu / Ribbon / shortcut / button用にcommand business logicを複製しない�
 
 command contract策定時はlatest remote repositoryのcurrent manifest、registered command ID、menu contribution、current surface implementationを確認する。
 
-ReadyなIssueの実装前提が別Taskのmergeで変わった場合は、[`ISSUES.md`](./ISSUES.md) と [`CONTRACT-DECISIONS.md`](./CONTRACT-DECISIONS.md) に従ってlatest repositoryを再確認する。既決定のsurface semanticsを変えず一意にrefreshできるなら`contract:ready`を維持し、product / UX decisionが必要なら`contract:pending`へ戻す。
+ReadyなIssueの実装前提が別Taskのmergeで変わった場合は、[`ISSUES.md`](./ISSUES.md) と [`CONTRACT-DECISIONS.md`](./CONTRACT-DECISIONS.md) に従ってlatest repositoryを再確認する。既決定のsurface semanticsを変えず一意にrefreshできるなら`contract:ready`を維持し、product / UX decisionが必要なら該当範囲を保留し、理由・判断先・再開条件を記録する。状態は[ISSUES.mdのReady後の規則](./ISSUES.md#github-native-issue-state-labels)に従う。
