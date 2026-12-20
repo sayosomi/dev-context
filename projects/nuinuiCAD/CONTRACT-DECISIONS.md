@@ -128,14 +128,14 @@ architecture・dependency、明示制限、独立oracleまたは必須verificati
 
 `contract:ready`は「current repositoryのfile名やimplementation pathが永久に固定された」という意味ではない。通常実装では想定file / symbolはguidanceであり、承認済み仕様・責務に直接必要なpathの発見やfile数の増加だけでは再契約・追加承認・Issue分割を要しない。[IMPLEMENTATION.md](./IMPLEMENTATION.md#implementation-responsibility-and-bounded-causal-repair)の権限・停止条件、想定外の追加pathと理由の事前Issue記録に従う。個別承認の追加gateにはしない。
 
-既存Issueの明示的なfile制限を実装担当が黙って無効にしてはならない。承認済みcontract ownerは個別再監査で、旧式の想定一覧と意図されたhard restrictionを区別する。承認済みsemantics / scope / acceptanceと実質的な制限を保ったまま一意に更新できる場合だけReadyを維持する。実質的な制限の変更や判断が必要なら通常のdecision ruleに従う。
+既存Issueの明示的なfile制限を実装担当が黙って無効にしてはならない。承認済みcontract ownerは個別再監査で、旧式の想定一覧と意図されたhard restrictionを区別する。承認済みsemantics / scope / acceptanceと実質的な制限を保ったまま一意に更新できる場合だけ、判断のために保留せずrefreshしてよい。実質的な制限の変更や判断が必要なら通常のdecision ruleに従う。
 
 latest repositoryに合わせてcontractを更新するときは、次で判定する。
 
 > 既に確定したuser-facing semantics / scope / acceptanceを変えずに、latest authorityからcontractを一意にrefreshできるか？
 
 - **YES:** `contract:ready`を維持したままcurrent fact / implementation pathをrefreshする。
-- **NO:** 複数の合理的なproduct / UX / scope / compatibility / acceptance選択肢が生じるなら`contract:pending`へ戻す。
+- **NO:** 複数の合理的なproduct / UX / scope / compatibility / acceptance選択肢が生じるなら該当範囲を保留し、判断先・理由・再開条件を記録する。状態は[ISSUES.mdのReady後の規則](./ISSUES.md#github-native-issue-state-labels)に従う。
 - **実行不能なprerequisite:** viableな選択肢以前に必要なfoundation / capabilityが存在せずcontractを完成できないなら`contract:blocked`。
 
 `Ready`のままrefreshしてよい代表例:
@@ -145,7 +145,7 @@ latest repositoryに合わせてcontractを更新するときは、次で判定�
 - 別Taskのmergeで内部data flowが変わったが、既決定のproduct semanticsを保つ追従方法が一意
 - broad Issueをcurrent repository ownershipに沿うimplementation sliceへ再配置したが、product scope / acceptance自体は変えていない
 
-`contract:pending`へ戻す代表例:
+実質的な判断のために該当範囲を保留する代表例:
 
 - latest repositoryを踏まえると2つ以上の合理的なuser-facing behaviorが成立する
 - compatibility / migration / scope / acceptanceを選び直す必要がある
@@ -191,7 +191,7 @@ same Issue内のimplementation sliceは、適用されるscoped local verificati
 
 original Issueを完了させた後でも延期可能な追加feature / cleanup / acceptanceは通常new Issue。
 
-新しいproduct decisionを避けるためだけにIssueを分割しない。original acceptanceに必要なdecisionならcurrent contractを`Pending`へ戻して解決する。
+新しいproduct decisionを避けるためだけにIssueを分割しない。original acceptanceに必要なdecisionなら同じIssueで該当範囲を保留して解決し、元の受入を維持する。
 
 ### Short decision tree
 
@@ -252,7 +252,7 @@ normative specとactual codeが食い違っただけでは、specをcodeに合�
 
 - spec = A、code = B、Aをsupersedeする新しいauthoritative decisionなし → code側のbugとして扱う。
 - old spec = A、より新しいauthoritative product decision = B、code = B → staleなspecをBへ更新する。
-- spec = A、code = B、どちらがintendedかcurrent authorityから一意に確定できない → `contract:pending`としてproduct decisionを確認する。
+- spec = A、code = B、どちらがintendedかcurrent authorityから一意に確定できない → product decisionを確認する。必要な範囲を保留し、状態は[ISSUES.mdの状態規則](./ISSUES.md#github-native-issue-state-labels)に従う。
 
 actual implementationを調べる質問と、normative behaviorを決める質問を分ける。
 

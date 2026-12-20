@@ -50,7 +50,7 @@ canonical ownerの再利用、availability projection、fail-closed behavior、e
 context-menu presenceはproduct / UX contractの一部として扱う。
 
 - current authoritative product rule、または同じsurfaceで確立済みの一貫したpatternから値が一意に決まるなら、ChatGPTが`Context menu: ...`または`None`をcontractへ直接記録してよい。
-- context menuへ出す / 出さないの両方が合理的なUX choiceとして残るなら、 [`CONTRACT-DECISIONS.md`](./CONTRACT-DECISIONS.md) に従い`contract:pending`としてユーザー判断を取る。
+- context menuへ出す / 出さないの両方が合理的なUX choiceとして残るなら、 [`CONTRACT-DECISIONS.md`](./CONTRACT-DECISIONS.md) に従いユーザー判断を取る。状態と保留は[ISSUES.mdの状態規則](./ISSUES.md#github-native-issue-state-labels)に従う。
 - 「Paletteに出るからcontext menuにも出す」「実装できるから出す」は決定理由にしない。
 
 ### Source target semantics
@@ -71,4 +71,4 @@ menu / Ribbon / shortcut / button用にcommand business logicを複製しない�
 
 command contract策定時はlatest remote repositoryのcurrent manifest、registered command ID、menu contribution、current surface implementationを確認する。
 
-ReadyなIssueの実装前提が別Taskのmergeで変わった場合は、[`ISSUES.md`](./ISSUES.md) と [`CONTRACT-DECISIONS.md`](./CONTRACT-DECISIONS.md) に従ってlatest repositoryを再確認する。既決定のsurface semanticsを変えず一意にrefreshできるなら`contract:ready`を維持し、product / UX decisionが必要なら`contract:pending`へ戻す。
+ReadyなIssueの実装前提が別Taskのmergeで変わった場合は、[`ISSUES.md`](./ISSUES.md) と [`CONTRACT-DECISIONS.md`](./CONTRACT-DECISIONS.md) に従ってlatest repositoryを再確認する。既決定のsurface semanticsを変えず一意にrefreshできるなら`contract:ready`を維持し、product / UX decisionが必要なら該当範囲を保留し、理由・判断先・再開条件を記録する。状態は[ISSUES.mdのReady後の規則](./ISSUES.md#github-native-issue-state-labels)に従う。
