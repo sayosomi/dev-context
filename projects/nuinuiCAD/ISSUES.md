@@ -175,7 +175,7 @@ GitHub Issueの `open` は未完了Work、`closed` はfull acceptanceを独立�
 Open Work Issueには次の状態labelを**必ずちょうど1つ**付け、current Issue body / evidenceと一致させる。常設Inbox（具体的な実装・調査Workではない受付用Issue）は対象外。`type:` labelは独立して維持する。`active`を作業状態labelとして使わない。
 
 - `contract:pending`: 一度もReadyになっておらず、investigation、contract、acceptance、またはHumanが決めるべき選択が未完了。
-- `contract:ready`: current authority、scope、dependencies、verification routeを確認済みで、implementation前のfresh re-auditが可能。
+- `contract:ready`: 通常はcurrent authority、scope、dependencies、verification routeを確認済みで、implementation前のfresh re-auditが可能。一度ReadyになったWorkの判断待ちなどでは、下記の規則で現在のlabelもReadyとし、該当範囲を明示的に保留する。label自体は実装許可ではない。
 - `contract:blocked`: 必須prerequisiteまたはexternal capabilityがなく、executable contractを確定できない。単なる実装待ちはblockedではない。
 - `e2e:deferred`: 必要な実装・独立review・CI・mergeが完了し、残るacceptanceがRequired Human Manual E2Eのみの状態。実施待ち、実施中、再開、途中停止、環境・実行上のBLOCKED、および必要なE2E closure checkpoint待ちを含む。追加実装や未確定contractが残る場合は付けない。このlabelはE2Eの実行中か否か、PASS/FAIL/BLOCKEDの判定、close許可を表さない。
 
@@ -190,7 +190,7 @@ Open Work Issueには次の状態labelを**必ずちょうど1つ**付け、curr
 
 起票・contract確定・個別re-audit・implementation / review / CIのcheckpoint・merge前後のE2E待ち・開始・再開・中断・結果・E2Eからのimplementation復帰・completionで、担当者はcurrent stateを判定する。起票時は未確定ならPending、確定済みならReadyとし、必須prerequisiteがない場合はBlocked。merge前はE2Eの実施・保留・環境/setup BLOCKEDの有無にかかわらずcurrent contract state labelを維持し、契約が有効な限りReadyとする。merge後にRequired Human Manual E2Eだけが残る場合はIssueをopenのままcontract labelを外し、Deferredへ変更する。merge後のE2Eの開始・再開・中断・環境/setup BLOCKEDでは、他のacceptanceが残らない限りDeferredを維持する。複数Issueのcampaignでもsource Issueごとのacceptance・evidenceで判定し、campaign全体の進捗から一律に変更しない。product failure candidateはtriageし、confirmed product FAIL等で修正や契約再検討が必要になれば、下記のReady後の規則に従い、必要な実装・調査を再開する。E2Eの分類・実施時期・保留モード・判定・closureは引き続き[`MANUAL-E2E.md`](./MANUAL-E2E.md)等の現行ownerに従う。
 
-**Ready後の規則。** 一度ReadyになったIssueをPendingに戻さない。承認済み受入の不具合やreview / CI失敗は同じIssueで是正し、元の受入・制限・必須検証を弱めない。未決の実質的な判断で進めない場合は、該当範囲を止め、理由・判断先・再開条件をIssueに記録する。必須prerequisiteまたはexternal capabilityが欠ける場合は既存のBlocked規則を適用する。それ以外の判断待ちはReadyの履歴を維持し、保留を明記して未承認の範囲を実装しない。Deferredから製品対応が必要になった場合も、同じ規則でReady（必要なら判断待ちを明記）またはBlockedへ移行する。現行の必須受入が未達ならDoneにしない。独立した別原因・別の成果は、関連リンクと本当に必須の依存を持つ別Issueへ分ける。元の受入を黙って外さず、元の受入がすべて完了したら別件だけを理由に保留せずDoneにする。
+**Ready後の規則。** 一度ReadyになったIssueをPendingに戻さない。承認済み受入の不具合やreview / CI失敗は同じIssueで是正し、元の受入・制限・必須検証を弱めない。未決の実質的な判断で進めない場合は、該当範囲を止め、理由・判断先・再開条件をIssueに記録する。必須prerequisiteまたはexternal capabilityが欠ける場合は既存のBlocked規則を適用する。一度Readyになったopen Workは、必須の実行前提が欠けるBlocked、または残る受入がRequired Human Manual E2EだけのDeferredに該当しない限り、現在のlabelを `contract:ready` とする。判断待ちはそのlabelで該当範囲の保留を明記し、判断が解決しfresh re-auditで既存の実装開始条件を満たすまで、保留範囲を実装しない。Blockedの前提が解消された場合も、別の必須前提が欠けず、Required Human Manual E2Eだけの状態でもなければReadyへ戻す。独立した判断が残るならReadyのままその範囲を保留する。Deferredから製品対応が必要になった場合も同じ規則で判定する。現行の必須受入が未達ならDoneにしない。独立した別原因・別の成果は、関連リンクと本当に必須の依存を持つ別Issueへ分ける。元の受入を黙って外さず、元の受入がすべて完了したら別件だけを理由に保留せずDoneにする。
 
 各checkpointの完了前に、freshなIssue body / comments / labelsと関連evidenceを確認し、必要ならbodyと状態labelを同じcheckpointで更新する。古い状態labelは外し、無関係なlabelと履歴を保持する。write後はGitHubから再取得し、意図したstateと状態labelのexactly-one（対象外を除く）を確認する。更新不能・不一致なら未完了として報告し、根拠不十分なReady / Deferredを付けない。完了またはHuman判断による対応不要終了は既存のclose条件と理由に従う。Closed Issueの履歴labelの一括整理は要求しない。
 

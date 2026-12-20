@@ -50,7 +50,7 @@ canonical ownerの再利用、availability projection、fail-closed behavior、e
 context-menu presenceはproduct / UX contractの一部として扱う。
 
 - current authoritative product rule、または同じsurfaceで確立済みの一貫したpatternから値が一意に決まるなら、ChatGPTが`Context menu: ...`または`None`をcontractへ直接記録してよい。
-- context menuへ出す / 出さないの両方が合理的なUX choiceとして残るなら、 [`CONTRACT-DECISIONS.md`](./CONTRACT-DECISIONS.md) に従い`contract:pending`としてユーザー判断を取る。
+- context menuへ出す / 出さないの両方が合理的なUX choiceとして残るなら、 [`CONTRACT-DECISIONS.md`](./CONTRACT-DECISIONS.md) に従いユーザー判断を取る。状態と保留は[ISSUES.mdの状態規則](./ISSUES.md#github-native-issue-state-labels)に従う。
 - 「Paletteに出るからcontext menuにも出す」「実装できるから出す」は決定理由にしない。
 
 ### Source target semantics

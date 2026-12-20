@@ -252,7 +252,7 @@ normative specとactual codeが食い違っただけでは、specをcodeに合�
 
 - spec = A、code = B、Aをsupersedeする新しいauthoritative decisionなし → code側のbugとして扱う。
 - old spec = A、より新しいauthoritative product decision = B、code = B → staleなspecをBへ更新する。
-- spec = A、code = B、どちらがintendedかcurrent authorityから一意に確定できない → `contract:pending`としてproduct decisionを確認する。
+- spec = A、code = B、どちらがintendedかcurrent authorityから一意に確定できない → product decisionを確認する。必要な範囲を保留し、状態は[ISSUES.mdの状態規則](./ISSUES.md#github-native-issue-state-labels)に従う。
 
 actual implementationを調べる質問と、normative behaviorを決める質問を分ける。
 
