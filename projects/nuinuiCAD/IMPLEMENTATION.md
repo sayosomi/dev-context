@@ -195,6 +195,9 @@ work candidate, recording the exact revisions and evidence. Distinguish:
   explicit restriction boundaries, with applicable regression verification
   and controls. If it is an independent necessary prerequisite, separate it
   into its own Issue and handle it under an eligible authorized contract.
+  For repairs needed to pass the current PR's review or CI, follow the
+  [same-PR repair rule](./ISSUES.md#review-and-ci-repairs-in-the-same-pr)
+  instead of splitting the repair as a prerequisite.
 - An unrelated pre-existing defect that does not impede acceptance: check for
   duplicates, record it in a separate Issue under applicable Issue-authoring
   authority, and continue the original work. Do not fix it in the candidate.

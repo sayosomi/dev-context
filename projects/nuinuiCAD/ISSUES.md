@@ -196,6 +196,10 @@ Open Work Issueには次の状態labelを**必ずちょうど1つ**付け、curr
 
 Issue bodyはcurrent meaningだけを持ち、obsoleteなcontract historyは積み重ねない。Close前にlatest remote repository / main、Issue bodyとcomments、[review evidence required by the merge policy](#review-ci-and-protected-merge)、protected CI / verification、必要なHuman Manual E2Eをfreshに再確認する。Required Manual E2Eが残るIssueをcloseしない。
 
+#### Review and CI repairs in the same PR
+
+現在のPRのレビュー・CIを通すために直す必要がある失敗は、原因を切り分けたうえで、同じIssue・同じPRで是正する。既存テストのフレーキーな挙動やテストハーネスの欠陥に原因があっても、その失敗を理由に別Issue・別PRを作ったり、先行マージを要求したりしない。原因・再現・検証は同じPRに記録し、既存の合格条件や必須検証を緩めない。今回のPRのレビュー・CIを解決する作業とは独立して、別の製品挙動や別の成果を直す必要が確認された場合だけ、元の受入を外さず、関連リンク付きの別Issueにする。
+
 #### GitHub native Issue Dependencies の登録・維持
 
 他Issueの未解決の必須prerequisiteを理由に `contract:blocked` とする場合、current Issue bodyに依存先と必要な成果を具体的に記載し、GitHub native Issue Dependenciesの **Blocked by** を必ず登録する。依存するIssueがBlocked by側、先行Issueがその逆向きのBlocking側となる。登録前に実際の既存関係を確認し、同一関係を重複登録しない。単なる関連・参照・実装順序・将来の条件付きsliceを必須依存に変換しない。独立して開始できるcurrent executable scopeを、後続sliceだけに必要な関係で一律にブロックしない。外部capability等、他Issueではない必須前提でBlockedとなる場合は具体的な理由を本文に明記し、架空の依存先を作らない。
