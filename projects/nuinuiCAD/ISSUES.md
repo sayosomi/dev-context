@@ -192,11 +192,13 @@ Open Work Issueには次の状態labelを**必ずちょうど1つ**付け、curr
 
 **Ready後の規則。** 一度ReadyになったIssueをPendingに戻さない。承認済み受入の不具合やreview / CI失敗は同じIssueで是正し、元の受入・制限・必須検証を弱めない。未決の実質的な判断で進めない場合は、該当範囲を止め、理由・判断先・再開条件をIssueに記録する。必須prerequisiteまたはexternal capabilityが欠ける場合は既存のBlocked規則を適用する。一度Readyになったopen Workは、必須の実行前提が欠けるBlocked、または残る受入がRequired Human Manual E2EだけのDeferredに該当しない限り、現在のlabelを `contract:ready` とする。判断待ちはそのlabelで該当範囲の保留を明記し、判断が解決しfresh re-auditで既存の実装開始条件を満たすまで、保留範囲を実装しない。Blockedの前提が解消された場合も、別の必須前提が欠けず、Required Human Manual E2Eだけの状態でもなければReadyへ戻す。独立した判断が残るならReadyのままその範囲を保留する。Deferredから製品対応が必要になった場合も同じ規則で判定する。現行の必須受入が未達ならDoneにしない。独立した別原因・別の成果は、関連リンクと本当に必須の依存を持つ別Issueへ分ける。元の受入を黙って外さず、元の受入がすべて完了したら別件だけを理由に保留せずDoneにする。
 
-**レビュー・CIで見つかった失敗と別Issueの境界。** 現在のPRのレビュー・CIを通すために直す必要がある失敗は、原因を切り分けたうえで、同じIssue・同じPRで是正する。既存テストのフレーキーな挙動やテストハーネスの欠陥に原因があっても、その失敗を理由に別Issue・別PRを作ったり、先行マージを要求したりしない。原因・再現・検証は同じPRに記録し、既存の合格条件や必須検証を緩めない。今回のPRのレビュー・CIを解決する作業とは独立して、別の製品挙動や別の成果を直す必要が確認された場合だけ、元の受入を外さず、関連リンク付きの別Issueにする。
-
 各checkpointの完了前に、freshなIssue body / comments / labelsと関連evidenceを確認し、必要ならbodyと状態labelを同じcheckpointで更新する。古い状態labelは外し、無関係なlabelと履歴を保持する。write後はGitHubから再取得し、意図したstateと状態labelのexactly-one（対象外を除く）を確認する。更新不能・不一致なら未完了として報告し、根拠不十分なReady / Deferredを付けない。完了またはHuman判断による対応不要終了は既存のclose条件と理由に従う。Closed Issueの履歴labelの一括整理は要求しない。
 
 Issue bodyはcurrent meaningだけを持ち、obsoleteなcontract historyは積み重ねない。Close前にlatest remote repository / main、Issue bodyとcomments、[review evidence required by the merge policy](#review-ci-and-protected-merge)、protected CI / verification、必要なHuman Manual E2Eをfreshに再確認する。Required Manual E2Eが残るIssueをcloseしない。
+
+#### Review and CI repairs in the same PR
+
+現在のPRのレビュー・CIを通すために直す必要がある失敗は、原因を切り分けたうえで、同じIssue・同じPRで是正する。既存テストのフレーキーな挙動やテストハーネスの欠陥に原因があっても、その失敗を理由に別Issue・別PRを作ったり、先行マージを要求したりしない。原因・再現・検証は同じPRに記録し、既存の合格条件や必須検証を緩めない。今回のPRのレビュー・CIを解決する作業とは独立して、別の製品挙動や別の成果を直す必要が確認された場合だけ、元の受入を外さず、関連リンク付きの別Issueにする。
 
 #### GitHub native Issue Dependencies の登録・維持
 
